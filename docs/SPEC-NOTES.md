@@ -1,0 +1,82 @@
+# MCP `2026-07-28` — what changed and what it means here
+
+We target spec revision **`2026-07-28`** on SDK **`mcp==2.0.0`** (stable, released 2026-07-28).
+Verified against the installed package on 2026-08-15.
+
+Older tutorials and most blog posts describe `2025-06-18` or `2025-11-25`. Several things they
+show no longer exist. Read this before writing server code.
+
+## Import map — things moved in 2.0.0
+
+| You may expect | Actually |
+|---|---|
+| `mcp.server.fastmcp.FastMCP` | **`mcp.server.mcpserver.MCPServer`** |
+| — | `mcp.server._otel.OpenTelemetryMiddleware`, `extract_trace_context` |
+| — | `mcp.server.request_state` — `AESGCMRequestStateCodec`, `RequestStateSecurity` |
+| — | `mcp.server.elicitation` — `elicit_with_validation`, `elicit_url`, `AcceptedElicitation`, `DeclinedElicitation`, `CancelledElicitation` |
+| — | `mcp.server.auth.provider.TokenVerifier` — one method, `verify_token` |
+
+`MCPServer` gives us `.tool()`, `.add_tool()`, `.middleware`, `.custom_route()`,
+`.run_stdio_async()`, `.run_streamable_http_async()`, and `.streamable_http_app()` for mounting
+under FastAPI. `token_verifier` is a constructor argument.
+
+## Protocol changes that shape this build
+
+**1. The protocol is stateless.** `initialize` / `notifications/initialized` are gone. Protocol
+version and client capabilities ride in `_meta` on every request. Servers implement
+`server/discover`. A v2 server still answers the legacy `initialize`, so older clients — including
+today's Claude Desktop and Claude Code — keep connecting. That backward compatibility is what
+makes the demo work.
+
+**2. `Mcp-Session-Id` and protocol-level sessions are removed.** The spec's stated replacement:
+servers needing cross-call state use **explicit, server-minted handles passed as ordinary tool
+arguments**. Our `export_report` confirm-handle is not a workaround — it is the prescribed
+pattern. The SDK ships an encrypted, authenticated codec for exactly this
+(`AESGCMRequestStateCodec`), so use it rather than rolling our own token.
+
+**3. Elicitation is now Multi Round-Trip Requests (MRTR).** Server-initiated
+`elicitation/create` is replaced by: the server returns an `InputRequiredResult`
+(`resultType: "input_required"`) carrying `inputRequests`; the client **retries the original
+request** with `inputResponses`. `notifications/elicitation/complete` and the `elicitationId`
+field were removed — correlation across retries is done with `requestState`.
+
+All results now carry a required `resultType` (`"complete"` or `"input_required"`).
+
+**Implication for us:** MRTR requires client support. The confirm-handle path must work without
+it, and must be built first, or the human-in-the-loop demo is hostage to the client.
+
+**4. Logging is deprecated.** `logging/setLevel` is removed and the Logging feature is scheduled
+for removal. The named migration is stderr (stdio) or **OpenTelemetry**. The spec documents OTel
+trace-context propagation through `_meta` (`traceparent`, `tracestate`, `baggage`), and the SDK
+depends on `opentelemetry-api` and ships `OpenTelemetryMiddleware`.
+
+So observability here = structured JSON to stderr + OTel spans. Not MCP logging.
+
+**5. List results are cacheable and ordered.** `tools/list`, `resources/list`, `prompts/list`
+now require `ttlMs` and `cacheScope` (`"public"` | `"private"`) on results, and servers *should*
+return tools in a **deterministic order** so clients can cache and so LLM prompt caches hit.
+
+**6. Transport.** HTTP+SSE is deprecated — Streamable HTTP only. SSE stream resumability
+(`Last-Event-ID`) was removed; a broken stream loses the in-flight request and the client
+re-issues with a new request id. Standard `Mcp-Method` and `Mcp-Name` headers are required on
+Streamable HTTP POSTs.
+
+**7. Also deprecated:** Roots, Sampling, and OAuth 2.0 Dynamic Client Registration (in favour of
+Client ID Metadata Documents). We use none of them. Twelve-month deprecation window, so they
+still function — but new code should not adopt them.
+
+**8. Error codes were repartitioned.** `-32000`–`-32019` implementation-defined,
+`-32020`–`-32099` reserved for the spec. Resource-not-found moved from `-32002` to `-32602`.
+
+## Auth position
+
+The spec's full authorization story is OAuth 2.1 with the server as a resource server. This
+project ships **static scoped bearer tokens** instead — enough to demonstrate a real auth
+boundary and to make the `pii` and `export` scopes meaningful, without standing up an
+authorization server. The README states this plainly as a stand-in. Do not describe it as
+OAuth-compliant.
+
+## Sources
+
+- https://modelcontextprotocol.io/specification/2026-07-28/changelog
+- https://blog.modelcontextprotocol.io/posts/2026-07-28/

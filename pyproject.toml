@@ -1,0 +1,43 @@
+[project]
+name = "maple-procure"
+version = "0.1.0"
+description = "An MCP server over Canada's public tender and award data (CanadaBuys)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Samarpartap Passey", email = "samarpartapp@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp==2.0.0",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "httpx>=0.28",
+    "opentelemetry-sdk>=1.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]  # assert is fine in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
