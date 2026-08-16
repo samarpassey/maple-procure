@@ -96,3 +96,50 @@ all of them the French duplicates.
 A committed database is a snapshot that silently goes stale and gets trusted. The repo ships the
 ingest script and a small fixture; a clean clone reproduces with
 `make install && make ingest && make test`.
+
+### 2026-08-16 — A region filter excludes blank-region tenders, and reports how many
+
+126 of 936 open tenders leave `regionsOfDelivery` blank. Three options: exclude them, include
+them in every region, or add a flag. Including them makes a filter return rows that do not match
+it — a search for Ontario work would surface notices that could be anywhere. A flag puts the
+question to the model on every call, against the one-clear-purpose rule in `.claude/rules/tools.md`.
+
+So a region filter means what it says, and the gap is disclosed instead of hidden: the result's
+`coverage` block carries `region_unspecified_excluded`, verified at 126 against the live data.
+Every result already had to explain itself; this is the same principle applied to a filter.
+
+### 2026-08-16 — `summarize_spend` totals one currency per call
+
+The awards file holds 2,527 CAD, 178 blank, 42 USD and 4 EUR, and no conversion is performed.
+Putting currency in the group key was rejected: a `top_n` ranking would then have a USD row and a
+CAD row competing for the same slot, which is exactly the comparison the data does not support.
+Hard-coding CAD was rejected too — it covers 92% of rows but makes the other 224 permanently
+unreachable.
+
+Instead: one currency per call, `CAD` by default, `"unspecified"` for the rows that name none.
+Every result carries `rows_by_currency` for the whole period, so a caller can always see what the
+total left out and ask again. Alongside it, `valued_rows` and `unvalued_rows` say how many rows
+the total is actually built from — 1,895 of 2,527 CAD rows at the time of writing. A spend figure
+from this tool is a floor, and says so in the same payload.
+
+### 2026-08-16 — FTS5 query text is rebuilt from word tokens, not passed through
+
+Parameterised SQL protects the *statement*; it does not protect the FTS5 `MATCH` expression,
+which is a query language of its own. A user's stray `"` is a syntax error and a bare `NEAR` is
+an operator, so binding the raw string either raises or silently runs a different search than the
+one asked for. `db.fts_query` extracts word characters, quotes each token as an FTS string
+literal, and ANDs them.
+
+Input with no word characters at all raises rather than returning an unfiltered query — the
+failure mode to avoid is a junk search quietly matching every row and looking like a real answer.
+
+### 2026-08-16 — The query layer is read-only, and splits by table
+
+`db.open_db` opens SQLite with `mode=ro`, so the query layer is structurally incapable of
+writing even if a bug tried; `export_report` (component 6) is the only writer and will hold its
+own connection. `Result` cannot be constructed without a `Provenance`, and `provenance()` raises
+`MissingProvenanceError` rather than emitting a blank `as_of` that a reader would take on trust.
+
+The queries live in `tenders.py` and `awards.py` rather than one `queries.py`, which hit 278
+lines — over the cap, and the cap is a signal to split. Shared primitives (connection, `Result`,
+`Where`, the escapers) stay in `db.py`.

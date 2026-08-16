@@ -22,11 +22,11 @@ from pathlib import Path
 
 import httpx
 
+from .db import DEFAULT_DB
 from .mapping import AWARD_FIELDS, CONTACT_FIELDS, TENDER_FIELDS, Field, build_row
 from .schema import ddl, fts_populate_sql, insert_sql
 from .sources import AWARDS_CURRENT_FY, OPEN_TENDERS, SOURCES, Source
 
-DEFAULT_DB = Path("data/maple.sqlite")
 DOWNLOAD_TIMEOUT = 120.0
 
 # CanadaBuys sits behind a WAF with two quirks worth knowing before you debug a 403:

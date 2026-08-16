@@ -1,12 +1,13 @@
 # MapleProcure
 
-An MCP server that gives Claude live access to Canada's public procurement data.
+An MCP server that gives Claude access to Canada's public procurement data.
 
 Ask *"which IT tenders close in the next 30 days?"* or *"who has won snow-removal contracts in
 Ontario, and for how much?"* and get an answer built from official CanadaBuys records, with a link
 to the government notice behind every row.
 
-> **Status: under construction.** The scaffold is in place; the tools are not implemented yet.
+> **Status: under construction.** Ingest and the query layer are in place; the tools, the server
+> and auth are not implemented yet, so there is nothing to connect a client to.
 > This README will not describe a capability until it exists in the code. Current state is in
 > [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
 > [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).

@@ -3,7 +3,9 @@
 Everything here is true of the code as it stands. Anything fixed moves out of this file in the
 same commit as the fix.
 
-**Status: components 0–1 of 8 complete.** Data ingest works; no tools are implemented yet.
+**Status: components 0–2 of 8 complete.** Data ingest and the query layer work. No MCP tools,
+no server and no auth are implemented yet — the queries are Python functions, callable only
+from Python.
 
 ## Data coverage
 
@@ -32,6 +34,9 @@ same commit as the fix.
 
 - **Keyword, not semantic.** SQLite FTS5. It does not match synonyms — a search for "snow removal"
   will not surface a notice titled "winter maintenance services".
+- **All search words must appear.** Keywords are ANDed, so adding a word can only narrow a search,
+  never broaden it. Operators are not supported: `NEAR`, `OR` and quoted phrases from the caller
+  are treated as ordinary search words, not syntax.
 
 ## Auth and deployment
 
@@ -57,7 +62,10 @@ same commit as the fix.
 - **5% of tenders have no working notice link.** Canonical URLs are built from the reference
   number and resolve for `MX-`, `cb-` and `WS` prefixes. Legacy `PW-` and `SSC-` references
   404 on the modern site, so those rows carry no URL rather than a broken one.
-- **Region filters miss 126 open tenders** whose `regionsOfDelivery` is blank in the source.
+- **Region filters miss 126 open tenders** whose `regionsOfDelivery` is blank in the source. The
+  filter excludes them and reports the count as `region_unspecified_excluded`, so the gap is
+  visible in the result — but a region search still cannot tell you whether any of those 126 are
+  relevant to it.
 - **Closing times have no timezone.** The source publishes `2029-03-31T13:00:00` with no offset,
   so times are stored exactly as given and should not be compared across zones.
 - **Amendments are separate notices.** Each amendment has its own reference number and is tagged

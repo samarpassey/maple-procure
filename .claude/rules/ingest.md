@@ -17,7 +17,11 @@ and the traps.
 - **Drop `-fra` columns.** Keep English plus language-neutral fields.
 - **Normalise at ingest, never at query time.** Dates → ISO-8601. Amounts → numeric, with blanks
   and malformed values recorded as NULL rather than 0.
-- **Primary key is `(referenceNumber, amendmentNumber)`.** Amendments repeat the reference number.
+- **Primary key is `referenceNumber` alone.** Amendments do *not* reuse a reference number —
+  each amendment is published as its own notice, tagged by `amendmentType`. Verified against
+  both live files: 936 tenders and 2,751 awards, zero duplicates in either. An earlier version
+  of this rule said the key was `(referenceNumber, amendmentNumber)`; that was wrong. See
+  trap 1 in `docs/DATA.md`.
 - **Never assume CAD.** Carry `contractCurrency` through.
 - **Contacts go to `tender_contacts`**, never into the main tender rows.
 - **Write an `ingest_runs` row every time**: source URL, HTTP `Last-Modified`, sha256 of the
