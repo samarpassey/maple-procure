@@ -107,9 +107,12 @@ Tokens are configured as space-separated `subject:secret:scopes` entries. The se
 start if none are set, rather than serving 401 to everyone including its owner. `subject` is a
 label for logs, not a credential.
 
-Set `MAPLE_PROCURE_CONFIRM_KEYS` (space-separated, each ≥32 bytes) to keep export confirmations
-valid across restarts. Left unset, a key is generated at startup and outstanding handles stop
-working when the process does.
+`MAPLE_PROCURE_CONFIRM_KEYS` (space-separated, each ≥32 bytes) keeps export confirmations valid
+across restarts. Leaving it unset is the safer default and what the deploy below does: a key is
+then generated at startup, so a restart invalidates every outstanding handle. Persisting the key
+without also sharing the spent-handle set does the opposite — a restart clears that set in
+memory while already-issued handles stay cryptographically valid, opening a five-minute window
+for a replay. Set a key only when spent handles are shared too.
 
 ### The auth model, stated plainly
 
@@ -159,17 +162,23 @@ log line carries the `trace_id` that joins it to its span.
 
 ### Deploying
 
-The target is Render (see [`docs/DECISIONS.md`](docs/DECISIONS.md)); nothing is deployed today.
-Its ephemeral disk means the database is rebuilt at boot, so a cold start serves *fresher* data
-than a persisted volume would:
+[`render.yaml`](render.yaml) is a Render blueprint: connect this repo as a Blueprint in the
+Render dashboard and it builds the service described there. The one thing it cannot carry is the
+token list, which is set in the dashboard as `MAPLE_PROCURE_TOKENS` and never committed.
 
-- Build: `make install`
-- Start: `make ingest && HOST=0.0.0.0 MAPLE_PROCURE_HOST=<app>.onrender.com make serve-http`
+Two properties of the deploy are deliberate, and both are argued in the blueprint's own comments:
 
-Set `MAPLE_PROCURE_TOKENS` and `MAPLE_PROCURE_CONFIRM_KEYS` in the dashboard, not in the repo.
+- **The database is rebuilt at boot**, because Render's disk is ephemeral. A cold start
+  downloads ~16 MB from CanadaBuys and loads it in about six seconds, which serves *fresher*
+  data than a persisted volume would. The costs are a slow first request after a spin-down and a
+  dependency on CanadaBuys being up at boot — its WAF returns transient 403s to repeated bulk
+  downloads, so a service that cold-starts constantly may occasionally fail to start.
+- **No confirmation key is configured**, so a restart invalidates outstanding export handles
+  rather than leaving replayable ones behind. See the note above.
 
-`PORT` comes from the platform. `MAPLE_PROCURE_HOST` matters because the SDK enables
-DNS-rebinding protection when the host looks like localhost.
+`PORT` comes from the platform and the Makefile defers to it; `HOST` is `0.0.0.0`; and
+`MAPLE_PROCURE_HOST` is filled from Render's own `RENDER_EXTERNAL_HOSTNAME`, because the SDK
+only auto-enables DNS-rebinding protection for localhost.
 
 ## Why the tool descriptions read the way they do
 

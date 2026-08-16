@@ -1,0 +1,47 @@
+# Render blueprint. Connect this repo as a Blueprint in the Render dashboard and it builds
+# the service described here; see the Deploying section of the README.
+#
+# Two things about this deploy are deliberate and worth reading before changing them.
+#
+# 1. The database is rebuilt at boot. Render's disk is ephemeral, so `make ingest` runs in the
+#    start command rather than the build: a cold start downloads ~16 MB from CanadaBuys and
+#    loads it in about six seconds. That serves *fresher* data than a persisted volume would.
+#    The cost is a slow first request after a spin-down, and a hard dependency on CanadaBuys
+#    being reachable at boot — its WAF returns transient 403s to repeated bulk downloads, so a
+#    service that cold-starts constantly may occasionally fail to come up.
+#
+# 2. `MAPLE_PROCURE_CONFIRM_KEYS` is deliberately NOT set. With no key configured the server
+#    generates one at startup, so a restart invalidates every outstanding export confirmation.
+#    That is the safe failure. Persisting the key would do the opposite: a restart wipes the
+#    in-memory spent-handle set while leaving already-issued handles cryptographically valid,
+#    opening a five-minute window in which a spent handle could be replayed into a second
+#    write. Set a key only alongside shared storage for spent handles.
+
+services:
+  - type: web
+    name: maple-procure
+    runtime: python
+    plan: free
+    region: oregon
+    autoDeploy: true
+
+    buildCommand: pip install uv && uv sync
+    # HOST must be 0.0.0.0 to accept traffic from Render's proxy; PORT comes from the platform
+    # and the Makefile's `?=` defaults defer to it. MAPLE_PROCURE_HOST turns off the SDK's
+    # DNS-rebinding protection for this hostname — it is only auto-enabled for localhost.
+    startCommand: >-
+      make ingest &&
+      HOST=0.0.0.0 MAPLE_PROCURE_HOST=$RENDER_EXTERNAL_HOSTNAME make serve-http
+
+    # Cheap by design: /healthz never opens the database, so it answers while ingest is still
+    # running instead of failing every cold start.
+    healthCheckPath: /healthz
+
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      # Set in the dashboard, never in this file. Format is space-separated
+      # `subject:secret:scopes` entries — e.g. `demo:<random>:read`. The server refuses to
+      # start without at least one, rather than serving 401 to everyone including its owner.
+      - key: MAPLE_PROCURE_TOKENS
+        sync: false
