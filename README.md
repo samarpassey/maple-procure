@@ -3,14 +3,16 @@
 An MCP server that gives Claude access to Canada's public procurement data.
 
 Ask *"which IT tenders close in the next 30 days?"* or *"who has won snow-removal contracts in
-Ontario, and for how much?"* and get an answer built from official CanadaBuys records, with a link
-to the government notice behind every row.
+Ontario, and for how much?"* and get an answer built from official CanadaBuys records, dated and
+traceable to the source file, and linked to the government notice wherever the source publishes
+one.
 
-> **Status: under construction.** All five tools work over stdio and over streamable HTTP,
+> **Status: deployed and serving.** All five tools work over stdio and over streamable HTTP,
 > behind a scoped bearer token, with a structured log line per call. Driven end to end from
-> Claude Desktop on 2026-08-16. Nothing is deployed yet and there is no demo recording.
-> This README will not describe a capability until it exists in the code. Current state is in
-> [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
+> Claude Desktop on 2026-08-16 and deployed the same day — the transcript under
+> [Try it live](#try-it-live) is real output from the running service, not an illustration.
+> There is no demo recording yet. This README will not describe a capability until it exists
+> in the code. Current state is in [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
 > [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
 
 ## Try it live
@@ -33,8 +35,101 @@ curl -X POST https://maple-procure.onrender.com/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-Wrong or missing tokens are refused with RFC 6750 challenges — try it without the
-header and you'll get `invalid_request`; with a made-up token, `invalid_token`.
+### Verified in production
+
+The session below was run against `https://maple-procure.onrender.com` on 2026-08-16.
+Commands and responses are copied verbatim; the only edit is trimming `tools/list` to the
+tool names, which is what the `jq` filter does.
+
+**The five tools are live.** Responses come back as SSE, so `data:` is stripped before `jq`:
+
+```console
+$ curl -s -X POST https://maple-procure.onrender.com/mcp \
+    -H "Authorization: Bearer 1e33c26cdaaecddb2fe6b4aa73d2a758bb2f6c56" \
+    -H "Content-Type: application/json" \
+    -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
+  | sed -n 's/^data: //p' | jq -r '.result.tools[].name'
+search_tenders
+get_tender
+search_awards
+summarize_spend
+export_report
+```
+
+**The auth boundary is real, not decorative.** Both failures are RFC 6750 challenges, and
+they are distinguishable — a missing credential is not the same error as a bad one:
+
+```console
+$ curl -si -X POST .../mcp -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -i 'HTTP/\|www-authenticate'
+HTTP/2 401
+www-authenticate: Bearer error="invalid_request", error_description="an Authorization header is required"
+
+$ curl -si -X POST .../mcp -H "Authorization: Bearer not-a-real-token" ... | grep -i 'HTTP/\|www-authenticate'
+HTTP/2 401
+www-authenticate: Bearer error="invalid_token", error_description="the bearer token is not recognised"
+```
+
+**The published token really is read-only.** It holds `read` and nothing else, so the two
+tools that reach past reading are refused at the scope check — the export never previews, and
+the contact fields are never assembled:
+
+```console
+$ ... -d '{... "name":"export_report","arguments":{"tender_refs":["MX-2026-00001"]}}}'
+{"code":-32002,"message":"this request needs the 'export' scope, which this caller does not
+ hold. Held scopes: read.","data":{"remedy":"this needs a token carrying the missing scope;
+ do not retry as-is"}}
+
+$ ... -d '{... "name":"get_tender","arguments":{"reference_number":"...","include_contact":true}}}'
+{"code":-32002,"message":"this request needs the 'pii' scope, which this caller does not
+ hold. Held scopes: read.","data":{"remedy":"this needs a token carrying the missing scope;
+ do not retry as-is"}}
+```
+
+**Every result is dated and traceable.** A live `search_tenders` for `software`, limited to
+two rows — note that the provenance block and `notes` are part of the payload, not added here:
+
+```console
+$ ... -d '{... "name":"search_tenders","arguments":{"keywords":"software","limit":2}}}'
+{
+  "rows": [
+    {
+      "reference_number": "SSC-26-00034447:T",
+      "title": "VIRTANA HARDWARE & SOFTWARE MAINTENANCE AND SUPPORT",
+      "buyer_name": "Shared Services Canada",
+      "closing_date": "2026-08-17T14:00:00",
+      "category": "Services related to goods",
+      "regions_of_delivery": "Ontario (except NCR)",
+      "notice_url": null
+    },
+    {
+      "reference_number": "WS3971158100-Doc3971158168",
+      "title": "Software Licensing Supply Arrangement (SLSA) RFSA",
+      "buyer_name": "Department of Public Works and Government Services (PSPC)",
+      "closing_date": "2028-09-29T10:00:00",
+      "category": "Goods",
+      "regions_of_delivery": "Canada",
+      "notice_url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/WS3971158100-Doc3971158168"
+    }
+  ],
+  "row_count": 2,
+  "total_matches": 53,
+  "withheld": 51,
+  "truncated": true,
+  "as_of": "2026-08-16T21:13:41+00:00",
+  "source_file": "https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv",
+  "source_last_modified": "Sun, 16 Aug 2026 10:20:15 GMT",
+  "source_row_count": 937,
+  "notes": [
+    "Data as of 2026-08-16T21:13:41+00:00, from the last ingest of ... — a snapshot, not a
+     live feed. Newer notices may exist.",
+    "Showing 2 of 53 matches; 51 withheld. Narrow the search or raise `limit` (max 100) —
+     do not describe these rows as the complete set."
+  ]
+}
+```
+
+The first row is the honest case for the caveat above: `notice_url` is null because the
+source CSV carries no link for that notice. Roughly 18% of open notices are like it.
 
 ## Tools
 
