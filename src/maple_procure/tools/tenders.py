@@ -26,9 +26,11 @@ Search open Canadian federal tender notices — solicitations still accepting bi
 
 Not for contracts already awarded: `search_awards` covers who won what, for how much.
 
-Results are ordered soonest-closing first, or by relevance when `keywords` is given. Every row
-carries a `notice_url` to the government page — cite it. Read the `notes` field and pass on
-what it says; it states what this result does not cover."""
+Results are ordered soonest-closing first, or by relevance when `keywords` is given. Cite the
+`notice_url` when a row has one — about 5% are null, because legacy reference numbers do not
+resolve on the current site and a null is preferred to a link that 404s. Quote the reference
+number instead for those; do not construct a URL. Read the `notes` field and pass on what it
+says; it states what this result does not cover."""
 
 GET_TENDER = """\
 Fetch one open tender notice in full by its exact reference number: complete description,

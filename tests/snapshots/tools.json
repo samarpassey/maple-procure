@@ -1,6 +1,6 @@
 [
   {
-    "description": "Search open Canadian federal tender notices \u2014 solicitations still accepting bids. Use this for\n\"what can we bid on\", \"which contracts are coming up\", or to find work in a field or region.\n\nNot for contracts already awarded: `search_awards` covers who won what, for how much.\n\nResults are ordered soonest-closing first, or by relevance when `keywords` is given. Every row\ncarries a `notice_url` to the government page \u2014 cite it. Read the `notes` field and pass on\nwhat it says; it states what this result does not cover.",
+    "description": "Search open Canadian federal tender notices \u2014 solicitations still accepting bids. Use this for\n\"what can we bid on\", \"which contracts are coming up\", or to find work in a field or region.\n\nNot for contracts already awarded: `search_awards` covers who won what, for how much.\n\nResults are ordered soonest-closing first, or by relevance when `keywords` is given. Cite the\n`notice_url` when a row has one \u2014 about 5% are null, because legacy reference numbers do not\nresolve on the current site and a null is preferred to a link that 404s. Quote the reference\nnumber instead for those; do not construct a URL. Read the `notes` field and pass on what it\nsays; it states what this result does not cover.",
     "inputSchema": {
       "properties": {
         "category": {

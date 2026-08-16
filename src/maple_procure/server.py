@@ -36,8 +36,10 @@ records: open tender notices (what is out for bid) and award notices (what has b
 
 Two habits make answers from this server trustworthy:
 
-1. Cite the `notice_url` on any notice you mention. Every row has one where the government
-   publishes a page for it.
+1. Cite the `notice_url` on any notice you mention, when the row has one. It is null where the
+   reference number does not resolve on the current CanadaBuys site — rare for tenders, but the
+   majority of award notices. A null is deliberate, not missing data: cite the reference number
+   instead, and never build a URL yourself, because a guessed link will 404.
 2. Repeat what the `notes` field says. Every result states its own limits there — how stale
    the snapshot is, how many rows were withheld, how many contracts disclosed no dollar
    amount. Award totals in particular are floors, never complete figures.

@@ -128,8 +128,11 @@ $ ... -d '{... "name":"search_tenders","arguments":{"keywords":"software","limit
 }
 ```
 
-The first row is the honest case for the caveat above: `notice_url` is null because the
-source CSV carries no link for that notice. Roughly 18% of open notices are like it.
+The first row is the honest case for the caveat above: `notice_url` is null because its
+legacy `SSC-` reference does not resolve on the modern CanadaBuys site, so the row carries no
+URL rather than a broken one. That is 5% of open tenders — and 64% of awards, which is why
+neither tool promises a link on every row. See
+[`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md#correctness).
 
 ## Tools
 

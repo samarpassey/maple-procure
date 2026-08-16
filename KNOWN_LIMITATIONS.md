@@ -3,9 +3,9 @@
 Everything here is true of the code as it stands. Anything fixed moves out of this file in the
 same commit as the fix.
 
-**Status: components 0–6 of 8 complete.** Ingest, the query layer, all five tools, both
-transports, scoped bearer auth, structured logging and the confirmed-write flow all work.
-Nothing is deployed, and there is no demo recording yet.
+**Status: components 0–7 of 8 complete.** Ingest, the query layer, all five tools, both
+transports, scoped bearer auth, structured logging and the confirmed-write flow all work, and
+the HTTP transport is deployed on Render. There is no demo recording yet.
 
 ## Data coverage
 
@@ -51,7 +51,11 @@ Nothing is deployed, and there is no demo recording yet.
 - **Over stdio there are no tokens at all.** Scopes come from `MAPLE_PROCURE_SCOPES` on the
   server process and apply to everyone talking to it — it authorises the process, not a caller.
   There is no transport there that could carry a credential.
-- **Nothing is deployed.** The HTTP server has only ever run locally.
+- **The deployed instance is a free-tier demo, not production.** It spins down when idle, and
+  because the disk is ephemeral it re-ingests from CanadaBuys on every cold start — so a boot
+  depends on CanadaBuys being reachable, and its WAF returns transient 403s to repeated bulk
+  downloads. A single instance, no redundancy, and its published token is deliberately
+  read-only.
 - **No rate limiting**, and no request size limit beyond the SDK's default.
 - **DNS-rebinding protection is only automatic for localhost.** A deployed instance must set
   `MAPLE_PROCURE_HOST` to its public hostname; unset, it accepts any `Host` header.
@@ -147,9 +151,13 @@ Nothing is deployed, and there is no demo recording yet.
   report how many rows they were able to value.
 - **Mixed and missing currencies.** 2,527 awards are CAD, 178 have no currency at all, 42 are
   USD and 4 EUR. No conversion is performed; totals are reported per currency.
-- **5% of tenders have no working notice link.** Canonical URLs are built from the reference
-  number and resolve for `MX-`, `cb-` and `WS` prefixes. Legacy `PW-` and `SSC-` references
-  404 on the modern site, so those rows carry no URL rather than a broken one.
+- **5% of tenders and 64% of awards have no notice link.** Canonical URLs are built from the
+  reference number and resolve for `MX-`, `cb-` and `WS` prefixes. Other prefixes 404 on the
+  modern site, so those rows carry `notice_url` null rather than a broken link. For tenders that
+  is 47 of 937 rows, almost all legacy `SSC-` and `PW-` references. For awards it is 1,773 of
+  2,755 — 1,633 of them a single `CW2` prefix — so *most* award rows cannot be linked at all and
+  must be cited by reference number. The tool descriptions say so rather than promising a link
+  on every row; a model that constructs a URL from a reference number will produce a 404.
 - **Region filters miss 126 open tenders** whose `regionsOfDelivery` is blank in the source. The
   filter excludes them and reports the count as `region_unspecified_excluded`, so the gap is
   visible in the result — but a region search still cannot tell you whether any of those 126 are
