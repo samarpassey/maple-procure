@@ -143,3 +143,55 @@ own connection. `Result` cannot be constructed without a `Provenance`, and `prov
 The queries live in `tenders.py` and `awards.py` rather than one `queries.py`, which hit 278
 lines — over the cap, and the cap is a signal to split. Shared primitives (connection, `Result`,
 `Where`, the escapers) stay in `db.py`.
+
+### 2026-08-16 — Every result states its limits in sentences, not only in fields
+
+The query layer already reported each gap as a number: `unvalued_rows`,
+`region_unspecified_excluded`, `rows_by_currency`, `withheld`. Shipping only those was
+tempting — the data is all there, and prose in a payload feels like the model's job.
+
+It does not work. A model given twenty rows of contracts and `{"unvalued_rows": 810}` will
+summarise the twenty. The number reads as metadata; it gets used for arithmetic if at all, not
+repeated to the user. So every result also carries a `notes` list of plain statements — "These
+totals are a floor, not a complete figure… Say this when reporting a total" — built in
+`tools/notes.py`. The numbers stay in `coverage` for anything that wants to compute with them.
+
+The cost is tokens on every call, and notes that are wrong are worse than none: the truncation
+note names the argument that would show more rows, because telling a model to raise `limit` on
+`summarize_spend`, which caps with `top_n`, sends it somewhere that does not exist.
+
+### 2026-08-16 — Scopes resolve through a context variable, before there is any auth
+
+Component 4 brings bearer tokens; the `pii` gate is needed now. Rather than stub it, `scopes.py`
+resolves the caller's scopes from a `ContextVar` and falls back to `MAPLE_PROCURE_SCOPES`,
+defaulting to `read` alone. Over stdio there is no transport that could carry a token, so the
+environment is the only honest source — and the default means personal data is off unless a
+human deliberately turned it on.
+
+Handlers call `scopes.require("pii")` and never learn where the answer came from, so component 4
+replaces the source without touching them. Verified that contextvars propagate into the worker
+threads the SDK runs sync tool handlers in, which is what makes this work at all.
+
+An unknown scope name raises instead of being dropped, and `server.main` validates at startup —
+a typo'd `MAPLE_PROCURE_SCOPES` should fail while the operator is still watching, not hours
+later as a permission error with no visible cause.
+
+### 2026-08-16 — Component 3 ships four tools, not the five in the plan
+
+`PLAN.md` lists `export_report` in the component 3 tool table with its behaviour deferred to
+§6, which has its own two-hour budget. Building it now would mean building it twice, and a
+placeholder that appears in `tools/list` without working would break the standing rule against
+publishing a capability that is not in the code. `TOOL_ORDER` in `tools/__init__.py` is where it
+joins, and the schema snapshot will show the addition as a reviewable diff.
+
+### 2026-08-16 — Tool errors are mapped in one place, and only for what a caller can fix
+
+`tools/errors.py` maps three exception classes to codes in the implementation-defined range:
+`ScopeError` → `-32002`, missing database → `-32003`, `ValueError` → `-32001`. Each carries a
+`remedy` string, because the reader is usually a model deciding what to tell a user, and
+"forbidden" alone does not distinguish *fix your arguments* from *stop retrying*.
+
+Deliberately nothing else is mapped. An unexpected exception stays unmapped and surfaces as a
+tool execution failure — dressing a bug up as a clean protocol error would hide it. For the
+same reason `sqlite3.OperationalError` is *not* mapped to "no data": it is as likely to be a
+malformed query as a missing table.

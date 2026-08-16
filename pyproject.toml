@@ -45,3 +45,5 @@ ignore = ["S101"]  # assert is fine in tests
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+# The MCP tool and protocol tests are async. `auto` keeps them free of per-test markers.
+asyncio_mode = "auto"

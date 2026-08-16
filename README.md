@@ -6,24 +6,83 @@ Ask *"which IT tenders close in the next 30 days?"* or *"who has won snow-remova
 Ontario, and for how much?"* and get an answer built from official CanadaBuys records, with a link
 to the government notice behind every row.
 
-> **Status: under construction.** Ingest and the query layer are in place; the tools, the server
-> and auth are not implemented yet, so there is nothing to connect a client to.
+> **Status: under construction.** The four read tools work over stdio. There is no HTTP
+> transport and no token auth yet, so the server runs locally only.
 > This README will not describe a capability until it exists in the code. Current state is in
 > [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
 > [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
 
-## What it will do
+## Tools
 
-| Tool | Question it answers |
-|---|---|
-| `search_tenders` | What's open right now, by keyword, category, region, or closing date? |
-| `get_tender` | Everything on one notice. |
-| `search_awards` | Who won what, when, and for how much? |
-| `summarize_spend` | Totals by buyer, supplier, category or period. |
-| `export_report` | Draft a brief — **only after a human confirms the write**. |
+| Tool | Question it answers | |
+|---|---|---|
+| `search_tenders` | What's open right now, by keyword, category, region, or closing date? | ✅ |
+| `get_tender` | Everything on one notice. | ✅ |
+| `search_awards` | Who won what, when, and for how much? | ✅ |
+| `summarize_spend` | Totals by buyer, supplier, category or period. | ✅ |
+| `export_report` | Draft a brief — **only after a human confirms the write**. | not built |
 
 Every result carries the source file it came from and when that file was last ingested, so an
 answer can always be dated and traced back to the official notice.
+
+## Connect a client
+
+```bash
+make install && make ingest
+```
+
+Then point a client at the stdio server. For Claude Desktop or Claude Code:
+
+```json
+{
+  "mcpServers": {
+    "maple-procure": {
+      "command": "uv",
+      "args": ["run", "--directory", "/absolute/path/to/maple-procure",
+               "python", "-m", "maple_procure.server"]
+    }
+  }
+}
+```
+
+Buyer contact details are withheld unless the server is started with the `pii` scope:
+
+```bash
+MAPLE_PROCURE_SCOPES=read,pii make serve-stdio
+```
+
+An unknown scope name aborts at startup rather than failing later as a permission error. Once
+the HTTP transport lands, scopes come from the bearer token instead and this variable applies
+to stdio only.
+
+## Why the tool descriptions read the way they do
+
+A tool description is the only thing a model sees when it decides which tool to call, so in
+this repo they are treated as code and snapshot-tested
+([`tests/snapshots/tools.json`](tests/snapshots/tools.json)) — an accidental edit is a
+reviewable diff, not a silent behaviour change.
+
+Three problems shaped the current wording, and each is a limit of the data rather than of the
+code:
+
+**A model will summarise the rows in front of it and never mention the ones that are missing.**
+About 30% of award notices publish no dollar figure, so a "total spend" from this data is
+always a floor. Reporting `unvalued_rows: 810` next to the rows was not enough — a number in a
+payload gets used for arithmetic, not repeated in prose. So every result also carries a `notes`
+list of plain sentences ("These totals are a floor, not a complete figure… Say this when
+reporting a total"), and both the tool description and the server instructions tell the model
+to pass them on. Sentences get repeated; fields do not.
+
+**Two tools a human can't tell apart, a model can't either.** `search_tenders` and
+`search_awards` both take keywords and both return procurement notices. Each description
+therefore names the other and says what it is *not* for — open bids versus completed
+contracts — and `summarize_spend` and `search_awards` point at each other across the same
+line, totals versus individual contracts.
+
+**The search is dumber than it looks.** It is SQLite FTS5: all words must match, and there are
+no synonyms. Left unsaid, a model responds to an empty result by adding more words, which can
+only narrow it further. So the `keywords` description states that adding words narrows the
+search and to try fewer, and that `OR` and `NEAR` are ordinary words here, not operators.
 
 ## Quick start
 
@@ -44,10 +103,10 @@ source with `make ingest`.
 - [`mcp`](https://pypi.org/project/mcp/) 2.0.0, targeting MCP spec revision
   [`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
 - SQLite with FTS5
-- FastAPI, for the streamable-HTTP transport and its auth boundary
+- FastAPI, for the streamable-HTTP transport and its auth boundary — not built yet
 
-Both stdio and streamable HTTP are supported. Notes on what the `2026-07-28` revision changed,
-and how those changes shaped this design, are in [`docs/SPEC-NOTES.md`](docs/SPEC-NOTES.md).
+Today the server speaks stdio only. Notes on what the `2026-07-28` revision changed, and how
+those changes shaped this design, are in [`docs/SPEC-NOTES.md`](docs/SPEC-NOTES.md).
 
 ## Data
 

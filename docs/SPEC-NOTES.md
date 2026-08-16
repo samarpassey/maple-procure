@@ -28,6 +28,13 @@ version and client capabilities ride in `_meta` on every request. Servers implem
 today's Claude Desktop and Claude Code — keep connecting. That backward compatibility is what
 makes the demo work.
 
+The `_meta` envelope keys are namespaced, and all three are required on a 2026 request —
+`io.modelcontextprotocol/protocolVersion`, `/clientInfo`, `/clientCapabilities` (constants in
+`mcp_types`). Get the version key wrong and the request is routed as legacy, where
+`server/discover` does not exist: the server answers `-32601 Method not found`, which reads
+like a missing handler rather than a malformed envelope. Omit the other two and it is `-32602`.
+Only relevant when hand-rolling JSON-RPC to poke at the server; `ClientSession` stamps them.
+
 **2. `Mcp-Session-Id` and protocol-level sessions are removed.** The spec's stated replacement:
 servers needing cross-call state use **explicit, server-minted handles passed as ordinary tool
 arguments**. Our `export_report` confirm-handle is not a workaround — it is the prescribed
@@ -55,6 +62,18 @@ So observability here = structured JSON to stderr + OTel spans. Not MCP logging.
 **5. List results are cacheable and ordered.** `tools/list`, `resources/list`, `prompts/list`
 now require `ttlMs` and `cacheScope` (`"public"` | `"private"`) on results, and servers *should*
 return tools in a **deterministic order** so clients can cache and so LLM prompt caches hit.
+
+In the SDK: `MCPServer(cache_hints={"tools/list": CacheHint(ttl_ms=…, scope="public")})`. Keys
+must be members of `CACHEABLE_METHODS` — `tools/list`, `prompts/list`, `resources/list`,
+`resources/templates/list`, `resources/read`, `server/discover` — and a bad key raises at
+construction. Hints only fill fields a handler left unset. Tool order is registration order.
+
+**Verified 2026-08-16, and it matters for the demo:** `ttlMs`/`cacheScope` appear **only on a
+`2026-07-28` connection**. A client that opens with the legacy `initialize` handshake
+negotiates `2025-11-25`, and the SDK's per-version sieve strips both fields on the way out —
+correctly, since they are 2026-era vocabulary. So the hints are real but invisible to today's
+Claude Desktop and Claude Code. Tests must reach the modern wire with `session.discover()`;
+`session.initialize()` silently tests the legacy path.
 
 **6. Transport.** HTTP+SSE is deprecated — Streamable HTTP only. SSE stream resumability
 (`Last-Event-ID`) was removed; a broken stream loses the in-flight request and the client

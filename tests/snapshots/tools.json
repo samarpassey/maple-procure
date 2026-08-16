@@ -1,0 +1,242 @@
+[
+  {
+    "description": "Search open Canadian federal tender notices \u2014 solicitations still accepting bids. Use this for\n\"what can we bid on\", \"which contracts are coming up\", or to find work in a field or region.\n\nNot for contracts already awarded: `search_awards` covers who won what, for how much.\n\nResults are ordered soonest-closing first, or by relevance when `keywords` is given. Every row\ncarries a `notice_url` to the government page \u2014 cite it. Read the `notes` field and pass on\nwhat it says; it states what this result does not cover.",
+    "inputSchema": {
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Procurement category. One of: Goods, Services, Construction, Services related to goods.",
+          "title": "Category"
+        },
+        "closing_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Return only notices closing on or before this date, as YYYY-MM-DD. The whole day is included. Closing times in the source carry no timezone, so do not convert them.",
+          "title": "Closing Before"
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Words that must ALL appear in the notice title, description or buyer name. Keyword matching only \u2014 it has no idea about synonyms, so 'snow removal' will not find a notice titled 'winter maintenance'. Extra words only narrow the search; if nothing comes back, try fewer and broader words. Operators like OR, NEAR and quoted phrases are treated as ordinary words, not syntax.",
+          "title": "Keywords"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Rows to return, 1\u2013100. Defaults to 20.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Province, territory or region of delivery, e.g. 'Ontario'. Matches notices that name that region. 126 open notices state no region at all and are excluded \u2014 the count is reported back, so mention it rather than implying the result is exhaustive.",
+          "title": "Region"
+        }
+      },
+      "title": "search_tendersArguments",
+      "type": "object"
+    },
+    "name": "search_tenders",
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "search_tendersDictOutput",
+      "type": "object"
+    }
+  },
+  {
+    "description": "Fetch one open tender notice in full by its exact reference number: complete description,\ndates, category, trade agreements and buyer.\n\nUse after `search_tenders` has found a notice worth reading. This does not search \u2014 the\nreference number must match exactly, and an unknown one returns no rows rather than an error.\n\nBuyer contact details are personal data and are withheld by default. Set `include_contact` to\ntrue only when the user has actually asked how to reach the buyer; the call is refused without\nthe `pii` scope.",
+    "inputSchema": {
+      "properties": {
+        "include_contact": {
+          "default": false,
+          "description": "Include the buyer's name, email and phone. This is personal data: set it true only when the user has asked how to contact the buyer, never speculatively. Requires the `pii` scope; without it the call fails.",
+          "title": "Include Contact",
+          "type": "boolean"
+        },
+        "reference_number": {
+          "description": "The notice's exact reference number, as returned by `search_tenders` \u2014 for example 'MX-2026-12345'. Not a title or a keyword.",
+          "title": "Reference Number",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_number"
+      ],
+      "title": "get_tenderArguments",
+      "type": "object"
+    },
+    "name": "get_tender",
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "get_tenderDictOutput",
+      "type": "object"
+    }
+  },
+  {
+    "description": "Search awarded Canadian federal contracts \u2014 who won, for how much, when, and for which buyer.\nUse this for a supplier's track record, for what similar work has gone for, or for \"who won X\".\n\nNot for opportunities still open: `search_tenders` covers notices accepting bids.\nFor ranked totals rather than individual contracts, use `summarize_spend`.\n\nAbout 30% of award notices disclose no dollar figure. Those rows come back with `award_value`\nnull and are counted in `coverage.unvalued_rows` \u2014 that is a withheld amount, not a free\ncontract. Read `notes` and pass on what it says.",
+    "inputSchema": {
+      "properties": {
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Words that must ALL appear in the award title, description, buyer or supplier name. Keyword matching only, no synonyms. More words narrow the search; if nothing comes back, use fewer. To filter by who won, prefer `supplier`.",
+          "title": "Keywords"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Rows to return, 1\u2013100. Defaults to 20.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only awards dated on or after this date, as YYYY-MM-DD.",
+          "title": "Since"
+        },
+        "supplier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Match suppliers whose legal name contains this text, e.g. 'Deloitte'. Partial names work; legal names in the source often carry suffixes like 'Inc.' or 'LLP', so a shorter fragment matches more.",
+          "title": "Supplier"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only awards dated on or before this date, as YYYY-MM-DD. The whole day counts.",
+          "title": "Until"
+        }
+      },
+      "title": "search_awardsArguments",
+      "type": "object"
+    },
+    "name": "search_awards",
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "search_awardsDictOutput",
+      "type": "object"
+    }
+  },
+  {
+    "description": "Rank total disclosed contract value by buyer, supplier or category. Use for \"who spends most\non X\", \"which suppliers earn the most\", or comparing buyers over a period.\n\nFor the individual contracts behind a total, use `search_awards`.\n\nTwo things make every total a floor rather than a true total, and both are reported on the\nresult: awards that disclosed no amount are excluded rather than counted as zero, and only one\ncurrency is summed per call because the source mixes CAD, USD and EUR with no conversion. The\n`notes` field states both in words \u2014 repeat them when you report a figure. A total presented\nas complete is wrong.",
+    "inputSchema": {
+      "properties": {
+        "currency": {
+          "default": "CAD",
+          "description": "The single currency to total, e.g. 'CAD' (the default and 92% of rows), 'USD', 'EUR', or 'unspecified' for awards naming no currency. Amounts are never converted or combined. Every result reports the period's full currency split so you can see what was left out.",
+          "title": "Currency",
+          "type": "string"
+        },
+        "group_by": {
+          "default": "buyer",
+          "description": "What to rank. 'buyer' for the government department awarding the contracts, 'supplier' for the company winning them, 'category' for the kind of procurement.",
+          "title": "Group By",
+          "type": "string"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only awards dated on or after this date, as YYYY-MM-DD.",
+          "title": "Since"
+        },
+        "top_n": {
+          "default": 10,
+          "description": "How many groups to rank.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Top N",
+          "type": "integer"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only awards dated on or before this date, as YYYY-MM-DD. The whole day counts.",
+          "title": "Until"
+        }
+      },
+      "title": "summarize_spendArguments",
+      "type": "object"
+    },
+    "name": "summarize_spend",
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "summarize_spendDictOutput",
+      "type": "object"
+    }
+  }
+]

@@ -3,9 +3,9 @@
 Everything here is true of the code as it stands. Anything fixed moves out of this file in the
 same commit as the fix.
 
-**Status: components 0–2 of 8 complete.** Data ingest and the query layer work. No MCP tools,
-no server and no auth are implemented yet — the queries are Python functions, callable only
-from Python.
+**Status: components 0–3 of 8 complete.** Ingest, the query layer and four read tools over
+stdio work. There is no HTTP transport, no token auth and no `export_report` yet, so the server
+runs locally and cannot write anything.
 
 ## Data coverage
 
@@ -40,16 +40,34 @@ from Python.
 
 ## Auth and deployment
 
-- **Static bearer tokens, not OAuth.** Scopes are real and enforced, but there is no
-  authorization server, no token rotation, and no per-user identity.
+- **stdio only.** There is no HTTP transport yet, so the server runs as a local subprocess of
+  one client. `make serve-http` is not implemented.
+- **No tokens yet.** Over stdio, scopes come from `MAPLE_PROCURE_SCOPES` on the server process
+  and apply to everyone talking to it. The gate is real — `pii` is off by default and refused
+  with `-32002` — but it authorises the process, not a caller. Per-caller scopes arrive with
+  the bearer tokens in component 4.
+- **Static bearer tokens, not OAuth** — when they land. There will be no authorization server,
+  no token rotation, and no per-user identity.
 - **No rate limiting.**
 - **Not threat-modelled against a hostile user.** No adversarial testing has been done.
 
 ## Human-in-the-loop
 
-- **MRTR requires client support.** On clients that do not implement Multi Round-Trip Requests,
-  `export_report` falls back to the two-call confirm-handle flow. The write is gated either way,
-  but the in-client prompt only appears on clients that support it.
+- **`export_report` is not built.** Nothing this server exposes can write. The two paths below
+  describe the design in `PLAN.md` §6, not code that exists.
+- **MRTR will require client support.** On clients that do not implement Multi Round-Trip
+  Requests, `export_report` is to fall back to the two-call confirm-handle flow. The write is
+  gated either way, but the in-client prompt only appears on clients that support it.
+
+## Tool behaviour
+
+- **The coverage notes are advisory.** Every result states its own gaps in `notes`, and the
+  descriptions tell the model to repeat them. Nothing enforces that it does. A model can still
+  present a partial spend total as complete; the payload will contradict it, but only if
+  someone reads the payload.
+- **Cache directives are invisible to current clients.** `tools/list` and `server/discover`
+  carry `ttlMs` and `cacheScope`, but only on a `2026-07-28` connection. Claude Desktop and
+  Claude Code negotiate `2025-11-25`, where the SDK strips both fields.
 
 ## Correctness
 
