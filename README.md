@@ -13,6 +13,29 @@ to the government notice behind every row.
 > [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
 > [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
 
+## Try it live
+
+The server is deployed at `https://maple-procure.onrender.com` (Render free tier — the
+first request after idle triggers a fresh ingest from CanadaBuys, so give a cold start
+~30 seconds).
+
+A read-only demo token is published here on purpose. It can search tenders and awards;
+it cannot export reports or read buyer contact details.
+
+```bash
+# no auth needed
+curl https://maple-procure.onrender.com/version
+
+# list the tools (public read-only token)
+curl -X POST https://maple-procure.onrender.com/mcp \
+  -H "Authorization: Bearer 1e33c26cdaaecddb2fe6b4aa73d2a758bb2f6c56" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Wrong or missing tokens are refused with RFC 6750 challenges — try it without the
+header and you'll get `invalid_request`; with a made-up token, `invalid_token`.
+
 ## Tools
 
 | Tool | Question it answers | |
