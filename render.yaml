@@ -34,7 +34,11 @@ services:
       HOST=0.0.0.0 MAPLE_PROCURE_HOST=$RENDER_EXTERNAL_HOSTNAME make serve-http
 
     # Cheap by design: /healthz never opens the database, so it answers while ingest is still
-    # running instead of failing every cold start.
+    # running instead of failing every cold start. That is also its blind spot — it says ok
+    # when the boot ingest failed and there is nothing to serve. /readyz is the endpoint that
+    # catches that, and it must NOT be used here: as the platform check it would fail every
+    # cold start, which is the problem this line exists to avoid. Point external monitoring at
+    # /readyz instead. See docs/DECISIONS.md.
     healthCheckPath: /healthz
 
     envVars:

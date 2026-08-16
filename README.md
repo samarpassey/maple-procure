@@ -220,9 +220,23 @@ export MAPLE_PROCURE_TOKENS="analyst:$(openssl rand -hex 16):read,pii"
 make serve-http                    # HOST and PORT are overridable
 ```
 
-`POST /mcp` is the MCP endpoint. `GET /healthz` and `GET /version` need no credential — a
-platform health check arrives without one, and a health endpoint that 401s marks a deploy
-unhealthy forever.
+`POST /mcp` is the MCP endpoint. `GET /healthz`, `GET /readyz` and `GET /version` need no
+credential — a platform health check arrives without one, and a health endpoint that 401s marks
+a deploy unhealthy forever.
+
+**`/healthz` and `/readyz` answer different questions, and the difference matters here.**
+`/healthz` is liveness and never opens the database, because this deploy rebuilds it at boot and
+a check that failed during the rebuild would keep the service from ever coming up. The cost of
+that is a blind spot: it still returns `ok` when an ingest has failed and every tool call is
+about to return `-32003`. `/readyz` closes it — it reads each source's ingest provenance and
+returns `503` with a reason when a source is missing or loaded no rows:
+
+```console
+$ curl -s https://maple-procure.onrender.com/readyz | jq -c '{status, tenders: .sources.tenders.source_row_count}'
+{"status":"ready","tenders":937}
+```
+
+Leave `/healthz` as the platform health check and point external monitoring at `/readyz`.
 
 Tokens are configured as space-separated `subject:secret:scopes` entries. The server refuses to
 start if none are set, rather than serving 401 to everyone including its owner. `subject` is a

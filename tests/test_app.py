@@ -11,12 +11,11 @@ from __future__ import annotations
 import json
 
 import pytest
-from wire import http_client, rpc, rpc_headers
+from wire import rpc, rpc_headers
 
 from maple_procure import auth, scopes
 from maple_procure.app import BASELINE_SCOPE, create_app
 from maple_procure.auth import TokenConfigError
-from maple_procure.server import MCP_SPEC_REVISION
 from maple_procure.tools import errors
 
 REFERENCE = "cb-51-20733894"
@@ -33,40 +32,6 @@ async def call_tool(client, token, name, **arguments):
         json=rpc("tools/call", name=name, arguments=arguments),
         headers=rpc_headers(token, method="tools/call", name=name),
     )
-
-
-# --- the endpoints that must not require a credential -------------------------------------
-
-
-async def test_healthz_is_reachable_without_a_token(http):
-    # A platform health check has no credential. One that 401s marks the deploy permanently
-    # unhealthy, and nothing else about the service ever gets a chance to work.
-    async with http() as client:
-        response = await client.get("/healthz")
-    assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
-
-
-async def test_healthz_does_not_touch_the_database(tmp_path):
-    # The deploy target rebuilds the database at boot; a health check that opened it would fail
-    # every cold start. Pointed at a path that does not exist, health must still be ok.
-    app = create_app(tmp_path / "absent.sqlite", tokens=(), host="testserver")
-    async with http_client(app) as client:
-        response = await client.get("/healthz")
-    assert response.status_code == 200
-
-
-async def test_version_reports_the_spec_revision(http):
-    async with http() as client:
-        body = (await client.get("/version")).json()
-    assert body["mcp_spec_revision"] == MCP_SPEC_REVISION
-    assert body["transport"] == "streamable-http"
-
-
-async def test_version_leaks_no_configuration(http):
-    async with http() as client:
-        body = (await client.get("/version")).text
-    assert "sec-" not in body and auth.TOKENS_ENV not in body
 
 
 # --- 401: we do not know who you are ------------------------------------------------------

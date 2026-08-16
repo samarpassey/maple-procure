@@ -8,8 +8,11 @@ Two layers of refusal, and they answer different questions:
   checked in the tool handlers, where the refusal reaches the model as a readable error with a
   remedy rather than as a transport failure it cannot interpret.
 
-`/healthz` and `/version` sit outside the guarded mount: a platform health check arrives with no
-credentials, and a health endpoint that 401s marks the deploy unhealthy forever.
+`/healthz`, `/readyz` and `/version` sit outside the guarded mount: a platform health check
+arrives with no credentials, and a health endpoint that 401s marks the deploy unhealthy forever.
+
+`/healthz` and `/readyz` are split because they answer different questions and only one of them
+can be the platform's health check. See each one's docstring.
 """
 
 from __future__ import annotations
@@ -24,7 +27,7 @@ from fastapi import FastAPI
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from . import auth, observability, scopes, tools
+from . import auth, db, observability, scopes, tools
 from .auth import AuthError, Token, TokenConfigError
 from .confirm import ConfirmationStore
 from .db import DEFAULT_DB
@@ -144,6 +147,39 @@ def create_app(
         """
         return {"status": "ok"}
 
+    @app.get("/readyz")
+    def readyz() -> JSONResponse:
+        """Readiness: is there anything to answer *with*?
+
+        Split from `/healthz` because only one of the two can be the platform health check, and
+        that one has to stay cheap and true while the database rebuilds at boot — otherwise the
+        deploy never comes up. The cost of that is a liveness check which still says `ok` when
+        an ingest has failed and every tool call is about to return `-32003`. So the failure
+        this endpoint exists to catch is precisely the one `/healthz` is designed not to see:
+        the process is alive and has nothing to serve. Point external monitoring here.
+
+        Deliberately sync, so the sqlite reads run in a threadpool rather than on the event
+        loop.
+        """
+        try:
+            connection = db.open_db(db_path)
+        except db.DatabaseMissingError as error:
+            return _not_ready(str(error))
+        try:
+            sources = {
+                table: db.provenance(connection, table).as_dict() for table in db.SOURCE_NAMES
+            }
+        except db.MissingProvenanceError as error:
+            return _not_ready(str(error))
+        finally:
+            connection.close()
+        # A recorded run that loaded nothing is not readiness. It means the source answered and
+        # the parse produced no rows, which serves empty results rather than an honest failure.
+        empty = sorted(name for name, source in sources.items() if not source["source_row_count"])
+        if empty:
+            return _not_ready(f"ingested, but no rows loaded for: {', '.join(empty)}")
+        return JSONResponse({"status": "ready", "sources": sources})
+
     @app.get("/version")
     async def version() -> dict[str, str]:
         return {
@@ -157,6 +193,15 @@ def create_app(
     # — `/mcp` included — lands behind the token.
     app.mount("/", BearerAuth(mcp_app, resolved))
     return app
+
+
+def _not_ready(reason: str) -> JSONResponse:
+    """503, not 500: the process is fine, the data is not, and a monitor should keep retrying.
+
+    The reason is echoed because these messages are authored in `db.py` and say what to do
+    about it — a monitor's alert is more useful carrying "run `make ingest`" than a bare code.
+    """
+    return JSONResponse({"status": "unavailable", "reason": reason}, status_code=503)
 
 
 def _version() -> str:

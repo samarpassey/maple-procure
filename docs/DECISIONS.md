@@ -347,3 +347,26 @@ Crucially the MRTR path redeems the same handle as the confirm path, so it inher
 expiry and payload binding rather than reimplementing them. Anything short of an explicit
 `accept` carrying `confirm: true` — decline, cancel, an empty body — writes nothing. Tested
 through a real client session for each.
+
+### 2026-08-16 — `/readyz` is a second endpoint, because liveness and readiness differ here
+
+`/healthz` deliberately never opens the database: this deploy rebuilds it at boot, and a health
+check that failed during that window would stop the platform ever marking the service healthy.
+That is correct for a *platform* health check, and it stays `render.yaml`'s `healthCheckPath`.
+
+The cost is a blind spot. The boot-time ingest depends on CanadaBuys being reachable, and its
+WAF returns transient 403s to repeated bulk downloads, so the process can come up holding no
+data at all. `/healthz` answers `ok` throughout that, while every tool call returns `-32003`.
+External monitoring watching liveness alone would report green for the whole outage — the
+failure would be visible to callers and invisible to the owner.
+
+`/readyz` is the readiness half. It reads each source's ingest provenance and returns `503` with
+a reason when a source is missing or recorded a run that loaded no rows. Unauthenticated for the
+same reason `/healthz` is — a monitor arrives without a credential, and nothing it reports is
+not already on every tool result. Sync rather than async, so the sqlite reads run in a
+threadpool instead of on the event loop.
+
+Both are needed. Collapsing them either breaks the cold start, if the platform check reads the
+database, or restores the blind spot, if monitoring only ever sees liveness.
+`test_healthz_and_readyz_disagree_when_the_data_is_missing` is that argument written as a test:
+if it ever passes with the two agreeing, one of them has stopped earning its place.

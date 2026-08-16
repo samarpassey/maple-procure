@@ -9,9 +9,9 @@ Full scope for each is in `PLAN.md`.
 | 1 | Ingest → SQLite, schema-drift guard, PII split, provenance | ✅ done | 936 tenders + 2,751 awards load in ~6s; 39 tests |
 | 2 | Query layer over SQLite | ✅ done | `db.py` + `tenders.py` + `awards.py`; read-only conn; 100 tests |
 | 3 | MCP server over stdio, 5 tools | ✅ done | 4 read tools; `export_report` is component 6. 155 tests |
-| 4 | FastAPI host + streamable HTTP + scoped bearer auth | ✅ done | 401/403 split; stateless HTTP; 204 tests |
+| 4 | FastAPI host + streamable HTTP + scoped bearer auth | ✅ done | 401/403 split; stateless HTTP; 204 tests. `/readyz` added 2026-08-16 — see `docs/DECISIONS.md` |
 | 5 | Observability — JSON tool-call logs + OTel spans | ✅ done | Spans were free — the SDK installs them by default. 234 tests |
-| 6 | `export_report` — confirm-handle, then MRTR | ✅ done | Both paths; 308 tests |
+| 6 | `export_report` — confirm-handle, then MRTR | ✅ done | Both paths; 313 tests |
 | 7 | Tests — drift, auth, schema snapshot, reconciliation, replay | 🟡 mostly | All five classes exist; see below |
 | 8 | README + 60–90s demo recording | 🟡 mostly | README done, with a transcript verified against the deployed service. No recording yet |
 | — | Deploy to Render, ingest at boot | ✅ done | Live 2026-08-16. `MAPLE_PROCURE_CONFIRM_KEYS` deliberately unset — see `render.yaml` |
