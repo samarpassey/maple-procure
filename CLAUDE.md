@@ -35,7 +35,7 @@ SQLite, FastAPI host for streamable HTTP.
 | File | When |
 |---|---|
 | `PROGRESS.md` | **Start of every session.** Component states and next step. |
-| `PLAN.md` | Before starting a component. Scope, hour budget, cut line. |
+| `PLAN.md` | Before starting a component. Scope and the order scope gets dropped in. |
 | `docs/DATA.md` | Touching ingest, columns, or anything about the source files. |
 | `docs/SPEC-NOTES.md` | Touching the MCP server, transports, auth, or the export flow. |
 | `docs/DECISIONS.md` | When a choice feels arbitrary — it probably was decided already. |
@@ -47,4 +47,5 @@ are opened.
 ## Repo conventions
 
 - Package is `src/maple_procure/`. Tests mirror it under `tests/`.
-- Public-facing repo. No reference to any employer, job posting, or interview in any file.
+- Public-facing repo. Committed files describe the code and nothing else — no notes to self, no
+  personal context, no third-party names.

@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-The MIT licence above covers this software only.
-
-The procurement data this server indexes is published by Public Services and
-Procurement Canada on CanadaBuys under the Open Government Licence – Canada:
-https://open.canada.ca/en/open-government-licence-canada
-
-That data is not redistributed in this repository. It is downloaded at runtime
-by `make ingest` from the official CanadaBuys endpoints. This project is not
-affiliated with or endorsed by the Government of Canada.

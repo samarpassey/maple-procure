@@ -13,13 +13,14 @@ Full scope for each is in `PLAN.md`.
 | 5 | Observability — JSON tool-call logs + OTel spans | ✅ done | Spans were free — the SDK installs them by default. 234 tests |
 | 6 | `export_report` — confirm-handle, then MRTR | ✅ done | Both paths; 308 tests |
 | 7 | Tests — drift, auth, schema snapshot, reconciliation, replay | 🟡 mostly | All five classes exist; see below |
-| 8 | README + 60–90s demo recording | ⬜ next | |
-| — | Deploy to Render, ingest at boot | ⬜ | after 4. See `docs/DECISIONS.md` |
+| 8 | README + 60–90s demo recording | 🟡 mostly | README done, with a transcript verified against the deployed service. No recording yet |
+| — | Deploy to Render, ingest at boot | ✅ done | Live 2026-08-16. `MAPLE_PROCURE_CONFIRM_KEYS` deliberately unset — see `render.yaml` |
 
 ## Next step
 
-Component 8, the README and the 60–90s demo. All five tools work over both transports; the
-remaining work is showing it.
+The demo recording — the last of component 8, and the only work outstanding in the repo. The
+README is written, and the session it quotes is real output from the deployed service, not an
+illustration. All five tools work over both transports; what is left is showing it.
 
 The demo script, from `PLAN.md` §8 — the refusal is the money shot:
 
@@ -28,19 +29,13 @@ The demo script, from `PLAN.md` §8 — the refusal is the money shot:
    repeat the floor caveat from `notes`.
 3. Ask for an export and get a **preview instead of a file**, then approve it.
 
-Two things to verify while recording rather than assume:
-
-- **Does a real model repeat the `notes`?** That is the open bet of components 3 and 5 and the
-  demo is the first honest test of it. If it does not, the wording changes — that is exactly the
-  kind of note `.claude/rules/tools.md` says belongs in the README.
-- **Which confirmation path does the client take?** Claude Desktop and Claude Code negotiate
-  `2025-11-25`, so expect the confirm-handle path, not the elicitation prompt. Worth showing the
-  handle path since that is what viewers will actually get.
+Both questions the recording was once meant to settle were answered by the live session of
+2026-08-16, so recording is now a matter of showing the behaviour rather than discovering it:
+the `notes` bet held, and Claude Desktop takes the confirm-handle path because it negotiates
+`2025-11-25`, so the elicitation prompt never appears. Both are written up under Open threads.
 
 Component 7's five test classes all exist (drift, auth boundary, schema snapshot,
-reconciliation, confirmation). What is left is the deploy to Render, which needs
-`MAPLE_PROCURE_CONFIRM_KEYS` set — without it each restart mints a fresh key and in-flight
-handles stop working.
+reconciliation, confirmation).
 
 Note for the demo: `ttlMs`/`cacheScope` are only visible on a `2026-07-28` connection. Today's
 Claude Desktop and Claude Code negotiate `2025-11-25` via the legacy `initialize`, where the SDK

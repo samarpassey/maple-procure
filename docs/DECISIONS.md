@@ -179,7 +179,7 @@ later as a permission error with no visible cause.
 ### 2026-08-16 — Component 3 ships four tools, not the five in the plan
 
 `PLAN.md` lists `export_report` in the component 3 tool table with its behaviour deferred to
-§6, which has its own two-hour budget. Building it now would mean building it twice, and a
+§6, where it is built once and properly. Building it now would mean building it twice, and a
 placeholder that appears in `tools/list` without working would break the standing rule against
 publishing a capability that is not in the code. `TOOL_ORDER` in `tools/__init__.py` is where it
 joins, and the schema snapshot will show the addition as a reviewable diff.

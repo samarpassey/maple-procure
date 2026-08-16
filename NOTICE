@@ -1,0 +1,11 @@
+The MIT licence in LICENSE covers this software only.
+
+The procurement data this server indexes is published by Public Services and
+Procurement Canada on CanadaBuys under the Open Government Licence – Canada:
+https://open.canada.ca/en/open-government-licence-canada
+
+Contains information licensed under the Open Government Licence – Canada.
+
+That data is not redistributed in this repository. It is downloaded at runtime
+by `make ingest` from the official CanadaBuys endpoints. This project is not
+affiliated with or endorsed by the Government of Canada.

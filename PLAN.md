@@ -1,7 +1,7 @@
 # maple-procure — build plan
 
 An MCP server over Canada's public tender and award data (CanadaBuys, Open Government
-Licence – Canada). Target: **~17h**, cut line at hour 12.
+Licence – Canada).
 
 Verified 2026-08-15 against live sources, not from memory.
 
@@ -24,11 +24,11 @@ Awards add: `supplierLegalName`, `contractAmount`, `totalContractValue`, `contra
 
 ## Components, in build order
 
-### 0 — Skeleton (0.5h)
+### 0 — Skeleton
 `uv init`, pin `mcp==2.0.0`, pytest, ruff. `Makefile`: `ingest`, `test`, `serve-stdio`, `serve-http`.
 MIT LICENSE + OGL attribution in README. `.gitignore` the DB and raw CSVs.
 
-### 1 — Ingest (2.5h)
+### 1 — Ingest
 `ingest.py`: stream-download → validate → normalise → SQLite.
 - **Schema-drift guard**: assert the expected column set; fail loudly, never silently.
 - Drop `-fra` duplicates; keep English + language-neutral columns.
@@ -40,11 +40,11 @@ MIT LICENSE + OGL attribution in README. `.gitignore` the DB and raw CSVs.
 - FTS5 virtual table over title + description.
 - Ship `tests/fixtures/sample_tenders.csv` (~50 rows). Never commit the DB.
 
-### 2 — Query layer (1.5h)
+### 2 — Query layer
 `db.py` — plain functions, parameterised SQL only, no ORM. Every function returns
 `(rows, provenance)`. Tested independently of MCP.
 
-### 3 — MCP server, stdio, 5 tools (3h)
+### 3 — MCP server, stdio, 5 tools
 `server.py`. Deterministic `tools/list` order; `ttlMs` + `cacheScope` on list results.
 
 Shipped with **four** tools — `export_report` is built in §6 rather than twice. See
@@ -61,19 +61,19 @@ Shipped with **four** tools — `export_report` is built in §6 rather than twic
 Every result carries `as_of`, `source_file`, `row_count`. Tool descriptions are prompt
 engineering — write them for the model and record why in the README.
 
-### 4 — HTTP + FastAPI + auth (2h)
+### 4 — HTTP + FastAPI + auth
 FastAPI host app, streamable-HTTP MCP mounted under it. `/healthz`, `/version`.
 Bearer token middleware; tokens carry scopes (`read`, `export`, `pii`). 401 vs 403 distinguished.
 README states plainly that production would use the OAuth 2.1 resource-server flow — this is a
 static-token stand-in, named as such.
 
-### 5 — Observability (1.5h)
+### 5 — Observability
 MCP Logging is deprecated in this spec; migration is stderr / OpenTelemetry.
 - One structured JSON line per tool call: request id, tool, arg *shape* (values redacted),
   duration ms, rows returned, outcome, token subject.
 - OTel span per tool call, reading `traceparent` from `_meta` per the new convention.
 
-### 6 — export_report, human-in-the-loop (2h)
+### 6 — export_report, human-in-the-loop
 Two paths, fallback built first:
 1. **Confirm-handle (always works).** First call returns a rendered preview plus a server-minted
    handle, and writes nothing. Second call with the handle executes. This is the spec's own
@@ -84,7 +84,7 @@ Two paths, fallback built first:
 Handles are single-use, expire in 5 min, and are bound to the exact payload hash — a changed
 payload invalidates the confirmation.
 
-### 7 — Tests (2.5h)
+### 7 — Tests
 - **Schema drift** — mutated header fixture must fail ingest.
 - **Auth boundary** — no token / wrong scope / expired; `pii` scope gates contacts; `export`
   scope gates writes.
@@ -93,14 +93,14 @@ payload invalidates the confirmation.
 - **Confirmation** — export without a handle writes nothing; replayed handle rejected; mutated
   payload rejected.
 
-### 8 — README + demo (2h)
+### 8 — README + demo
 60–90s recording at the top: Claude finding open tenders, pulling award history for a supplier,
 then being *refused* an export until the human confirms. The refusal is the money shot.
 Then: connector pattern, auth model, provenance, tool-description rationale, and
 `KNOWN_LIMITATIONS.md` — federal only, refresh cadence, no attachment text, FTS not semantic,
 static tokens.
 
-## Cut line — at hour 12, in this order
+## If scope has to shrink, drop in this order
 1. OTel spans (keep JSON logs)
 2. `summarize_spend`
 3. MRTR path (keep confirm-handle)

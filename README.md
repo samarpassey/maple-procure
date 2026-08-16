@@ -18,8 +18,8 @@ one.
 ## Try it live
 
 The server is deployed at `https://maple-procure.onrender.com` (Render free tier — the
-first request after idle triggers a fresh ingest from CanadaBuys, so give a cold start
-~30 seconds).
+first request after idle triggers a fresh ingest from CanadaBuys, so give a cold start up to a
+minute — measured at 41s from fully idle).
 
 A read-only demo token is published here on purpose. It can search tenders and awards;
 it cannot export reports or read buyer contact details.
@@ -380,4 +380,5 @@ refresh cadence and the column map are documented in [`docs/DATA.md`](docs/DATA.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). The licence covers this software, not the government data it indexes.
+MIT — see [LICENSE](LICENSE). The licence covers this software, not the government data it
+indexes; the terms for that data are in [NOTICE](NOTICE).
