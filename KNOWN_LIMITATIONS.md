@@ -3,9 +3,9 @@
 Everything here is true of the code as it stands. Anything fixed moves out of this file in the
 same commit as the fix.
 
-**Status: components 0–5 of 8 complete.** Ingest, the query layer, four read tools, both
-transports, scoped bearer auth and structured logging work. There is no `export_report`, so the
-server cannot write anything, and nothing is deployed.
+**Status: components 0–6 of 8 complete.** Ingest, the query layer, all five tools, both
+transports, scoped bearer auth, structured logging and the confirmed-write flow all work.
+Nothing is deployed, and there is no demo recording yet.
 
 ## Data coverage
 
@@ -59,11 +59,26 @@ server cannot write anything, and nothing is deployed.
 
 ## Human-in-the-loop
 
-- **`export_report` is not built.** Nothing this server exposes can write. The two paths below
-  describe the design in `PLAN.md` §6, not code that exists.
-- **MRTR will require client support.** On clients that do not implement Multi Round-Trip
-  Requests, `export_report` is to fall back to the two-call confirm-handle flow. The write is
-  gated either way, but the in-client prompt only appears on clients that support it.
+- **MRTR requires client support.** On clients that do not implement Multi Round-Trip Requests,
+  `export_report` falls back to the two-call confirm-handle flow. The write is gated either way,
+  but the in-client prompt only appears where the client declares form elicitation — which
+  today's Claude Desktop and Claude Code do not, since they negotiate `2025-11-25`.
+- **The confirmation gate is a gate, not proof of consent.** It guarantees two calls with a
+  server-minted handle in between. It cannot guarantee a *human* saw the preview: on the
+  handle path, a model that decides to pass the handle straight back has satisfied it. That is
+  why the preview text tells the model to ask first, and why the elicitation path exists for
+  clients that can show a real prompt.
+- **Spent handles are remembered in memory, per process.** Single use holds within one running
+  server. Two instances sharing `MAPLE_PROCURE_CONFIRM_KEYS` would each accept the same handle
+  once, so a replay across instances could write twice. Sound for the single-instance deploy
+  this targets; a multi-instance one needs shared storage.
+- **Handles do not survive a restart unless keys are configured.** With `MAPLE_PROCURE_CONFIRM_KEYS`
+  unset the key is generated at startup, so a restart invalidates every outstanding handle. The
+  failure is safe — the export is refused, not mis-written — but it looks like a bug.
+- **Exports accumulate.** Files are written under `exports/` and nothing deletes them. There is
+  no quota, and on an ephemeral disk they vanish with the instance.
+- **A report is written on the server, not delivered.** There is no download endpoint; the tool
+  returns a path. On a deployed instance that path is not reachable by the user at all.
 
 ## Observability
 

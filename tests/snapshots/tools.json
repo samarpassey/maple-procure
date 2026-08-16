@@ -238,5 +238,50 @@
       "title": "summarize_spendDictOutput",
       "type": "object"
     }
+  },
+  {
+    "description": "Write a report of specific tender notices to a file on the server, as markdown or CSV.\n\n**This tool never writes on the first call, by design.** Call it with `tender_refs` and it\nreturns a preview of the exact document plus a `confirm_handle`, having written nothing. To\nactually write, call it again with identical arguments plus that handle \u2014 or answer the\nconfirmation prompt, on clients that show one. Tell the user what the preview contains and let\nthem decide; do not confirm on their behalf because the flow looks unfinished.\n\nA handle lasts five minutes, works once, and is tied to the exact content previewed. If the\nnotices or the format change, the old handle stops matching and a fresh preview is needed.\n\nRequires the `export` scope. Reports contain notice summaries and links only \u2014 never buyer\ncontact details, whatever scopes the caller holds.",
+    "inputSchema": {
+      "properties": {
+        "confirm_handle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The handle from this tool's own preview response. Omit it to preview. Only send one the user has approved: supplying it is what causes the write. Never invent or guess a value.",
+          "title": "Confirm Handle"
+        },
+        "format": {
+          "default": "markdown",
+          "description": "'markdown' for a readable brief, or 'csv' for a spreadsheet.",
+          "title": "Format",
+          "type": "string"
+        },
+        "tender_refs": {
+          "description": "Exact reference numbers to include, as returned by search_tenders \u2014 for example ['MX-2026-12345']. Up to 50. References with no matching open notice are listed in the report as not found rather than silently dropped.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tender Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tender_refs"
+      ],
+      "title": "export_reportArguments",
+      "type": "object"
+    },
+    "name": "export_report",
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "export_reportDictOutput",
+      "type": "object"
+    }
   }
 ]

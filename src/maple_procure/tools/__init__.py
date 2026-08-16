@@ -6,25 +6,42 @@ registration order, so this tuple *is* the wire order — reordering it is a vis
 the schema snapshot test will say so.
 
 Search tools come before the tools that drill into what they found, which is also the order a
-model needs them in.
+model needs them in. `export_report` is last: it is the only one that writes.
 """
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from mcp.server.mcpserver import MCPServer
 
-from . import awards, tenders
+from ..confirm import ConfirmationStore
+from . import awards, export, tenders
 from .deps import OpenConnection
 
-#: The wire order of `tools/list`. `export_report` joins this in component 6.
-TOOL_ORDER = ("search_tenders", "get_tender", "search_awards", "summarize_spend")
+#: The wire order of `tools/list`.
+TOOL_ORDER = (
+    "search_tenders",
+    "get_tender",
+    "search_awards",
+    "summarize_spend",
+    "export_report",
+)
 
-_REGISTRARS = (tenders.register, awards.register)
+#: Where `export_report` writes. Server configuration — no argument can steer a path here.
+DEFAULT_EXPORT_DIR = Path("exports")
 
 
-def register_all(server: MCPServer, open_connection: OpenConnection) -> None:
-    for registrar in _REGISTRARS:
-        registrar(server, open_connection)
+def register_all(
+    server: MCPServer,
+    open_connection: OpenConnection,
+    *,
+    store: ConfirmationStore,
+    export_dir: Path = DEFAULT_EXPORT_DIR,
+) -> None:
+    tenders.register(server, open_connection)
+    awards.register(server, open_connection)
+    export.register(server, open_connection, store, export_dir)
 
 
-__all__ = ["TOOL_ORDER", "register_all"]
+__all__ = ["DEFAULT_EXPORT_DIR", "TOOL_ORDER", "register_all"]

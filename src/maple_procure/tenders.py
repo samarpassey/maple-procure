@@ -116,6 +116,27 @@ def search_tenders(
     return Result(rows, provenance(connection, "tenders"), total, coverage)
 
 
+def get_tenders(connection: sqlite3.Connection, references: list[str]) -> tuple[Result, list[str]]:
+    """Fetch several notices by reference, for `export_report`. Returns (result, not found).
+
+    Summary columns only, and never contacts: an export is a document that outlives the call,
+    so personal data must not be able to reach it by any argument combination.
+
+    The `IN` list is placeholders — `?` repeated — not the values; the references are bound.
+    """
+    if not references:
+        raise ValueError("tender_refs must name at least one reference number")
+    placeholders = ", ".join("?" * len(references))
+    statement = (
+        f"SELECT {', '.join(SUMMARY_COLUMNS)} FROM tenders "  # noqa: S608 — constants only
+        f"WHERE reference_number IN ({placeholders}) ORDER BY reference_number"
+    )
+    rows = [dict(row) for row in connection.execute(statement, references)]
+    found = {row["reference_number"] for row in rows}
+    missing = [reference for reference in references if reference not in found]
+    return Result(rows, provenance(connection, "tenders"), len(rows)), missing
+
+
 def get_tender(
     connection: sqlite3.Connection, reference_number: str, *, include_contact: bool = False
 ) -> Result:

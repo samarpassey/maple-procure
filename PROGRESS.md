@@ -11,33 +11,36 @@ Full scope for each is in `PLAN.md`.
 | 3 | MCP server over stdio, 5 tools | ✅ done | 4 read tools; `export_report` is component 6. 155 tests |
 | 4 | FastAPI host + streamable HTTP + scoped bearer auth | ✅ done | 401/403 split; stateless HTTP; 204 tests |
 | 5 | Observability — JSON tool-call logs + OTel spans | ✅ done | Spans were free — the SDK installs them by default. 234 tests |
-| 6 | `export_report` — confirm-handle, then MRTR | ⬜ next | SDK ships encrypted `request_state`; use it |
-| 7 | Tests — drift, auth, schema snapshot, reconciliation, replay | ⬜ | |
-| 8 | README + 60–90s demo recording | ⬜ | |
+| 6 | `export_report` — confirm-handle, then MRTR | ✅ done | Both paths; 308 tests |
+| 7 | Tests — drift, auth, schema snapshot, reconciliation, replay | 🟡 mostly | All five classes exist; see below |
+| 8 | README + 60–90s demo recording | ⬜ next | |
 | — | Deploy to Render, ingest at boot | ⬜ | after 4. See `docs/DECISIONS.md` |
 
 ## Next step
 
-Component 6, `export_report` — the last tool, and the only one that writes. Read `PLAN.md` §6
-and `docs/SPEC-NOTES.md` §2 first. Build the confirm-handle path **first and completely**: MRTR
-needs client support, and the human-in-the-loop refusal is the demo's whole point, so it cannot
-depend on the client.
+Component 8, the README and the 60–90s demo. All five tools work over both transports; the
+remaining work is showing it.
 
-What is already in place:
+The demo script, from `PLAN.md` §8 — the refusal is the money shot:
 
-- The `export` scope is parsed, carried on tokens, and tested — it just gates nothing yet. Add
-  `scopes.require(scopes.EXPORT)` in the handler, exactly as `get_tender` does for `pii`.
-- `tools/__init__.py:TOOL_ORDER` is where the fifth tool joins; the schema snapshot will show it.
-- The query layer is read-only by construction (`mode=ro`), so the writer needs its own
-  connection — see the component 2 entry in `docs/DECISIONS.md`.
-- Logging already covers it: the tool-call line records outcome and subject. Add `format` and
-  `confirm_handle` presence to `observability.LOGGABLE_ARGUMENTS` only after checking they carry
-  no free text; `tender_refs` must stay redacted.
+1. Find open tenders (`search_tenders`), citing `notice_url`.
+2. Pull a supplier's award history (`search_awards` / `summarize_spend`) and watch the model
+   repeat the floor caveat from `notes`.
+3. Ask for an export and get a **preview instead of a file**, then approve it.
 
-Non-negotiables from `.claude/rules/tools.md` and `tests.md` §5: it must be impossible to make
-it write on a single call, on any client, under any argument combination. Handles are
-single-use, expire in 5 minutes, and are bound to a payload hash. Assert on the filesystem, not
-just the return value. Use the SDK's `AESGCMRequestStateCodec` rather than a hand-rolled token.
+Two things to verify while recording rather than assume:
+
+- **Does a real model repeat the `notes`?** That is the open bet of components 3 and 5 and the
+  demo is the first honest test of it. If it does not, the wording changes — that is exactly the
+  kind of note `.claude/rules/tools.md` says belongs in the README.
+- **Which confirmation path does the client take?** Claude Desktop and Claude Code negotiate
+  `2025-11-25`, so expect the confirm-handle path, not the elicitation prompt. Worth showing the
+  handle path since that is what viewers will actually get.
+
+Component 7's five test classes all exist (drift, auth boundary, schema snapshot,
+reconciliation, confirmation). What is left is the deploy to Render, which needs
+`MAPLE_PROCURE_CONFIRM_KEYS` set — without it each restart mints a fresh key and in-flight
+handles stop working.
 
 Note for the demo: `ttlMs`/`cacheScope` are only visible on a `2026-07-28` connection. Today's
 Claude Desktop and Claude Code negotiate `2025-11-25` via the legacy `initialize`, where the SDK
@@ -51,12 +54,14 @@ from maple_procure import db, tenders, awards, scopes, server
 conn = db.open_db()                     # read-only; raises DatabaseMissingError
 tenders.search_tenders(conn, keywords=, category=, region=, closing_before=, limit=)
 tenders.get_tender(conn, reference_number, *, include_contact=False)
+tenders.get_tenders(conn, references)   # -> (Result, not-found refs); backs export_report
 awards.search_awards(conn, keywords=, supplier=, since=, until=, limit=)
 awards.summarize_spend(conn, group_by=, currency=, since=, until=, top_n=)
 
 with scopes.granted({"read", "pii"}, subject="analyst"):   # set per request by the HTTP layer
     ...                                 # scopes.require("pii") raises ScopeError
-mcp = server.build_server(db_path)      # tools registered in TOOL_ORDER, log middleware attached
+store = confirm.ConfirmationStore()     # mint/redeem; single-use, 5 min, content-bound
+mcp = server.build_server(db_path, store=store, export_dir=Path("exports"))
 app = app_module.create_app(db_path)    # FastAPI host; tokens from MAPLE_PROCURE_TOKENS
 ```
 
@@ -64,7 +69,8 @@ Queries return a `db.Result`. The tool layer sends `.as_dict()` plus `notes`: `r
 `row_count`, `total_matches`, `withheld`, `truncated`, `as_of`, `source_file`,
 `source_last_modified`, `source_row_count`, `coverage`, `notes`. Default limit 20, hard cap 100.
 
-Error codes: `-32001` invalid argument, `-32002` forbidden, `-32003` data unavailable.
+Error codes: `-32001` invalid argument, `-32002` forbidden, `-32003` data unavailable,
+`-32004` confirmation invalid (expired, spent, or bound to different content).
 
 ## Open threads
 

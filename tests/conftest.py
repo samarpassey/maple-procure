@@ -17,11 +17,13 @@ import anyio
 import pytest
 from mcp.client.session import ClientSession
 from mcp.shared.memory import create_client_server_memory_streams
+from mcp_types import ElicitResult
 from wire import http_client
 
 from maple_procure import auth, ingest, observability, scopes, server
 from maple_procure import db as db_module
 from maple_procure.app import create_app
+from maple_procure.confirm import ConfirmationStore
 from maple_procure.sources import AWARDS_CURRENT_FY, OPEN_TENDERS
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -72,9 +74,38 @@ def log_records(buffer, event: str | None = None) -> list[dict]:
 
 
 @pytest.fixture
-def mcp_server(fixture_db_path):
-    """The real server, pointed at the fixture database."""
-    return server.build_server(fixture_db_path)
+def export_dir(tmp_path):
+    """Where `export_report` writes in tests. Asserted on directly — the rules require
+    checking the filesystem, not just what the tool claimed."""
+    return tmp_path / "exports"
+
+
+@pytest.fixture
+def store():
+    """A confirmation store with a settable clock, so expiry is testable without sleeping."""
+    return ConfirmationStore(keys=[b"k" * 32])
+
+
+@pytest.fixture
+def mcp_server(fixture_db_path, store, export_dir):
+    """The real server, pointed at the fixture database and a temporary export directory."""
+    return server.build_server(fixture_db_path, store=store, export_dir=export_dir)
+
+
+@pytest.fixture
+def clocked_server(fixture_db_path, export_dir):
+    """`(server, advance)` — a server whose confirmation clock moves on demand.
+
+    The handle TTL is five minutes; a test that proved expiry by sleeping through it would be
+    unusable. Returns a function that jumps the clock forward instead.
+    """
+    now = [1000.0]
+    built = server.build_server(
+        fixture_db_path,
+        store=ConfirmationStore(keys=[b"k" * 32], ttl=300.0, clock=lambda: now[0]),
+        export_dir=export_dir,
+    )
+    return built, lambda seconds: now.__setitem__(0, now[0] + seconds)
 
 
 @pytest.fixture
@@ -89,14 +120,22 @@ def read_only_scopes():
         yield granted
 
 
+async def _accept_elicitation(context, params):
+    """Stand-in for a user clicking yes. Only its presence matters for capability detection."""
+    return ElicitResult(action="accept", content={"confirm": True})
+
+
 @asynccontextmanager
-async def _connected(mcp_server) -> AsyncIterator[ClientSession]:
+async def _connected(mcp_server, *, elicitation: bool = False) -> AsyncIterator[ClientSession]:
     """A client session speaking `2026-07-28` to the server over in-memory streams.
 
     Goes through the real protocol, so it sees what a client sees: the negotiated version,
     the cache hints, and the serialised tool list. `discover()` rather than `initialize()` is
     what selects the 2026 wire — a legacy `initialize` handshake negotiates `2025-11-25`, and
     the SDK correctly strips 2026-era fields such as `ttlMs` from those responses.
+
+    `elicitation=True` makes the client declare form elicitation, which is what tips
+    `export_report` onto the MRTR path instead of returning a confirm-handle.
     """
     low = mcp_server._lowlevel_server
     async with create_client_server_memory_streams() as ((cr, cw), (sr, sw)):
@@ -104,7 +143,8 @@ async def _connected(mcp_server) -> AsyncIterator[ClientSession]:
             task_group.start_soon(
                 lambda: low.run(sr, sw, low.create_initialization_options(), raise_exceptions=True)
             )
-            async with ClientSession(cr, cw) as session:
+            callback = _accept_elicitation if elicitation else None
+            async with ClientSession(cr, cw, elicitation_callback=callback) as session:
                 await session.discover()
                 yield session
             task_group.cancel_scope.cancel()
@@ -121,9 +161,11 @@ HTTP_TOKENS = (
 
 
 @pytest.fixture
-def http_app(fixture_db_path):
+def http_app(fixture_db_path, store, export_dir):
     """The host app on the fixture database, with tokens injected rather than read from env."""
-    return create_app(fixture_db_path, tokens=HTTP_TOKENS, host="testserver")
+    return create_app(
+        fixture_db_path, tokens=HTTP_TOKENS, host="testserver", store=store, export_dir=export_dir
+    )
 
 
 @pytest.fixture
@@ -146,7 +188,7 @@ def connected(mcp_server):
     the assertions have already passed — a green test with a red exit.
     """
 
-    def factory():
-        return _connected(mcp_server)
+    def factory(*, elicitation: bool = False):
+        return _connected(mcp_server, elicitation=elicitation)
 
     return factory

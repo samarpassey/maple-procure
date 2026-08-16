@@ -24,8 +24,9 @@ from fastapi import FastAPI
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from . import auth, observability, scopes
+from . import auth, observability, scopes, tools
 from .auth import AuthError, Token, TokenConfigError
+from .confirm import ConfirmationStore
 from .db import DEFAULT_DB
 from .server import MCP_SPEC_REVISION, SERVER_NAME, build_server
 
@@ -89,6 +90,8 @@ def create_app(
     *,
     tokens: tuple[Token, ...] | None = None,
     host: str | None = None,
+    store: ConfirmationStore | None = None,
+    export_dir: Path | str = tools.DEFAULT_EXPORT_DIR,
 ) -> FastAPI:
     """Build the host application.
 
@@ -106,7 +109,7 @@ def create_app(
         )
 
     observability.configure()
-    mcp = build_server(db_path)
+    mcp = build_server(db_path, store=store, export_dir=export_dir)
     # The MCP app owns the full `/mcp` path and is mounted at the root, rather than owning "/"
     # and being mounted at `/mcp`. The latter reads better but makes Starlette 307 a POST to
     # `/mcp` over to `/mcp/`, and a redirected POST is exactly the kind of thing an MCP client

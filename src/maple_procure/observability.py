@@ -49,6 +49,10 @@ LOGGABLE_ARGUMENTS = frozenset(
         "until",
         "closing_before",
         "category",
+        # export_report. `format` is one of two words. `confirm_handle` is deliberately absent:
+        # it is a sealed capability token, and `str(N)` still shows whether one was presented,
+        # which is the part worth auditing. `tender_refs` is a list and logs as its type.
+        "format",
     }
 )
 

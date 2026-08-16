@@ -6,9 +6,9 @@ Ask *"which IT tenders close in the next 30 days?"* or *"who has won snow-remova
 Ontario, and for how much?"* and get an answer built from official CanadaBuys records, with a link
 to the government notice behind every row.
 
-> **Status: under construction.** The four read tools work, over stdio and over streamable HTTP
-> behind a scoped bearer token, with a structured log line per call. `export_report` is not
-> built, and nothing is deployed yet.
+> **Status: under construction.** All five tools work, over stdio and over streamable HTTP
+> behind a scoped bearer token, with a structured log line per call. Nothing is deployed yet
+> and there is no demo recording.
 > This README will not describe a capability until it exists in the code. Current state is in
 > [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
 > [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
@@ -21,10 +21,32 @@ to the government notice behind every row.
 | `get_tender` | Everything on one notice. | ✅ |
 | `search_awards` | Who won what, when, and for how much? | ✅ |
 | `summarize_spend` | Totals by buyer, supplier, category or period. | ✅ |
-| `export_report` | Draft a brief — **only after a human confirms the write**. | not built |
+| `export_report` | Write a brief — **only after a human confirms**. | ✅ |
 
 Every result carries the source file it came from and when that file was last ingested, so an
 answer can always be dated and traced back to the official notice.
+
+## The write needs two calls
+
+`export_report` is the only tool that writes, and it cannot be made to write on a single call —
+on any client, under any argument combination. The first call renders the exact document,
+returns it as a preview, and writes nothing. Writing needs a second call carrying the
+`confirm_handle` the preview minted.
+
+A handle is sealed with the SDK's AES-256-GCM `request_state` codec, so a client cannot read or
+forge one. It expires in five minutes, works exactly once, and is bound to a hash of the
+rendered content — change the notices or the format and the old handle stops matching, because
+what a human approved was a document, not an argument list.
+
+Clients that declare form elicitation get a real prompt instead (MRTR: the server returns
+`input_required` and the client retries with the answer). Both paths redeem the same handle, so
+the optional one is not a weaker gate. Today's Claude Desktop and Claude Code negotiate
+`2025-11-25`, so in practice you will see the handle.
+
+What this does **not** prove is that a human read the preview — on the handle path a model that
+passes the handle straight back has satisfied the mechanism. That is why the preview text tells
+the model to ask first, and why it is listed in
+[`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
 
 ## Connect a client
 
@@ -69,6 +91,10 @@ unhealthy forever.
 Tokens are configured as space-separated `subject:secret:scopes` entries. The server refuses to
 start if none are set, rather than serving 401 to everyone including its owner. `subject` is a
 label for logs, not a credential.
+
+Set `MAPLE_PROCURE_CONFIRM_KEYS` (space-separated, each ≥32 bytes) to keep export confirmations
+valid across restarts. Left unset, a key is generated at startup and outstanding handles stop
+working when the process does.
 
 ### The auth model, stated plainly
 
@@ -125,6 +151,8 @@ than a persisted volume would:
 - Build: `make install`
 - Start: `make ingest && HOST=0.0.0.0 MAPLE_PROCURE_HOST=<app>.onrender.com make serve-http`
 
+Set `MAPLE_PROCURE_TOKENS` and `MAPLE_PROCURE_CONFIRM_KEYS` in the dashboard, not in the repo.
+
 `PORT` comes from the platform. `MAPLE_PROCURE_HOST` matters because the SDK enables
 DNS-rebinding protection when the host looks like localhost.
 
@@ -156,6 +184,12 @@ line, totals versus individual contracts.
 no synonyms. Left unsaid, a model responds to an empty result by adding more words, which can
 only narrow it further. So the `keywords` description states that adding words narrows the
 search and to try fewer, and that `OR` and `NEAR` are ordinary words here, not operators.
+
+**A half-finished flow reads like a bug worth working around.** `export_report` returning a
+preview instead of a file looks, to a model, like a step it should complete. So its description
+opens by saying the first call never writes *by design*, and both the description and the
+preview's own `notes` say to ask the user before sending the handle back. The mechanism blocks
+a single-call write on its own; this wording is what stops the second call being automatic.
 
 ## Quick start
 

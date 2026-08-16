@@ -17,6 +17,7 @@ from typing import Any
 
 from mcp.shared.exceptions import MCPError
 
+from ..confirm import ConfirmationError
 from ..db import DatabaseMissingError, MissingProvenanceError
 from ..scopes import ScopeError
 
@@ -26,12 +27,20 @@ INVALID_ARGUMENT = -32001
 FORBIDDEN = -32002
 #: The server is fine; its data is not there. Nobody has run `make ingest`.
 DATA_UNAVAILABLE = -32003
+#: A confirmation handle that cannot be honoured — expired, spent, or bound to other content.
+#: Separate from INVALID_ARGUMENT because the remedy is specific: preview again.
+CONFIRMATION_INVALID = -32004
 
 # `remedy` tells the caller what to do next. The reader is usually a model deciding what to
 # say to a user, and "do not retry as-is" prevents a retry loop that cannot succeed.
 # First match wins, so subclasses must precede their bases.
 _MAPPING: tuple[tuple[type[Exception], int, str], ...] = (
     (ScopeError, FORBIDDEN, "this needs a token carrying the missing scope; do not retry as-is"),
+    (
+        ConfirmationError,
+        CONFIRMATION_INVALID,
+        "call export_report again without confirm_handle to preview and get a fresh one",
+    ),
     (DatabaseMissingError, DATA_UNAVAILABLE, "run `make ingest` on the server host"),
     (MissingProvenanceError, DATA_UNAVAILABLE, "run `make ingest` on the server host"),
     (ValueError, INVALID_ARGUMENT, "adjust the arguments and call again"),

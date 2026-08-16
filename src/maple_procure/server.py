@@ -18,8 +18,10 @@ from pathlib import Path
 import anyio
 from mcp.server.caching import CacheHint
 from mcp.server.mcpserver import MCPServer
+from mcp.server.request_state import RequestStateSecurity
 
-from . import observability, scopes, tools
+from . import confirm, observability, scopes, tools
+from .confirm import ConfirmationStore
 from .db import DEFAULT_DB, open_db
 
 SERVER_NAME = "maple-procure"
@@ -53,12 +55,18 @@ CACHE_HINTS = {
 }
 
 
-def build_server(db_path: Path | str = DEFAULT_DB) -> MCPServer:
+def build_server(
+    db_path: Path | str = DEFAULT_DB,
+    *,
+    store: ConfirmationStore | None = None,
+    export_dir: Path | str = tools.DEFAULT_EXPORT_DIR,
+) -> MCPServer:
     """Construct the server with its tools registered in a fixed order.
 
-    `db_path` is a parameter so tests can point the whole server at a fixture database. The
-    file is not opened here: a missing database must surface as a tool error the caller can
-    read, not as a crash at startup that leaves them with no server to ask.
+    `db_path`, `store` and `export_dir` are parameters so a test can point the whole server at
+    a fixture database, a fast clock, and a temporary directory. The database file is not
+    opened here: a missing one must surface as a tool error the caller can read, not as a crash
+    at startup that leaves them with no server to ask.
     """
 
     def open_connection() -> sqlite3.Connection:
@@ -72,8 +80,18 @@ def build_server(db_path: Path | str = DEFAULT_DB) -> MCPServer:
         cache_hints=CACHE_HINTS,
         # Registered here rather than per transport, so stdio and HTTP are observed alike.
         middleware=observability.middleware(),
+        # Governs MRTR `requestState`. Aligned with the confirmation TTL so the two rounds of
+        # an elicited export cannot outlive the handle they carry.
+        request_state_security=RequestStateSecurity(
+            keys=confirm.load_keys(), ttl=confirm.DEFAULT_TTL_SECONDS
+        ),
     )
-    tools.register_all(server, open_connection)
+    tools.register_all(
+        server,
+        open_connection,
+        store=store if store is not None else ConfirmationStore(),
+        export_dir=Path(export_dir),
+    )
     return server
 
 

@@ -300,3 +300,50 @@ The line carries `trace_id` when an OpenTelemetry exporter is configured, which 
 log to its span. That works because the SDK's `OpenTelemetryMiddleware` is outermost by default,
 so its span is already current when the line is written — being the *inner* middleware is a
 feature here, not an accident of ordering.
+
+### 2026-08-16 — A confirmation is bound to the rendered content, not to the arguments
+
+The obvious binding is the arguments: same `tender_refs`, same `format`, same handle. The SDK's
+`RequestStateBoundary` does exactly that for MRTR state, hashing method plus arguments.
+
+This binds to the sha256 of the **rendered document** instead, which is strictly stronger: it
+also invalidates a handle when the underlying data changed between the preview and the
+confirmation. What a human approved is a document, not an argument list.
+
+It has a consequence that shapes `exports.py`: rendering must be deterministic. A "generated at"
+line inside the report would change the hash between the two calls and no export could ever be
+confirmed. So the document carries `as_of` — the ingest time, which is what a procurement report
+needs anyway — and the write time lives in the filename. CSV is written with an explicit `\n`
+terminator for the same reason; the `csv` module's default `\r\n` is a platform-dependent hash.
+
+### 2026-08-16 — Single use is ours; everything else about the handle is the SDK's
+
+`AESGCMRequestStateCodec` makes a handle unforgeable and unreadable, and `RequestStateBoundary`
+adds expiry, audience and request binding to MRTR state. None of that provides **single use**: a
+sealed token is perfectly replayable unless something remembers it. So `ConfirmationStore` keeps
+a set of spent nonces, and that is the only piece of state this project holds in memory.
+
+It is redeemed *before* the write, not after. If the write then fails the handle is still spent
+and the export must be re-confirmed — the safe direction, since the alternative risks writing
+twice.
+
+The set is per process. Fine for one instance with five-minute handles; a multi-instance
+deployment would need shared storage, and `KNOWN_LIMITATIONS.md` says so rather than pretending
+otherwise.
+
+### 2026-08-16 — MRTR is the optional half, and is not a weaker gate
+
+The confirm-handle path was built first and works on any client that can call a tool. MRTR is
+layered on top: when a client declares form elicitation, round one returns an
+`InputRequiredResult` so the confirmation is a real prompt rather than a model deciding to pass
+a string back to itself.
+
+`ctx.elicit()` was rejected. It uses the back-channel — a server-to-client request — which
+stateless HTTP does not have (`can_send_request=False`), so it would raise on exactly the
+transport this server deploys with. MRTR's whole point is that the client re-issues the request
+instead.
+
+Crucially the MRTR path redeems the same handle as the confirm path, so it inherits single use,
+expiry and payload binding rather than reimplementing them. Anything short of an explicit
+`accept` carrying `confirm: true` — decline, cancel, an empty body — writes nothing. Tested
+through a real client session for each.
