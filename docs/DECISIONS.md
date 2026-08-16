@@ -54,6 +54,43 @@ day as the spec, a v2 server still answers the legacy `initialize` handshake so 
 working, and the SDK ships `OpenTelemetryMiddleware` and an encrypted `request_state` codec that
 components 5 and 6 would otherwise hand-roll.
 
+### 2026-08-16 — Fields are declared once, in `mapping.py`
+
+The first draft of ingest had three near-identical functions building per-table dicts, with the
+field names repeated again in the DDL and a third time in the INSERT column order — about 120
+lines of duplication and three places to forget a field. Replaced with one `Field` spec per
+column; the DDL, the INSERT, and the row builder all derive from those tuples. A field can no
+longer be added to one and missed in another, and `ingest.py` dropped from 333 to ~230 lines.
+
+A 250-line cap on Python files is enforced by `tests/test_file_sizes.py`. Raising it is allowed,
+but only as a deliberate diff someone has to review.
+
+### 2026-08-16 — `award_value` is a derived column, and never zero
+
+Two amount fields exist and both are mostly zero: `contractAmount` is 0 in 1,496 of 2,751 rows,
+`totalContractValue` in 866. Zero means "not disclosed", not "free". Ingest derives a single
+`award_value` — `totalContractValue` when positive, else `contractAmount`, else NULL — so
+aggregates have one honest field. Rows with no usable figure are excluded from totals rather
+than summed as zero, which would understate spend without saying so. 1,941 of 2,751 rows
+(70.6%) end up with a value; the rest are counted but not valued.
+
+### 2026-08-16 — Notice URLs are constructed, and NULL when they won't resolve
+
+Awards have no URL column, and 520 of 936 tenders have an empty `noticeURL` — where present it
+usually points at Ariba or MERX rather than CanadaBuys. Since every tool result is supposed to
+cite a government source, ingest builds the canonical `canadabuys.canada.ca` notice URL from the
+reference number. It resolves for `MX-`, `cb-` and `WS` prefixes (889 of 936) and 404s for
+legacy `PW-` and `SSC-` ones, so those get NULL. Emitting a link that breaks would be worse than
+emitting none. The publisher's own URL is preserved separately as `external_url`.
+
+### 2026-08-16 — Schema drift fails on removal, warns on addition
+
+A missing or renamed required column raises and aborts the load. A column we don't read is
+recorded on the ingest run and printed, but does not fail. Removals are the failure that would
+quietly fill a column with nulls and go unnoticed; additions are routine publisher behaviour and
+should not take the server down. Both files currently carry unread columns — 39 and 50 — almost
+all of them the French duplicates.
+
 ### 2026-08-16 — `data/` and `*.sqlite` are gitignored
 
 A committed database is a snapshot that silently goes stale and gets trusted. The repo ships the

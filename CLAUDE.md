@@ -26,6 +26,9 @@ SQLite, FastAPI host for streamable HTTP.
    descriptions, or anywhere else. If it ships, it works; if it doesn't work, it's in
    `KNOWN_LIMITATIONS.md`.
 6. **Docs change in the same commit as the code they describe.** A stale map is worse than no map.
+7. **No Python file over 250 lines** — enforced by `tests/test_file_sizes.py`. When a module
+   approaches the cap, that is the signal to split it, not to raise the cap. Declare a thing
+   once: fields live in `mapping.py` and the DDL, INSERT, and row builders all derive from them.
 
 ## Read these when
 

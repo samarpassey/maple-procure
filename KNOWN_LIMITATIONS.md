@@ -3,9 +3,7 @@
 Everything here is true of the code as it stands. Anything fixed moves out of this file in the
 same commit as the fix.
 
-**Status: component 0 of 8 complete.** The scaffold exists; no tools are implemented yet. The
-list below is the set of limitations the finished design accepts by choice — it will grow as
-implementation surfaces real ones.
+**Status: components 0–1 of 8 complete.** Data ingest works; no tools are implemented yet.
 
 ## Data coverage
 
@@ -21,6 +19,14 @@ implementation surfaces real ones.
   queries will underperform.
 - **No attachment contents.** Tender documents are linked but not downloaded or indexed. Answers
   are drawn from titles, descriptions and structured fields only.
+
+## Personal data
+
+- **Holding back the contacts table is not a complete guarantee.** Contact details are stored
+  separately from notices and gated behind the `pii` scope, but the source's free-text
+  description fields sometimes contain email addresses and phone numbers inline. A description
+  returned by a tool can therefore include personal data that the contacts gate never sees.
+  Detecting and redacting inline contact details in free text is not implemented.
 
 ## Search
 
@@ -42,9 +48,18 @@ implementation surfaces real ones.
 
 ## Correctness
 
-- **Amendments.** A notice can appear multiple times under one reference number with different
-  amendment numbers. Aggregates deduplicate to the latest amendment; totals will not match a naive
-  sum over the raw CSV, and the reconciliation test asserts the intended behaviour rather than the
-  naive one.
-- **Mixed currencies.** `contractCurrency` is not always CAD. Aggregates do not convert between
-  currencies and report per-currency totals instead.
+- **Only 70.6% of awards carry a dollar figure.** Both amount fields are zero on most rows, and
+  zero means "not disclosed" rather than "free". 810 of 2,751 FY2026-27 awards have no usable
+  value and are excluded from totals. Any spend figure is a floor, not a total, and the tools
+  report how many rows they were able to value.
+- **Mixed and missing currencies.** 2,527 awards are CAD, 178 have no currency at all, 42 are
+  USD and 4 EUR. No conversion is performed; totals are reported per currency.
+- **5% of tenders have no working notice link.** Canonical URLs are built from the reference
+  number and resolve for `MX-`, `cb-` and `WS` prefixes. Legacy `PW-` and `SSC-` references
+  404 on the modern site, so those rows carry no URL rather than a broken one.
+- **Region filters miss 126 open tenders** whose `regionsOfDelivery` is blank in the source.
+- **Closing times have no timezone.** The source publishes `2029-03-31T13:00:00` with no offset,
+  so times are stored exactly as given and should not be compared across zones.
+- **Amendments are separate notices.** Each amendment has its own reference number and is tagged
+  `Original` / `Amendment` / `Termination`. Counting notices is not the same as counting
+  contracts, and the tools count notices.

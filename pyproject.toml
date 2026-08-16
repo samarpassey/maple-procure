@@ -37,6 +37,10 @@ ignore = ["S101"]  # assert is fine in tests
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S"]
+# schema.py assembles DDL and INSERT statements from the field specs in mapping.py. Every
+# interpolated name is a module-level constant and every row value is bound as a parameter.
+# S608 stays active everywhere else — the query layer is where it earns its keep.
+"src/maple_procure/schema.py" = ["S608"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

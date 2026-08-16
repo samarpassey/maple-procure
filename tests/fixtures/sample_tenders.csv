@@ -1,0 +1,703 @@
+title-titre-eng,title-titre-fra,referenceNumber-numeroReference,amendmentNumber-numeroModification,solicitationNumber-numeroSollicitation,publicationDate-datePublication,tenderClosingDate-appelOffresDateCloture,amendmentDate-dateModification,expectedContractStartDate-dateDebutContratPrevue,expectedContractEndDate-dateFinContratPrevue,tenderStatus-appelOffresStatut-eng,tenderStatus-appelOffresStatut-fra,gsin-nibs,gsinDescription-nibsDescription-eng,gsinDescription-nibsDescription-fra,unspsc,unspscDescription-eng,unspscDescription-fra,procurementCategory-categorieApprovisionnement,noticeType-avisType-eng,noticeType-avisType-fra,procurementMethod-methodeApprovisionnement-eng,procurementMethod-methodeApprovisionnement-fra,selectionCriteria-criteresSelection-eng,selectionCriteria-criteresSelection-fra,limitedTenderingReason-raisonAppelOffresLimite-eng,limitedTenderingReason-raisonAppelOffresLimite-fra,tradeAgreements-accordsCommerciaux-eng,tradeAgreements-accordsCommerciaux-fra,regionsOfOpportunity-regionAppelOffres-eng,regionsOfOpportunity-regionAppelOffres-fra,regionsOfDelivery-regionsLivraison-eng,regionsOfDelivery-regionsLivraison-fra,contractingEntityName-nomEntitContractante-eng,contractingEntityAddressLine-ligneAdresseEntiteContractante-eng,contractingEntityAddressCity-entiteContractanteAdresseVille-eng,contractingEntityAddressProvince-entiteContractanteAdresseProvince-eng,contractingEntityAddressPostalCode-entiteContractanteAdresseCodePostal,contractingEntityAddressCountry-entiteContractanteAdressePays-eng,contractingEntityName-nomEntitContractante-fra,contractingEntityAddressLine-ligneAdresseEntiteContractante-fra,contractingEntityAddressCity-entiteContractanteAdresseVille-fra,contractingEntityAddressProvince-entiteContractanteAdresseProvince-fra,contractingEntityAddressCountry-entiteContractanteAdressePays-fra,endUserEntitiesName-nomEntitesUtilisateurFinal-eng,endUserEntitiesAddress-adresseEntitesUtilisateurFinal-eng,endUserEntitiesName-nomEntitesUtilisateurFinal-fra,endUserEntitiesAddress-adresseEntitesUtilisateurFinal-fra,contactInfoName-informationsContactNom,contactInfoEmail-informationsContactCourriel,contactInfoPhone-contactInfoTelephone,contactInfoFax,contactInfoAddressLine-contactInfoAdresseLigne-eng,contactInfoCity-contacterInfoVille-eng,contactInfoProvince-contacterInfoProvince-eng,contactInfoPostalcode,contactInfoCountry-contactInfoPays-eng,contactInfoAddressLine-contactInfoAdresseLigne-fra,contactInfoCity-contacterInfoVille-fra,contactInfoProvince-contacterInfoProvince-fra,contactInfoCountry-contactInfoPays-fra,noticeURL-URLavis-eng,noticeURL-URLavis-fra,attachment-piecesJointes-eng,attachment-piecesJointes-fra,tenderDescription-descriptionAppelOffres-eng,tenderDescription-descriptionAppelOffres-fra
+Open Construction Source List for CFB Halifax,Répertoire ouvert d’entrepreneurs en construction pour la BFC Halifax,MX-443841357513,000,AR26SLHX_86026,2026-01-23,2029-03-31T13:00:00,,,,Open,Ouvert,,,,,,,*CNST,,,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,,,,,"*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canadian Free Trade Agreement (CFTA)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)","*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de libre-échange canadien (ALEC)
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)",,,,,Defence Construction Canada - Atlantic Region,"175 Western Parkway, Suite 100",Bedford,Nova Scotia,B4B 0V1,Canada,Defence Construction Canada - Atlantic Region,"175 Western Parkway, Suite 100",Bedford,Nouvelle-Écosse,Canada,,,,,Placeholder Contact 0,contact0@example.invalid,555-0100,,,,,,,,,,,https://www.merx.com/public/solicitations/3776296409/abstract?language=EN,https://www.merx.com/public/solicitations/3776296409/abstract?language=FR,,,"
+	Defence Construction Canada (DCC) is inviting contractors and suppliers to apply to be placed on an Open Construction Source List (OCSL) for commercial, residential, industrial, institutional, and civil work required by the Department of National Defence, at CFB Halifax (and its satellite sites in…","
+	Construction de D&eacute;fense Canada (CDC) demande aux entrepreneurs et fournisseurs &agrave; pr&eacute;senter une demande d&rsquo;adh&eacute;sion &agrave; un r&eacute;pertoire ouvert d&rsquo;entrepreneurs en construction (ROEC) pour des travaux commerciaux, r&eacute;sidentiels, industriels, inst…"
+Open Construction Source List for Nunavut,Répertoire ouvert d’entrepreneurs en construction pour le Nunavut,MX-443841876260,000,NR26SLNU_86071,2026-01-23,2029-03-31T14:00:00,,,,Open,Ouvert,,,,,,,*CNST,,,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,,,,,"*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canadian Free Trade Agreement (CFTA)
+*World Trade Organization Agreement on Government Procurement (WTO GPA)","*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de libre-échange canadien (ALEC)
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)",,,,,Defence Construction Canada - National Capital Region,"180 Kent Street, 14th Floor",Ottawa,Ontario,K1P 0B6,Canada,Defence Construction Canada - National Capital Region,"180 Kent Street, 14th Floor",Ottawa,Ontario,Canada,,,,,Placeholder Contact 1,contact1@example.invalid,555-0100,,,,,,,,,,,https://www.merx.com/public/solicitations/3804640553/abstract?language=EN,https://www.merx.com/public/solicitations/3804640553/abstract?language=FR,,,"
+	Defence Construction Canada (DCC) is inviting contractors and suppliers to apply to be placed on an Open Construction Source List (OCSL) for commercial, residential, industrial, institutional, and civil work required by the Department of National Defence, in Nunavut (including sites in Iqaluit, Ra…","
+	Construction de D&eacute;fense Canada (CDC) demande aux entrepreneurs et fournisseurs &agrave; pr&eacute;senter une demande d&rsquo;adh&eacute;sion &agrave; un r&eacute;pertoire ouvert d&rsquo;entrepreneurs en construction (ROEC) pour des travaux commerciaux, r&eacute;sidentiels, industriels, inst…"
+Marine Atlantic Inc. – Port aux Basques Navigation Improvement Project,Marine Atlantic Inc. – Port aux Basques Navigation Improvement Project,MX-444086928167,000,305-375-026,2026-07-07,2026-09-08T13:00:00,,2026-09-08,2026-09-08,Open,Ouvert,,,,,,,*CNST,,,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,,,,,"*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)
+*Canadian Free Trade Agreement (CFTA)","*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de Partenariat transpacifique global et progressiste (PTPGP)
+*Accord de libre-échange canadien (ALEC)",,,,,Marine Atlantic,65 Memorial Drive,North Sydney,Nova Scotia,B2A 3S8,Canada,Marine Atlantic,65 Memorial Drive,North Sydney,Nova Scotia,Canada,,,,,Placeholder Contact 2,contact2@example.invalid,555-0100,,,,,,,,,,,https://www.merx.com/public/solicitations/4014177855/abstract?language=EN,https://www.merx.com/public/solicitations/4014177855/abstract?language=EN,,,"Marine Atlantic Inc. &ndash; Port aux Basques Navigation Improvement Project
+Notice of Request for Proposals
+
+Name of Procuring Entity:&nbsp;
+Marine Atlantic Inc. (&ldquo;MAI&rdquo;)
+
+Contact Person:&nbsp;
+Katie Clark, Director, Supply Chain Management
+contact2@example.invalid
+
+Description of Procurement:
+Mari…","Marine Atlantic Inc. &ndash; Port aux Basques Navigation Improvement Project
+Notice of Request for Proposals
+
+Name of Procuring Entity:&nbsp;
+Marine Atlantic Inc. (&ldquo;MAI&rdquo;)
+
+Contact Person:&nbsp;
+Katie Clark, Director, Supply Chain Management
+contact2@example.invalid
+
+Description of Procurement:
+Mari…"
+Local Internet Access Services (LIAS),Service d'accès Internet local (SAIL),SSC-26-00034400:T,000,BPM014160/34400,2026-07-29,2065-04-27T07:00:00,,,,Open,Ouvert,*D304A,*Data Transmission Service,*Transmission de données,,,,*SRV,Request for Supply Arrangement,Demande pour un arrangement en matière d’approvisionnement,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,,,,,"*Canada-Peru Free Trade Agreement (CPFTA)
+*Canada-Korea Free Trade Agreement (CKFTA)
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-Panama Free Trade Agreement
+*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Comprehensive and Progressive Agreement for Trans-Pacific Par…","*Accord de libre-échange Canada-Pérou (ALECP)
+*Accord de libre-échange Canada-Corée
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord de libre-échange Canada-Panama
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de Partenariat transpacifique global et …",*Canada,*Canada,*Canada,*Canada,Shared Services Canada,90 Metcalfe Street,Ottawa,Ontario,K0A 0C3,Canada,Services partagés Canada,"90, rue Metcalfe",Ottawa,Ontario,Canada,Shared Services Canada,"90 Metcalfe Street,Ottawa,Ontario,K0A 0C3,Canada",Services partagés Canada,"90, rue Metcalfe,Ottawa,Ontario,K0A 0C3,Canada",Placeholder Contact 3,,555-0100,555-555-0100,"99 Metcalf, 4th Floor",Ottawa,Ontario,K0A 0C3,CANADA,"99 Metcalf, 4th Floor Ontario<br> K0A 0C3<br>CANADA",,,,,,"https://sscp2pspc.ssc-spc.gc.ca/page.aspx/en/fil/download_public/00926665-9700-4F15-AC1E-B72E08430ABA,https://sscp2pspc.ssc-spc.gc.ca/page.aspx/en/fil/download_public/06B3A327-D49E-4E29-A541-6C5FE7E69EBD,https://sscp2pspc.ssc-spc.gc.ca/page.aspx/en/fil/download_public/6AA06B06-11A9-41A0-ABDC-0E9B824…","https://sscp2pspc.ssc-spc.gc.ca/page.aspx/fr/fil/download_public/3D78651C-138F-4B39-A12F-6AEF13967642,https://sscp2pspc.ssc-spc.gc.ca/page.aspx/fr/fil/download_public/1B32F002-8CB1-4F70-AADD-BA8A7A77B164,https://sscp2pspc.ssc-spc.gc.ca/page.aspx/fr/fil/download_public/5842B591-D6E1-43A4-BF55-88AF60F…",Solicitation No.: BPM014160Department: Shared Services Canada (SSC)Delivery Destination Area:&nbsp; Canada / National&nbsp;Description of Requirement: Shared Services Canada (SSC) requires Local Internet Access Services (LIAS) for federal government sites across Canada on an as-and-when requested ba…,No de la demande de soumissions&nbsp;: BPM014160Minist&#232;re&nbsp;: Services partag&#233;s Canada (SPC)Zone de destination de distribution&nbsp;: Canada / &#224; l’&#233;chelle nationale&nbsp;Description du besoin&nbsp;: Services partag&#233;s Canada (SPC) requiert des d’acc&#232;s Internet local&…
+Agriculture Fertilizer,Engrais agricoles,PW-_TOR-024-8091,000,21C41-214223/B,2021-10-14,2026-03-31T14:00:00,,,,Open,Ouvert,*N8720,*Fertilizers,*Engrais,,,,*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,,,"*Canada-Panama Free Trade Agreement
+*Canada-Colombia Free Trade Agreement
+*Canadian Free Trade Agreement (CFTA)
+*Canada-Korea Free Trade Agreement (CKFTA)
+*Canada-Peru Free Trade Agreement (CPFTA)","*Accord de libre-échange Canada-Panama
+*Accord de libre-échange Canada-Colombie
+*Accord de libre-échange canadien (ALEC)
+*Accord de libre-échange Canada-Corée
+*Accord de libre-échange Canada-Pérou (ALECP)",,,*Ontario (except NCR),*Ontario (sauf RCN),Public Works and Government Services Canada,"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada,Travaux publics et Services gouvernementaux Canada,"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Correctional Service of Canada,"340 Laurier Ave W,Ottawa,Ontario,K1P0P9,Canada",Service correctionnel du Canada,"340, avenue Laurier Ouest,Ottawa,Ontario,K1P0P9,Canada",Placeholder Contact 4,contact4@example.invalid,555-0100,(   )    -,"Ontario Region<br>10th Floor, 4900 Yonge Street",Toronto,Ontario,M2N 6A6,,"Ontario Region<br>10th Floor, 4900 Yonge Street",Toronto,Ontario,,,,https://canadabuys.canada.ca/documents/pub/att/2021/10/13/f50709ebfeb622c913992dc173e07ea4/ABES.PROD.PW_TOR.B024.E8091.EBSU000.PDF,https://canadabuys.canada.ca/documents/pub/att/2021/10/13/98e90ad653e9a289e8c294ec43160ac8/ABES.PROD.PW_TOR.B024.F8091.EBSU000.PDF,"Trade Agreement: CFTA / FTAs with Peru / Colombia / Panama / Korea
+Tendering Procedures: All interested suppliers may submit a bid
+Competitive Procurement Strategy: Lowest/Lower Bid
+Comprehensive Land Claim Agreement: No
+Nature of Requirements: 
+
+Agriculture Fertilizer
+
+21C41-214223/B
+Brewster, Shan…","Entente sur le commerce : ALEC / ALEs avec Pérou / Colombie / Panama / Corée
+Processus de demande des soumissions : Tout fournisseur intéressé peut présenter une soumission
+Stratégie d'approvisionnement concurrentielle : Soumissionnaire le moins-disant
+Entente sur les revendications territoriales gl…"
+Mid- Range Diesel Trucks with Insulated Van Body and Accessories ,Camions Diesel de Gamme Moyenne Equipes d'une Carrosserie Fourgon Isolee et d'accessories,cb-654-8199212,000,W6399-27-MC78/A,2026-08-14,2026-09-14T14:00:00,,2026-10-14,2027-03-31,Open,Ouvert,,,,*25101507,*Light trucks or sport utility vehicles,"*Pick-up, véhicules utilitaires de sport, tout-terrains, 4x4",*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Variations or combinations of the above methods,Variations ou combinaisons des méthodes susmentionnées,,,"*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canada-Honduras Free Trade Agreement
+*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canada-Colombia Free Trade Agreement
+*Canada-Panama Free Trade Agreement
+*Canada-Chile Free Trade Agreement (CCFTA)
+…","*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de libre-échange Canada-Honduras
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de libre-échange Canada-Colombie
+*Accord de libre-échange Canada-Panama
+*Accord …",*Canada,*Canada,"*Ontario (except NCR)
+*Canada","*Ontario (sauf RCN)
+*Canada",Department of National Defence (DND),101 Colonel By Drive,Ottawa,Ontario,K1A 0K2,Canada,Ministère de la Défense nationale (MDN),101 Colonel By Drive,Ottawa,Ontario,Canada,,,,,Placeholder Contact 5,contact5@example.invalid,,,101 Colonel By Drive,Ottawa,Ontario,K1A 0K2,Canada,101 Colonel By Drive,Ottawa,Ontario,Canada,,,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103737/w6399-27-mc78_a_rfp_english.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103737/w6399-27-mc78_a_rfp_french.pdf,"This non-recurring requirement is for three ( 3) Mid-Range Diesel Truck 3 Ton Reefer and Insulated Van body and accessories for 
+delivery to Petawawa and Ashton Ontario. This requirement includes the option to purchase three (3) additional Mid-Range 
+Diesel Trucks and Insulated Van Body and accessor…","Le présent appel d'offres ponctuel porte sur trois (3) camions diesel de gamme moyenne de 3 tonnes, équipés d'une carrosserie frigorifique et d'une carrosserie fourgon isotherme, ainsi que des accessoires correspondants, destinés à
+être livrés à Petawawa et à Ashton, en Ontario. Cet appel d'offres c…"
+"Procurement of Saw, chain",Acquisition de scies à chaîne,cb-585-77865229,000,W8486-270861/A,2026-08-13,2026-09-03T15:00:00,,,,Open,Ouvert,,,,*27112746,*Chain saw,*Scie à chaîne,*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,,,"*Canada-Korea Free Trade Agreement (CKFTA)
+*Canadian Free Trade Agreement (CFTA)","*Accord de libre-échange Canada-Corée
+*Accord de libre-échange canadien (ALEC)",*World,*Monde,"*Edmonton
+*Montréal","*Edmonton
+*Montréal",Department of National Defence (DND),101 Colonel By Drive,Ottawa,Ontario,K1A 0K2,Canada,Ministère de la Défense nationale (MDN),101 Colonel By Drive,Ottawa,Ontario,Canada,,,,,Placeholder Contact 6,contact6@example.invalid,555-0100,,101 Colonel By Drive,Ottawa,ON,K1A 0K2,Canada,101 Colonel By Drive,Ottawa,ON,Canada,,,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103537/10---w8486-270861---rfp-eng.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103537/11---w8486-270861---rfp-fr_0.pdf,"The Department of National Defence has a requirement for the items detailed below at 25 CFSD Montreal and 7 CFSD Edmonton depots by or before 90 days after the contract award.
+ 
+Item 1, GSIN: 3695, NSN: 3695-01-593-3145 SAW, CHAIN, Part No.: MS362 or equivalent, 
+NCAGE: L7268 
+Quantity: 50, Unit of …","Le ministère de la Défense nationale a besoin des articles détaillés ci-dessous pour la livraison demandée dans les 25 DAFC Montréal et 7 DAFC Edmonton dépôts, au plus tard 90 jours après l'administration du contract.
+
+Article 1, NIBS: 3695, NNO: 3695-01-593-3145 SCIE, CHAÎNE, No de pièce.: MS362 ou…"
+Contactor and Relays Legacy Buy,Achat de contacteurs et relais de générations précédentes,cb-702-43016506,000,W8482-275408/A,2026-08-10,2026-08-25T14:00:00,,,,Open,Ouvert,,,,*39121500,*Electrical controls and accessories,"*Interrupteurs, commutateurs, commandes, relais et accessoires",*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),*World,*Monde,"*Nova Scotia
+*British Columbia
+*Canada","*Nouvelle-Écosse
+*Colombie-Britannique
+*Canada",Department of National Defence (DND),101 Colonel By Drive ,Ottawa,ON,K1A 0K2,Canada,Ministère de la Défense nationale (MDN),101 Colonel By Drive ,Ottawa,ON,Canada,,,,,Placeholder Contact 7,contact7@example.invalid,,,,,,,,,,,,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103062/w8482-275408-annex-osd-en.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103062/w8482-275408-annex-sor-en.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103062/w8482-…","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103062/w8482-275408-annex-osd-fr.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103062/w8482-275408-annex-sor-and-osd-fr.xlsx,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/1030…","NOTICE OF PROPOSED PROCUREMENT							
+							
+The Department of National Defence has a requirement for the items detailed below. The delivery is requested at CFB Halifax and CFB Esquimalt.							
+							
+Line Item:	001	CONTACTOR,MAGNETIC					
+Part Number:	6957ED33-2A	NCAGE:	27192	DRS NAVAL POWER SYS…","AVIS DE PROJET DE MARCHÉ							
+							
+Le ministère de la défense nationale désire se procurer les articles suivants. La livraison est demandée à BFC Halifax et BFC Esquimalt.							
+							
+Article:	001	Contacteur magnétique					
+NUMÉRO DE RÉFÉRENCE:	6957ED33-2A	code EEPO:	27192	DRS NAVAL POWER SY…"
+CT114 Aircraft Spare Part,Pieces de rechange aeronef CT114 ,cb-160-95487539,000,W8485-279492/B,2026-08-05,2026-08-26T14:00:00,,2026-09-09,2027-03-31,Open,Ouvert,,,,*41110000,*Measuring and observing and testing instruments,"*Instruments d'essai, d'examen et de mesure",*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),*World,*Monde,"*Quebec (except NCR)
+*Canada
+*Montréal","*Québec (sauf RCN)
+*Canada
+*Montréal",Department of National Defence (DND),"101 Colonel By Drive,",Ottawa,Ontario,K1A0K2,Canada,Ministère de la Défense nationale (MDN),"101 Colonel By Drive,",Ottawa,Ontario,Canada,,,,,Placeholder Contact 8,contact8@example.invalid,,Not applicable,"101 Colonel By Drive,",Ottawa,Ontario,K1A0K2,Canada,"101 Colonel By Drive,",Ottawa,Ontario,Canada,,,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102482/w8485-279492---rfp_en---ft2-2026-006.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102482/w8485-279492---rfp_fr---ft2-2026-006_4.pdf,"`***NOTICE OF PROPOSED PROCUREMENT – W8485-279492/B***
+The Department of National Defence has a requirement for the item(s) detailed below. The delivery is requested at the depot(s) indentified below.
+Item 1
+Part No.: BM-18-1000-50
+GSIN: 6685
+NSN: 6685-01-297-1628, TRANSMITTER, PRESSURE
+McDonell Spe…","***AVIS DE PROJET DE MARCHÉ – W8485-279492/B***
+Le ministère de la Défense nationale souhaite se procurer l’article suivant/les articles suivants. La livraison est demandée au(x) dépôt(s) nommé(s) ci-dessous.
+Article 1
+No de pièce: BM-18-1000-50
+NIBS: 6685
+NNO: 6685-01-297-1628, TRANSMITTER, PRESSUR…"
+Request for Information (RFI) - Licensed Guard Services for all ESDC/Service Canada Sites across Canada,La demande de renseignements (DDR) - Services de gardiennage agréés pour l'ensemble des sites d'EDSC/Service Canada à travers le Canada,cb-322-4988368,000,100032317-RFI,2026-08-10,2026-08-24T14:00:00,,2027-04-01,2030-03-31,Open,Ouvert,,,,"*46170000
+*92121504
+*92121700","*Security surveillance and detection
+*Security guard services
+*Security systems services","*Sécurité, surveillance et détection
+*Services de gardiennage
+*Services de systèmes de sécurité",*SRV,Request for Information,Demande de renseignements,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,,,*None,*Aucun,*Canada,*Canada,*Canada,*Canada,Department of Employment and Social Development (ESDC),140 Promenade du Portage,Gatineau,Quebec,K1A0J9,Canada,Ministère de l’Emploi et du Développement social (EDSC),140 Promenade du Portage,Gatineau,Quebec,Canada,,,,,Placeholder Contact 9,contact9@example.invalid,,,,,,,,,,,,,,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103155/100032317_esdc_rfi.zip,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103155/100032317_esdc_rfi.zip,"Employment and Social Development Canada (ESDC) is issuing this Request for Information (RFI) to gather information from industry in advance of an anticipated competitive Request for Standing Offers (RFSO) for Licensed Security Guard Services. 
+
+The anticipated requirement covers static guarding and…","Emploi et Développement social Canada (EDSC) publie la présente demande de renseignements (DR) afin de recueillir de l'information auprès de l'industrie en vue d'une éventuelle demande d'offres à commandes (DOC) concurrentielle pour des services de gardes de sécurité autorisés. 
+
+Le besoin anticipé …"
+Route survey and seabed mapping services,Des services de levé des routes de navigation et de cartographie,cb-664-33633520,000,18985911,2026-08-05,2026-08-31T13:00:00,,2026-09-07,2026-12-30,Open,Ouvert,,,,"*70171504
+*81151601","*Water resources mapping services
+*Mapping","*Services de cartographie des ressources en eau
+*Traçage des cartes",*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),*Canada,*Canada,*Halifax,*Halifax,Department of National Defence (DND),PO Box 99000 Stn Forces,Halifax,Nova Scotia,B3K 5X5,Canada,Ministère de la Défense nationale (MDN),PO Box 99000 Stn Forces,Halifax,Nova Scotia,Canada,,,,,Placeholder Contact 10,contact10@example.invalid,555-0100,,PO Box 99000 Stn Forces,Halifax,Nova Scotia,B3K 5X5,Canada,PO Box 99000 Stn Forces,Halifax,Nova Scotia,Canada,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101445/18985911-npp.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101445/18985911-en-%281.pdf","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101445/18985911-fr-%281.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101445/18985911-npp.pdf","The Department of National Defence has a requirement to fulfill its operational mandate to develop and maintain advanced seabed sonar imaging and data storage for all three coasts and to deploy this capability to national and international areas of interest. The work will involve the following:
+Perf…","Le ministère de la Défense nationale doit remplir son mandat opérationnel de développement et de maintien d’un système avancé d’imagerie sonar des fonds marins et de stockage de données pour les trois côtes, et de déploiement de cette capacité dans les zones d’intérêt nationales et internationales. …"
+Pelly Crossing Cellblock Security Renovation Construction Services,Services de construction/rénovation — Sécurité du bloc cellulaire de Pelly Crossing,cb-757-77151780,000,M8026-6-0013/A,2026-08-04,2026-08-20T17:00:00,,2026-10-01,2027-08-31,Open,Ouvert,,,,*72121400,*Specialized public building construction services,*Services de construction d'édifices publics spécialisés,*CNST,Invitation to Qualify,Invitation à se qualifier,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),*Canada,*Canada,"*Yukon
+*Canada","*Yukon
+*Canada",Royal Canadian Mounted Police (RCMP),14200 Green Timbers Way,Surrey,British Columbia,V3T 6P3,Canada,Gendarmerie royale du Canada (GRC),14200 Green Timbers Way,Surrey,British Columbia,Canada,,,,,Placeholder Contact 11,contact11@example.invalid,,,,,,,Canada,,,,Canada,,,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102549/m8026-6-0013a_itt_english.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102549/m8026-6-0013a_itt_french.docx_.pdf,"The Royal Canadian Mounted Police (RCMP) requires construction services to upgrade interior security systems and renovate a secure area within an existing federal building located at 16935 North Klondike Highway, Pelly Crossing, Yukon, Y0B 1P0. The work includes, but is not limited to, the removal a…","La Gendarmerie royale du Canada (GRC) a besoin de services de construction pour la mise à niveau des systèmes de sécurité intérieurs du bâtiment, la rénovation d’une section sécurisée de celui-ci, ainsi que l’enlèvement et la réinstallation d’installations de plomberie, et l’exécution de travaux de …"
+Hay River MTS HBMA Various Barges,"Inspection de barges, Hay River",cb-863-90244395,000,EV9285,2026-08-06,2026-09-03T17:00:00,,2026-09-18,2027-03-31,Open,Ouvert,,,,"*77101700
+*81102600","*Environmental advisory services
+*Sampling services","*Services de conseils environnementaux
+*Services d'échantillonnage",*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,,,,,*Please refer to Tender Description or Tender Documents,*Veuillez consulter la description ou les documents de l'appel d'offres,*Northwest Territories,*Territoires du Nord-Ouest,,,Government of the Northwest Territories (GNWT),201 - 76 Capital Drive,Hay River,NT,X0E 1G2,Canada,Gouvernement des Territoires du Nord-Ouest (GTNO),"76, promenade Capital, bureau 201",Hay River,NT,Canada,,,,,Placeholder Contact 12,contact12@example.invalid,555-0100,555-555-0100,201 - 76 Capital Drive,Hay River,NT,X0E 1G2,Canada,"76, promenade Capital, bureau 201",Hay River,NT,Canada,,,,,"The Government of the Northwest Territories would like to invite proposals for Hazardous Building Materials Assessments for 15 Barges/vessels in Hay River, Northwest Territories.
+
+View documents, including addenda as and when applicable: https://contracts.fin.gov.nt.ca/","Le gouvernement des Territoires du Nord-Ouest sollicite des propositions pour inspecter 15 barges et navires à Hay River, aux Territoires du Nord-Ouest, afin d'y déceler la présence de matériaux de construction dangereux.
+
+Consulter les documents, y compris les addenda, le cas échéant : https://cont…"
+2026-0030 - RP Cultural Safety Program Evaluation,2026-0030 - RP Évaluation du programme de sécurité culturelle,cb-381-42521491,000,2026-0030 - RP,2026-07-28,2026-08-25T16:00:00,,,,Open,Ouvert,,,,*80101606,*Project monitoring and evaluation,*Suivi et évaluation de projets,*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Highest Combined Rating of Technical Merit and Price,Cote combinée la plus élevée pour le mérite technique et le prix,,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),,,"*Nunavut Territory
+*Canada
+*Northwest Territories","*Territoire du Nunavut
+*Canada
+*Territoires du Nord-Ouest",Workers Safety and Compensation Commission (WSCC),5022 - 49 Street ,Yellowknife,NT,X1A2R3,Canada,Commission de la sécurité au travail et de l'indemnisation des travailleurs (CSTIT),5022 - 49 Street ,Yellowknife,NT,Canada,,,,,Placeholder Contact 13,contact13@example.invalid,555-0100,,5022 49 Street,Yellowknife,NT,X1A2R3,Canada,5022 49 Street,Yellowknife,NT,Canada,,,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101968/2026-0030---rp-cultural-safety-program-evaluation_eng-ad.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101968/wscc-260727-001_2026-0030---rp---cultural-safety-program-evaluation-fr-ca.pdf,The Workers’ Safety and Compensation Commission (WSCC) of the Northwest Territories and Nunavut seeks proposals from qualified Northern Indigenous proponents for the provision of conducting a comprehensive evaluation of WSCC’s Cultural Safety Program using Indigenous evaluation methodologies.,La Commission de la sécurité au travail et de l’indemnisation des travailleurs (WSCC) des Territoires du Nord-Ouest et du Nunavut sollicite des propositions de la part de candidats autochtones du Nord qualifiés pour conduire une évaluation intégrale du programme de sécurité culturelle de la WSCC en …
+TASK BASED INFORMATICS PROFESSIONAL SERVICES (TBIPS) ,SERVICES PROFESSIONNELS EN INFORMATIQUE CENTRÉS SUR LES TÂCHES (SPICT) ,cb-272-69359473,000,5X001-26-0089,2026-08-12,2026-09-01T14:00:00,,2026-09-28,2027-09-30,Open,Ouvert,,,,*81111503,*Systems integration design,*Conception de l'intégration de systèmes,*SRV,RFP against Supply Arrangement,Demande de proposition découlant d’un arrangement en matière d’approvisionnement,Competitive - Selective tendering,Concurrentielle - Appel d'offres sélectif,Highest Combined Rating of Technical Merit and Price,Cote combinée la plus élevée pour le mérite technique et le prix,,,"*Canada-Honduras Free Trade Agreement
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-UK Trade Continuity Agreement (Canada-UK TCA)
+*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canada-Colombia Free Trade Agreement
+*Canada-European Union Comprehensive Economic and Tra…","*Accord de libre-échange Canada-Honduras
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord de continuité commerciale Canada–Royaume-Uni (ACC Canada-Royaume-Uni)
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de libre-échange Canada-Colombie
+*Accord éco…",*Canada,*Canada,*National Capital Region (NCR),*Région de la capitale nationale (RCN),Courts Administration Service (CAS),90 Sparks St,Ottawa,Ontario,K1A 0H9,Canada,Service administratif des tribunaux judiciaires (SATJ),90 rue Sparks,Ottawa,ON,Canada,,,,,Placeholder Contact 14,contact14@example.invalid,555-0100,,90 Sparks St,Ottawa,ON,K1A 0H9,Canada,90 rue Sparks,Ottawa,ON,Canada,,,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103346/5x001-26-0089_npp_eng.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103346/5x001-26-0089_apm_fr.pdf,"NOTICE OF PROPOSED PROCUREMENT (NPP) For  TASK BASED INFORMATICS PROFESSIONAL SERVICES (TBIPS) 
+GSIN: D302A ADP SYSTEM DEVELOPMENT SERVICES 
+Reference Number: Solicitation Number: 5X001-26-0089 
+Organization Name: Courts Administration Service  
+Solicitation Date: 2026-08-11 
+Closing Date: 2026-09-0…","AVIS DE PROJET DE MARCHÉ (APM) Pour les SERVICES PROFESSIONNELS EN INFORMATIQUE CENTRÉS SUR LES TÂCHES (SPICT) 
+
+NIBS : D302A SERVICES DE MISE AU POINT DE SYSTÈMES INFORMATIQUES 
+Numéro de reference : Numéro de la demande de soumissions : 5X001-26-0089 
+Nom de l‘organisation : Service administratif …"
+Civil Aviation Medicine Aviation Medical Doctors,Agents médicaux de l’aviation de la médecine aéronautique civile,cb-224-23427884,000,T8080-260106,2026-08-12,2026-08-28T14:00:00,,2026-09-01,2027-03-31,Open,Ouvert,,,,*85121600,*Medical doctor specialist services,*Services de médecins spécialistes,*SRV,Advance Contract Award Notice,Préavis d’attribution du contrat,Advance contract award notice,Préavis d'attribution du contrat,Not applicable,Sans objet,,,"*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-UK Trade Continuity Agr…","*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de Partenariat transpacifique global et progressiste (PTPGP)
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord de c…",*Canada,*Canada,*Canada,*Canada,Department of Transport (TC),330 Sparks Street,Ottawa,Ontario,K1A0N5,Canada,Ministère des Transports (TC),"330, rue Sparks",Ottawa,Ontario,Canada,,,,,Placeholder Contact 15,contact15@example.invalid,555-0100,,330 Sparks Street,Ottawa,Ontario,K1A0N5,Canada,"330, rue Sparks",Ottawa,Ontario,Canada,,,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103390/acan---t8080-260106-%5Ben%5D.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/103390/pac---t8080-260106-%5Bfr%5D.pdf,"ADVANCE CONTRACT AWARD NOTICE (ACAN) 
+An ACAN is a public notice indicating to the supplier community that a department or agency intends to award a contract for goods, services, or construction to a pre-identified supplier, thereby allowing other suppliers to signal their interest in bidding, by su…","
+Previs D’Adjudication de Contrat (PAC)
+
+Un PAC est un avis public indiquant aux fournisseurs qu’un ministère ou un organisme a l’intention d’attribuer un contrat portant sur des biens, des services ou des travaux à un fournisseur préalablement identifié, permettant ainsi aux autres fournisseurs de …"
+EREP: Industry Day - Information and Engagement Session,PEIE: Journée de l'industrie - Séance d'information et de mobilisation,PW-_ERD-005-26943,002,F7047-180073/A,2018-08-15,2040-01-02T14:00:00,2018-10-24,,,Open,Ouvert,*N4235,*Hazardous Material Spill Containment and Clean-up Equipment and Material,*Retenue des fuites et débordements de produits dangereux et matérial de nettoyage,,,,*GD,Request for Information,Demande de renseignements,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,,,"*North American Free Trade Agreement (NAFTA)
+*Canada-Korea Free Trade Agreement (CKFTA)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canada-Panama Free Trade Agreement
+*Canada-Colombia Free Trade Agreement
+*Canada-Peru Free Trade Agreement (CPFTA)
+*Canadian Free Trade Ag…","*Accord de libre-échange nord-américain (ALENA)
+*Accord de libre-échange Canada-Corée
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de libre-échange Canada-Panama
+*Accord de libre-échange Canada-Colombie
+*Accord de libre-échange Canada-Pérou (ALECP…",,,"*Yukon
+*Newfoundland and Labrador
+*New Brunswick
+*Alberta
+*Northwest Territories
+*British Columbia
+*Prince Edward Island
+*National Capital Region (NCR)
+*Saskatchewan
+*Nova Scotia
+*Ontario (except NCR)
+*Foreign
+*Quebec (except NCR)
+*Manitoba
+*Nunavut Territory","*Yukon
+*Terre-Neuve-et-Labrador
+*Nouveau-Brunswick
+*Alberta
+*Territoires du Nord-Ouest
+*Colombie-Britannique
+*Île-du-Prince-Édouard
+*Région de la capitale nationale (RCN)
+*Saskatchewan
+*Nouvelle-Écosse
+*Ontario (sauf RCN)
+*À l'étranger
+*Québec (sauf RCN)
+*Manitoba
+*Territoire du Nunavut",Public Works and Government Services Canada,"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada,Travaux publics et Services gouvernementaux Canada,"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Fisheries and Oceans Canada,"200 Kent St, Station 13E228,Ottawa,Ontario,K1A 0E6,Canada",Pêches et Océans Canada,"200, rue Kent, station 13E228,Ottawa,Ontario,K1A 0E6,Canada",Placeholder Contact 16,contact16@example.invalid,555-0100,,Centennial Towers 7th Floor - 7W119<br>200 Kent Street,Ottawa,Ontario,K1A0S5,,Centennial Towers 7th Floor - 7W119<br>200 Kent Street,Ottawa,Ontario,,,,"https://canadabuys.canada.ca/documents/pub/att/2018/10/23/bae76366d57066e2605b3cf4a011debb/ABES.PROD.PW_ERD.B005.E26943.EBSU002.PDF,https://canadabuys.canada.ca/documents/pub/att/2018/08/31/8f568ff85f19b082de720a5ecc9eafc9/ABES.PROD.PW_ERD.B005.E26943.EBSU001.PDF,https://canadabuys.canada.ca/documen…","https://canadabuys.canada.ca/documents/pub/att/2018/10/23/bae31c414a44b20a805ca859497148ee/ABES.PROD.PW_ERD.B005.F26943.EBSU002.PDF,https://canadabuys.canada.ca/documents/pub/att/2018/08/14/256ac3ec78f359b73783185b6dc2a0a7/ABES.PROD.PW_ERD.B005.F26943.EBSU000.PDF,https://canadabuys.canada.ca/documen…","Trade Agreement: CETA / WTO-AGP / NAFTA / CFTA / FTAs with Peru / Colombia / Panama / Korea
+Tendering Procedures: All interested suppliers may submit a bid
+Competitive Procurement Strategy: N/A - P&A/LOI Only
+Comprehensive Land Claim Agreement: No
+Nature of Requirements: 
+
+Amendment 002: This amendm…","Entente sur le commerce : AECG / OMC-AMP / ALÉNA / ALEC / ALEs avec Pérou / Colombie / Panama / Corée
+Processus de demande des soumissions : Tout fournisseur intéressé peut présenter une soumission
+Stratégie d'approvisionnement concurrentielle : S/O - P&D/LI seulement
+Entente sur les revendications …"
+"ESDC National Cabling, Dismantling, Installation, Staging and Repair Services (CDISSR) - Request for Supply Arrangement (RFSA)","EDSC Services nationaux de câblage, de démontage, d'installation et de mise à disposition (CDIMD) - Demande d'arrangement en matière d'approvisionnement (DAMA)",cb-839-89511896,004,100024501/B,2023-12-28,2033-12-27T14:00:00,2024-01-03,,,Open,Ouvert,,,,"*56100000
+*56110000
+*56111600
+*56111700
+*56111800
+*56112000
+*56112100
+*56112200
+*72153606
+*72153615","*Accommodation furniture
+*Commercial and industrial furniture
+*Panel systems
+*Casegood and non modular systems
+*Freestanding furniture
+*Computer support furniture
+*Seating
+*Desking systems
+*Office furniture installation or reconfiguration service
+*Office furniture repair service","*Mobilier de maison
+*Mobilier commercial et industriel
+*Systèmes de cloisons mobiles
+*Meubles en bois massif non modulaires
+*Mobilier autonome
+*Mobilier informatique
+*Sièges
+*Installations de bureau
+*Service d'installation ou de reconfiguration de mobilier de bureau
+*Service de réparation de mobilie…",*SRVTGD,Request for Supply Arrangement,Demande pour un arrangement en matière d’approvisionnement,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,,,"*Canadian Free Trade Agreement (CFTA)
+*Canada-Honduras Free Trade Agreement
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-Panama Free Trade A…","*Accord de libre-échange canadien (ALEC)
+*Accord de libre-échange Canada-Honduras
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de Partenariat transpacifique global et progressiste (PTPGP)
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord de …",*Canada,*Canada,*Canada,*Canada,Employment and Social Development Canada,140 Promenade du Portage,Gatineau,QC,K1A 0J9,Canada,Emploi et Développement social Canada,"140 Promenade du Portage , Gatineau, QC, K1A 0J9, Canada",Gatineau,QC,Canada,,,,,Placeholder Contact 17,contact17@example.invalid,555-0100,,,,,555-555-0100,,,,,,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/28453/contactsecurityprogram-application-for-registration-471-e.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/28453/100024501b---rfsa.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tende…","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/28453/100024501b---rfsa-fr-1.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/28453/100024501b---rfsa-fr.pdf","This amendment is raised to make changes to MTC 1 of the Evaluation Criteria and make changes to the RFSA name from ESDC National Cabling, Dismantling, Installation and Staging Services (CDISS) - Request for Supply Arrangement (RFSA) to ESDC National Cabling, Dismantling, Installation, Staging and R…","Cet amendement vise à modifier le MTC 1 des critères d'évaluation et à modifier le nom de la demande d'arrangement en matière d'approvisionnement (DAA), qui passe de Services nationaux de câblage, de démontage, d'installation et de mise à disposition (CDISS) - Demande d'arrangement en matière d'appr…"
+"E60PV-19EQUI-D - RFSA for Laboratory and Scientific Equipment, Part and Accessories, Supplies and Services","E60PV-19EQUI-D - DAMA pour Équipements, pièces et accessoires, fournitures et services de laboratoire et scientifiques",WS3844731291-Doc3844796990,003,WS3844731291,2023-02-01,2035-01-31T09:00:00,2024-09-20,,2030-03-31,Open,Ouvert,,,,"*41100000
+*42281500","*Laboratory and scientific equipment
+*Autoclave and sterilizer equipment and accessories","*Équipements scientifiques et de laboratoire
+*Équipements et accessoires pour autoclaves et stérilisateurs",*GD,Request for Supply Arrangement,Demande pour un arrangement en matière d’approvisionnement,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Variations or combinations of the above methods,Variations ou combinaisons des méthodes susmentionnées,None,,"*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canada-Panama Free Trade Agreement
+*Canada-Chile Free Trade Agreement (CCFTA)
+*Canada-Korea Free Trade Agreem…","*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de libre-échange Canada-Panama
+*Accord de libre-échange Canada-Chili (ALE…",,,*Canada,*Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage,Gatineau,Quebec,K1A 0S5,Canada", Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage,Gatineau,Québec,K1A 0S5,Canada",Placeholder Contact 18,contact18@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/15291565?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/15291565?anId=ANONYMOUS,,,"Canada has a requirement to establish a Supply Arrangement for Laboratory and Scientific Equipment, Supplies, Part and Accessories and services on an “as and when” required basis for the Government of Canada departments identified in Schedule I, I.1, II and III of the Financial and Administration Ac…","Le Canada doit établir un arrangement en matière d’approvisionnement pour l’équipement, les fournitures, les pièces, les accessoires et les services de laboratoire et scientifiques, pour les ministères du gouvernement du Canada énumérés aux annexes I, I.1, II et III de la Loi sur la gestion des fina…"
+W2037-250164- Parachute Instructor -Suppy Arrangement,W2037-250164- Instructeur de parachutisme- Arrangement en matière d’approvisionnement,WS5183087259-Doc5217348046,000,WS5183087259,2025-06-16,2027-03-31T14:00:00,2025-06-16,2027-03-31,2029-05-31,Open,Ouvert,,,,*25201904,*Parachutes,*Parachutes,*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,None,,"*Canada-Korea Free Trade Agreement (CKFTA)
+*North American Free Trade Agreement (NAFTA)
+*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-Chile Free Trade Agreement (CCFTA)
+*Canada-Panama Free Trade Agreement
+*Canada-European…","*Accord de libre-échange Canada-Corée
+*Accord de libre-échange nord-américain (ALENA)
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord de libre-échange Canada-Chili (ALECC)
+*Accord de libre-échange Canada-Panama
+…",,,*Canada,*Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of National Defence (DND),"101 Colonel By Dr,Ottawa,Ontario,K1A0K2,Canada", Ministère de la Défense nationale (MDN),"101, promenade Colonel By,Ottawa,Ontario,K1A0K2,Canada",Placeholder Contact 19,contact19@example.invalid,,,,,,,,,,,,https://discovery.ariba.com/rfx/23239461?extsite=MjMyMzk0NjFfQU4wMTQ4NDA1MDk5Mg==,https://discovery.ariba.com/rfx/23239461?extsite=MjMyMzk0NjFfQU4wMTQ4NDA1MDk5Mg==,,,"W2037 250164 -Parachute Instructors- Supply Arrangement 
+Christopher Harvey
+Telephone No.:  555-555-0100
+contact19@example.invalid
+   
+     
+SUMMARY    
+     
+ The Department of National Defence (DND) – Combat Training Centre (CTC) has a requirement to source civilian free fall parachut…",Le Centre d'instruction au combat (CIC) du ministère de la Défense nationale (MDN) doit recruter des instructeurs civils de parachutisme en chute libre pour soutenir le cours de parachutisme militaire en carré (PMC) du Centre d'instruction supérieure en guerre de l'Armée canadienne (CIACA). L'entrep…
+"Physician Services - Grierson Institution, Prairie Region","Médecin des soins primaires - Grierson Institution, Régions des prairies",cb-51-20733894,001,21120-25-5121185 ,2025-08-08,2025-09-05T14:00:00,2025-08-26,2025-12-01,2028-11-30,Open,Ouvert,,,,*85121600,*Medical doctor specialist services,*Services de médecins spécialistes,*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Highest Technical Merit within a Stipulated Maximum Budget,Mérite technique le plus élevé dans les limites du budget maximal stipulé,,,*None,*Aucun,*Alberta,*Alberta,"*Alberta
+*Canada","*Alberta
+*Canada",Correctional Service of Canada (CSC),340 Laurier Ave West,Ottawa,Ontario,K1A 0P9,Canada,Service correctionnel du Canada (SCC),340 Ave Laurier O,Ottawa,Ontario,Canada,,,,,Placeholder Contact 20,contact20@example.invalid,555-0100,,340 Laurier Ave West,Ottawa,Ontario,K1A 0P9,Canada,340 Ave Laurier O,Ottawa,Ontario,Canada,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/71601/21120-25-5121185---physician-services---grierson-institution%2C-prairie-region.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/71601/annex-h---national-essential-health-services-framework.pdf,http…","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/71601/21120-25-5121185---medecin-des-soins-primaires---grierson-institution---regions-des-prairies.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/71601/annexe-i---reglements-administratifs-sur-les-mede…","Primary Care Physician Services - Grierson Institution, Prairie Region 
+
+This requirement is for: The Correctional Service of Canada, Prairie Region
+
+Trade agreement: This procurement is not subject to any trade agreement.
+
+Policy on Reciprocal Procurement: This solicitation is open only to Canadian…","Médecin des soins primaires à l’Établissement Grierson dans la région des prairies
+
+Ce besoin vise : Le Service correctionnel du Canada, région des prairies 
+
+Accord commercial : Le présent approvisionnement n’est assujetti à aucun accord sur le commerce.
+
+Politique sur l’Approvisionnement réciproqu…"
+W6890-260085 Snow and Ice Control Services CFB North Bay,W6890-260085 Services de déneigement et de déglaçage BFC North Bay,WS5357559463-Doc5367064519,000,WS5357559463,2025-09-25,2025-10-10T14:00:00,2025-09-25,2025-11-01,,Open,Ouvert,,,,*72102903,*Snow removal services,*Entretien ou réparations ou services pour places de parking ou routes,*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,None,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),,,*Ontario (except NCR),*Ontario (sauf RCN),Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of National Defence (DND),"101 Colonel By Dr,Ottawa,Ontario,K1A0K2,Canada", Ministère de la Défense nationale (MDN),"101, promenade Colonel By,Ottawa,Ontario,K1A0K2,Canada",Placeholder Contact 21,contact21@example.invalid,,,,,,,,,,,,https://discovery.ariba.com/rfx/23460777?extsite=MjM0NjA3NzdfQU4wMTQ4NDA1MDk5Mg==,https://discovery.ariba.com/rfx/23460777?extsite=MjM0NjA3NzdfQU4wMTQ4NDA1MDk5Mg==,,,,
+Request for Supply Arrangement for Agricultural Tractors (E60HS 18AGTR),Demande d'arrangement en matière d'approvisionnement pour tracteurs agricoles E60HS 18AGTR,WS4153305060-Doc4153316176,003,WS4153305060,2023-08-22,2027-05-07T14:00:00,2025-12-24,2019-05-03,2027-05-07,Open,Ouvert,,,,*25100000,*Motor vehicles,*Véhicules à moteur,*GD,Request for Supply Arrangement,Demande pour un arrangement en matière d’approvisionnement,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,,,"*Canada-Colombia Free Trade Agreement
+*Canadian Free Trade Agreement (CFTA)
+*Canada-Honduras Free Trade Agreement
+*Canada-Peru Free Trade Agreement (CPFTA)
+*Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)
+*World Trade Organization Agreement on Government Procurement (WT…","*Accord de libre-échange Canada-Colombie
+*Accord de libre-échange canadien (ALEC)
+*Accord de libre-échange Canada-Honduras
+*Accord de libre-échange Canada-Pérou (ALECP)
+*Accord de Partenariat transpacifique global et progressiste (PTPGP)
+*Accord sur les marchés publics de l'Organisation mondiale du …",,,*Canada,*Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage,Gatineau,Quebec,K1A 0S5,Canada", Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage,Gatineau,Québec,K1A 0S5,Canada",Placeholder Contact 22,contact22@example.invalid,,,,,,,,,,,,https://discovery.ariba.com/rfx/17234464?extsite=MTcyMzQ0NjRfQU4wMTQ4NDA1MDk5Mg==,https://discovery.ariba.com/rfx/17234464?extsite=MTcyMzQ0NjRfQU4wMTQ4NDA1MDk5Mg==,,,"AMENDMENT TO CLOSING TIME:Please disregard the Ariba Discovery posting response deadline closing time and Buyandsell posting closing time. All required supporting documentation and bid submission must be submitted on May 7th, 2027 by 14:00 EST. All bids submitted after14:00 EST will result in the bi…","MODIFICATION DE L'HEURE DE CLÔTURE:Veuillez ignorer l'heure de clôture de la date limite de réponse de la publication Ariba Discovery etl'heure de clôture de la publicationAchatsetventes. Toutes les pièces justificatives requises et la soumission doivent être soumises le 7 mai 2027 avant14:00 HNE.
+L…"
+"EB218-260220 - SA for the Supply, Installation and Maintenance of Residential Water Treatment Systems Round Two","Arrangement en matière d'approvisionnement pour la fourniture, l'installation et l'entretien de systèmes de traitement des eaux résidentiels",WS5183129518-Doc5415898889,007,WS5183129518,2025-10-28,2026-11-26T14:00:00,2026-03-11,,2031-12-31,Open,Ouvert,,,,"*22000000
+*30000000
+*47100000
+*47101500
+*47101600
+*72101510
+*72110000
+*72151100
+*83101506","*Building and Construction Machinery and Accessories
+*Structures and Building and Construction and Manufacturing Components and Supplies
+*Water and wastewater treatment supply and disposal
+*Water treatment and supply equipment
+*Water treatment consumables
+*Plumbing system maintenance or repair
+*Resi…","*Engins et accessoires de chantier et de construction
+*Constituants et provisions de Structures et bâtiment et construction et fabrication
+*Traitement, fournitures et élimination de l'eau et de l'eau usée
+*Équipements de fourniture et de traitement d'eau
+*Consommables pour le traitement de l'eau
+*En…",*SRV,Request for Supply Arrangement,Demande pour un arrangement en matière d’approvisionnement,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,None,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),,,*Newfoundland and Labrador,*Terre-Neuve-et-Labrador,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of Transport (TC),"330 Sparks Street,Ottawa,Ontario,K1A0N8,Canada", Ministère des Transports (TC),"330, rue Sparks,Ottawa,Ontario,K1A0N8,Canada",Placeholder Contact 23,contact23@example.invalid,,,,,,,,,,,,https://discovery.ariba.com/rfx/23533400?extsite=MjM1MzM0MDBfQU4wMTQ4NDA1MDk5Mg==,https://discovery.ariba.com/rfx/23533400?extsite=MjM1MzM0MDBfQU4wMTQ4NDA1MDk5Mg==,,,"Public Services and Procurement Canada (PSPC) has a requirement for the supply and install of residential water treatment systems, on an as and when required basis. 
+ 
+The purpose of this Request for Supply Arrangement (RFSA) is to establish a list of pre-qualified suppliers to carry out the pre-ins…","Services publics et Approvisionnement Canada, au nom du ministère des Pêches et des Océans, a besoin d'un analyseur de toxicité de laboratoire de paillasse pour l'analyse d'échantillons d'eau et de sédiments à l'aide de bactéries luminescentes.
+ 
+Les soumissionnaires peuvent demander un compte rendu…"
+Notice for RFI for Sustainment for the Canadian Patrol Submarine,AVIS pour la DDR pour le maintien en puissance pour le Sous-marin de patrouille canadien,WS5578985251-Doc5654501596,000,WS5578985251,2026-04-22,2027-12-31T14:00:00,2026-04-22,,,Open,Ouvert,,,,*25111701,*Submarines,*Sous-marins,*SRV,Request for Information,Demande de renseignements,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,None,,*None,*Aucun,,,*Canada,*Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of National Defence (DND),"101 Colonel By Dr,Ottawa,Ontario,K1A0K2,Canada", Ministère de la Défense nationale (MDN),"101, promenade Colonel By,Ottawa,Ontario,K1A0K2,Canada",Placeholder Contact 24,contact24@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110010842?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110010842?anId=ANONYMOUS,,,"With the Request for Information (RFI) for the Sustainment of the Canadian Patrol Submarine - Concept of Support closing April 21, 2026, this update is to invite and encourage suppliers who may have missed the RFI closing date to continue to submit responses as well as any supplemental information o…","La date de clôture de la demande de renseignements (DDR) pour le soutien du concept de soutien du sous-marin de patrouille canadien étant le 21 avril 2026, la présente mise à jour vise à inviter et à encourager les fournisseurs qui n’ont pas été en mesure de soumettre une réponse avant la date de cl…"
+RFSA - Provision of Hydrographic/Bathymetric production services.,DAMA - Prestation de services de production hydrographiques/bathymétriques.,cb-308-66922105,001,30004518A,2025-05-26,2029-06-30T13:00:00,2026-05-29,2026-06-30,2029-12-31,Open,Ouvert,,,,"*81101512
+*81151800
+*81151801
+*81151802
+*81151803
+*81151804
+*81151805","*Geographic information system GIS services
+*Oceanography and hydrology
+*Oceanographic survey
+*Estuarine oceanography
+*Physical oceanography
+*Hydrological surveys
+*Bathymetric surveys","*Services de système d'information géographique (gis)
+*Océanographie et hydrologie
+*Examen océanographique
+*Océanographie estuarienne
+*Océanographie physique
+*Examens hydrologiques
+*Examens bathymétriques",*SRV,Request for Supply Arrangement,Demande pour un arrangement en matière d’approvisionnement,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Variations or combinations of the above methods,Variations ou combinaisons des méthodes susmentionnées,,,*Please refer to Tender Description or Tender Documents,*Veuillez consulter la description ou les documents de l'appel d'offres,*Canada,*Canada,*Canada,*Canada,Department of Fisheries and Oceans (DFO),200 Kent St,Ottawa,Ontario,K1A 0E6,Canada,Ministère des Pêches et des Océans (MPO),200 Kent St,Ottawa,Ontario,Canada,,,,,Placeholder Contact 25,contact25@example.invalid,,,200 Kent St,Ottawa,Ontario,K1A 0E6,Canada,200 Kent St,Ottawa,Ontario,Canada,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/65770/30004518a---rfsa-refresh--june-2026.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/65770/30004518a---rfsa.pdf","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/65770/30004518a---dama.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/65770/30004518a---dama-refresh---juin-2026.pdf","NOTICE OF PROPOSED PROCUREMENT (NPP)
+
+This bid solicitation cancels and supersedes previous bid solicitation number 30004518 dated August 29, 2024 with a closing of October 16, 2025 at 14:00 Atlantic Time.  Submissions for 30004518 will no longer be accepted.
+This solicitation will remain on CanadaB…","AVIS DE PROPOSITION DE MARCHÉ (NPP)
+
+Cette demande de soumissions annule et remplace la demande de soumissions numéro 30004518 datée du 29 Aout 2024, dont la date de clôture était le 16 Octobre 2024, à 14:00 Heure d’Atlantique. 
+
+Cette sollicitation demeurera sur le site AchatsCanada jusqu’au 30 Jui…"
+"APN - NORAD Northern Basing Infrastructure (NNBI), NWT","PA - Infrastructure de Base dans le Nord pour le NORAD (IBNN), T.N.O.",MX-443848623107,005,APN_PR24NNBI_NWT,2026-01-28,2026-09-30T14:00:00,2026-06-30,2026-10-01,2026-10-01,Open,Ouvert,,,,,,,*CNST,,,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,,,,,"*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canadian Free Trade Agreement (CFTA)","*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de libre-échange canadien (ALEC)",,,,,Defence Construction Canada - National Capital Region,"180 Kent Street, 14th Floor",Ottawa,Ontario,K1P 0B6,Canada,Defence Construction Canada - National Capital Region,"180 Kent Street, 14th Floor",Ottawa,Ontario,Canada,,,,,Placeholder Contact 26,contact26@example.invalid,,,,,,,,,,,,https://www.merx.com/public/solicitations/3791906002/abstract?language=EN,https://www.merx.com/public/solicitations/3791906002/abstract?language=FR,,,"Advance Procurement Notice
+NORAD Northern Basing Infrastructure (NNBI)
+Forward Operating Locations (FOL) Inuvik and Yellowknife (with Security Requirements)
+Purpose of this Advance Procurement Notice
+This is not a bid solicitation. 
+This is an advance notice of potential contracts with anticipated s…","Pr&eacute;avis d&rsquo;approvisionnement
+Infrastructure de base dans le Nord pour LE NORAD (IBNN)
+Emplacements d&rsquo;Op&eacute;rations Avanc&eacute;s (EOA) D&rsquo;Inuvik et de Yellowknife
+(comprend des exigences en mati&egrave;re de s&eacute;curit&eacute;)
+
+Objectif du pr&eacute;sent pr&eacute;av…"
+Request for Information (RFI) Syndicated Research Studies,Demande de renseignements (DDR) études de recherche multi-intérêts,WS4300459433-Doc4308247078,006,WS4300459433,2023-11-16,2027-03-31T14:00:00,2026-07-15,2023-11-09,2027-09-30,Open,Ouvert,,,,"*80140000
+*80171500
+*80171501
+*80171502","*Marketing and distribution
+*Situation and stakeholder analysis and communications planning services
+*Polling and survey and public opinion monitoring and analysis
+*Focus group and public feedback meeting facilitation and analysis","*Marketing et distribution
+*Services de planification des communications et d'analyse de situations et d'intervenants
+*Sondage, enquête, surveillance de l'opinion publique et analyse
+*Animation et analyse de groupes de discussion et de réunions de rétroaction publique",*SRV,Request for Information,Demande de renseignements,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,None,,*None,*Aucun,,,*National Capital Region (NCR),*Région de la capitale nationale (RCN),Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage,Gatineau,Quebec,K1A 0S5,Canada", Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage,Gatineau,Québec,K1A 0S5,Canada",Placeholder Contact 27,contact27@example.invalid,,,,,,,,,,,,https://discovery.ariba.com/rfx/18028713?extsite=MTgwMjg3MTNfQU4wMTQ4NDA1MDk5Mg==,https://discovery.ariba.com/rfx/18028713?extsite=MTgwMjg3MTNfQU4wMTQ4NDA1MDk5Mg==,,,"In its search for the most economical means of accessing research on its priority issues, the Government of Canada (GC) is looking for syndicated public opinion research studies that could address its research needs. On behalf of the GC, the Public Opinion Research Directorate is seeking detailed in…","Dans sa recherche du moyen le plus économique d'accéder à la recherche sur des questions prioritaires, le gouvernement du Canada (GC) souhaite accéder à des études multi-intérêts de recherche sur l'opinion publique qui pourraient répondre à ses besoins. Au nom du GC, la direction de la recherche en …"
+VR7 ARMOURED SPORTS UTILITY VEHICLES SUPPLY ARRANGEMENT,VR7 VÉHICULES UTILITAIRES SPORT BLINDÉS Arrangement en matière d’approvisionnement,WS5076037717-Doc5474154676,017,WS5076037717,2025-12-08,2030-10-14T02:00:00,2026-07-21,,2030-10-23,Open,Ouvert,,,,*25101510,*Armored motor vehicle,*Véhicule automobile blindé,*GD,Request for Supply Arrangement,Demande pour un arrangement en matière d’approvisionnement,Competitive - Selective tendering,Concurrentielle - Appel d'offres sélectif,Lowest Price,Prix le plus bas,None,,"*Canada-Peru Free Trade Agreement (CPFTA)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canada-Panama Free Trade Agreement
+*Canada-Honduras Free Trade Agreement
+*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canada-Colombia Free Trade Agreement
+*…","*Accord de libre-échange Canada-Pérou (ALECP)
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de libre-échange Canada-Panama
+*Accord de libre-échange Canada-Honduras
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Ac…",,,*Canada,*Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage,Gatineau,Quebec,K1A 0S5,Canada", Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage,Gatineau,Québec,K1A 0S5,Canada",Placeholder Contact 28,contact28@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110012248?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110012248?anId=ANONYMOUS,,,"The Government of Canada is seeking to establish Supply Arrangements (SAs) to procure armoured sport utility vehicles ASUV in accordance with Purchase Description up to October 16, 2030. Subsequently, qualified suppliers meeting the mandatory criteria of the RFSA, will be eligible to become a Supply…","Le gouvernement du Canada cherche à établir des Arrangements d’Approvisionnement (SA) pour acquérir des véhicules utilitaires blindés (ASUV) conformément à la Description d’achat jusqu’au 16 octobre 2030. Par la suite, les fournisseurs qualifiés répondant aux critères obligatoires de la RFSA seront …"
+Step 2 for 2 Service Battalion HQ Administration Company Building,Step 2 for 2 Service Battalion HQ Administration Company Building,MX-444105829171,001,HQ4366AA_81909 - Step 2,2026-07-23,2026-09-10T14:00:00,2026-07-23,,,Open,Ouvert,,,,,,,*CNST,,,Competitive - Traditional,Concurrentielle - Traditionnelle,,,,,"*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canadian Free Trade Agreement (CFTA)","*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de libre-échange canadien (ALEC)",,,,,Defence Construction Canada / Construction de Défense Canada,"350 Albert St,, 19th floor,",Ottawa,Ontario,K1A 0K3,Canada,Defence Construction Canada / Construction de Défense Canada,"350 Albert St,, 19th floor,",Ottawa,Ontario,Canada,,,,,Placeholder Contact 29,contact29@example.invalid,555-0100,,,,,,,,,,,https://www.merx.com/public/solicitations/4034875572/abstract?language=EN,https://www.merx.com/public/solicitations/4034875572/abstract?language=FR,,,"Invitation to Tender (ITT) for 2 Service Battalion HQ Administration Company Building, Garrison Petawawa, ON.
+
+The evaluation for Step 1 of this RFQ process is complete, and, in accordance with Section 3.3.1 of the RFQ, Defence Construction Canada (DCC) is only inviting the following&nbsp;Tenderers …","Invitation to Tender (ITT) for 2 Service Battalion HQ Administration Company Building, Garrison Petawawa, ON.
+
+The evaluation for Step 1 of this RFQ process is complete, and, in accordance with Section 3.3.1 of the RFQ, Defence Construction Canada (DCC) is only inviting the following&nbsp;Tenderers …"
+PR24724 47064-274721 Non Intrusive Inspection Systems for Small Packets and Letter Mail,PR24724 47064-274721 Systèmes d’inspection non intrusifs pour les petits colis et les lettres,WS5802465799-Doc5812814483,000,WS5802465799,2026-07-29,2026-09-09T14:00:00,2026-07-29,2026-09-09,2027-09-30,Open,Ouvert,,,,*41100000,*Laboratory and scientific equipment,*Équipements scientifiques et de laboratoire,*GD,Request for Information,Demande de renseignements,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,None,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),,,*National Capital Region (NCR),*Région de la capitale nationale (RCN),Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Canada Border Services Agency - (Administered Activities) (CBSA),"191 Laurier Ave W,Ottawa,Ontario,K1P6M7,Canada", Agence des services frontaliers du Canada - (Activités administrées) (ASFC),"191, avenue Laurier Ouest,Ottawa,Ontario,K1P6M7,Canada",Placeholder Contact 30,contact30@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110020280?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110020280?anId=ANONYMOUS,,,Please note that late submissions will not be considered or accepted. Where to find amendments to the tender document: The event messages tab and/or the event contents section in the SAP Business Network event. It is important you regularly check both. Where to submit questions about the tender docu…,Veuillez noter que les soumissions en retard ne seront ni prises en compte ni acceptées. Où trouver les modifications apportées au document d'appel d'offres : l'onglet messages de l'événement et/ou la section contenu de l'événement dans l'événement du SAP Business Network. Il est important de vérifi…
+PR24714 47064-276088 RFI Automatic Contraband Detection X-Ray Images,PR24714 47064-276088 -DDR Détection automatique de produits de contrebande dans les images radiographiques,WS5806316032-Doc5812656609,000,WS5806316032,2026-07-29,2026-09-01T14:00:00,2026-07-30,2026-09-01,,Open,Ouvert,,,,*41100000,*Laboratory and scientific equipment,*Équipements scientifiques et de laboratoire,*GD,Request for Information,Demande de renseignements,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,None,,*None,*Aucun,,,"*Ottawa
+*Canada","*Ottawa
+*Canada",Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Canada Border Services Agency (CBSA),"333 North River Road,Ottawa,Ontario,K1L 8B9,Canada", Agence des services frontaliers du Canada (ASFC),"333, chemin North River,Ottawa,Ontario,K1L 8B9,Canada",Placeholder Contact 31,contact31@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110020285?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110020285?anId=ANONYMOUS,,,This Request for Information (RFI) is issued by Public Services and Procurement Canada (PSPC) on behalf of Canada Border Services Agency (CBSA). The purpose of this RFI is to identify and obtain information on technical specification for automatic contraband detection software compatible with conven…,"La présente demande de renseignements vise à determiner les spécifications techniques de logiciels de détection automatique de produits de contrebande compatibles avec les systèmes conventionnels de radiographie ou de tomographie assistée par ordinateur, et à obtenir des renseignements à ce sujet."
+Gazebo - Pavilion,Structure du kiosque - pavillon,cb-253-32649798,001,W0501-27-M020/A,2026-07-22,2026-08-20T14:00:00,2026-08-03,2026-08-24,2027-03-01,Open,Ouvert,,,,*72120000,*Nonresidential building construction services,*Services de construction de bâtiments non résidentiels,*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Variations or combinations of the above methods,Variations ou combinaisons des méthodes susmentionnées,,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),*Canada,*Canada,*New Brunswick,*Nouveau-Brunswick,Department of National Defence (DND),394 Champlain Ave,Oromocto,NB,E2V 4J5,Canada,Ministère de la Défense nationale (MDN),394 Champlain Ave,Oromocto,NB,Canada,,,,,Placeholder Contact 32,contact32@example.invalid,555-0100,,394 Champlain Ave,Oromocto,NB,E2V 4J5,Canada,394 Champlain Ave,Oromocto,NB,Canada,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101398/w0501-27-m020a---gazebo-pavilion---rfp-en.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101398/w0501-27-m020a---gazebo-pavilion---npp.pdf,https://canadabuys.canada.ca/sites/default/files/webfor…","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101398/w0501-27-m020a---structure-du-kiosque-pavillon---apm.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101398/w0501-27-m020a---structure-du-kiosque-pavillon---rfp-fr.pdf,https://canadabuys.canada.c…",The Department of National Defence (DND) requires the procurement and installation of a gazebo/pavilion structure at the Army Training Centre – Atlantic sweat lodge area. The work is required to improve site functionality by providing weather protection and a covered gathering space.,Le Département de la Défense nationale (DND) exige l'acquisition et l'installation d'une structure de kiosque/pavillon au Centre d'entraînement de l'Armée – secteur des cabanes de sueur de l'Atlantique. Les travaux sont nécessaires pour améliorer la fonctionnalité du site en offrant une protection c…
+Data Hub - Summary of Feedback and Outcomes Report,Data Hub - Résumé des commentaires et des résultats,WS4611618733-Doc4931313029,003,WS4611618733,2024-12-13,2027-03-31T14:00:00,2026-08-04,,,Open,Ouvert,,,,*81111500,*Software or hardware engineering,*Ingénierie en logiciel et matériel,*SRV,Request for Information,Demande de renseignements,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,,,*None,*Aucun,,,*Canada,*Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage,Gatineau,Quebec,K1A 0S5,Canada", Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage,Gatineau,Québec,K1A 0S5,Canada",Placeholder Contact 33,contact33@example.invalid,,,,,,,,,,,,https://discovery.ariba.com/rfx/21888258?extsite=MjE4ODgyNThfQU4wMTQ4NDA1MDk5Mg==,https://discovery.ariba.com/rfx/21888258?extsite=MjE4ODgyNThfQU4wMTQ4NDA1MDk5Mg==,,,AMENDMENT TO CLOSING TIME: Please disregard the Ariba Discovery posting response deadline closing time and Buyandsell posting closing time. The RFI Summary of Feedback and Outcomes Report is for information purposes only. No response is to be submitted. This document describes the feedback received …,MODIFICATION DE L'HEURE DE CLÔTURE: Veuillez ignorer l'heure de clôture de la date limite de réponse de la publication Ariba Discovery et l'heure de clôture de la publication Achatsetventes. Le Résumé des commentaires et des résultats de la DDR de la Data Hub est fourni à titre information seulement…
+F7013-270002A - Gangway Design and Production,F7013-270002A - Conception et production de passerelles,WS5806044503-Doc5806196792,002,WS5806044503,2026-07-24,2026-09-02T14:00:00,2026-08-05,2026-09-24,2027-09-16,Open,Ouvert,,,,*25111900,*Marine craft systems and subassemblies,*Systèmes et sous-ensembles pour embarcations,*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,,,"*Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canada-Panama Free Trade Agreement
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-Korea Free Trade Agreement (CKFTA)
+*North American Free Tra…","*Accord de Partenariat transpacifique global et progressiste (PTPGP)
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de libre-échange Canada-Panama
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord de libre-échange Canada-Corée
+*Accord de libre…",,,*Nova Scotia,*Nouvelle-Écosse,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of National Defence (DND),"101 Colonel By Dr,Ottawa,Ontario,K1A0K2,Canada", Ministère de la Défense nationale (MDN),"101, promenade Colonel By,Ottawa,Ontario,K1A0K2,Canada",Placeholder Contact 34,contact34@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110019813?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110019813?anId=ANONYMOUS,,,"Canada is seeking offers from Offerors to provide the design, fabrication and delivery of one (1) gangway assembly for CCGS Donjek, certified by a Classification Society recognized by Transport Canada and compliant with ISO 7061:2024 and the DNV Maritime Polar Code to the Canadian Coast Guard (CCG).…","Le Canada sollicite des offres de la part des offrants pour la conception, la fabrication et la livraison d’un (1) ensemble de passerelle d’embarquement pour le NGCC Donjek, certifié par une société de classification reconnue par Transports Canada et conforme à la norme ISO 7061:2024 et au Recueil s…"
+W6841-264418 - Janitorial Services at CFB Esquimalt - Messes,W6841-264418 -Services de nettoyage et d'entretien à BFC Esquimalt - mess,WS5403861325-Doc5782881961,001,WS5403861325,2026-07-08,2026-09-02T14:00:00,2026-08-06,,,Open,Ouvert,,,,"*76101500
+*76110000
+*76111500
+*76111501
+*76111600","*Disinfection
+*Cleaning and janitorial services
+*General building and office cleaning and maintenance services
+*Building cleaning services
+*Building component cleaning services","*Désinfection
+*Services de nettoyage et de concierge
+*Services généraux d'entretien et de nettoyage des bureaux et de l'immeuble
+*Services de nettoyage des bâtiments
+*Services de nettoyage des composants de bâtiment",*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Highest Combined Rating of Technical Merit and Price,Cote combinée la plus élevée pour le mérite technique et le prix,None,,"*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canada-Honduras Free Trade Agreement
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-Peru Free Trade Agreement (CPFTA)
+*Canada-UK Trade Continuity Agreement (Canada-UK TCA)
+*Canada-Panama Free Trade Agreement
+*World Trade…","*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de libre-échange Canada-Honduras
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord de libre-échange Canada-Pérou (ALECP)
+*Accord de continuité commerciale Canada–Royaume-Uni (ACC Canada-Royaume-Un…",,,*British Columbia,*Colombie-Britannique,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of National Defence (DND),"101 Colonel By Dr,Ottawa,Ontario,K1A0K2,Canada", Ministère de la Défense nationale (MDN),"101, promenade Colonel By,Ottawa,Ontario,K1A0K2,Canada",Placeholder Contact 35,contact35@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110018048?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110018048?anId=ANONYMOUS,,,"The Department of National Defence has a requirement for janitorial services at CFB Esquimalt - Messes. The requirement is for a 3-year Contract with an option to extend for 2 additional 1-year option periods. Site Visit – Canada will hold a MANDATORY site visit at CFB Esquimalt on July 21, 2026, be…","Le ministère de la Défense nationale (MDN) a besoin de la fourniture de services de nettoyage et d'entretien à BFC Esquimalt, aux mess. Ce marché vise à établir un contrat d’une durée de trois ans avec deux options de prolongation d’un an supplémentaire. Visite des lieux - le Canada tiendra une visi…"
+Electro-Optical (EO) Spare Parts,Pièces de rechange électro-optiques (EO),cb-852-92053835,003,W8486-260751/A,2026-07-03,2026-08-18T14:00:00,2026-08-07,2027-01-01,2027-03-31,Open,Ouvert,,,,"*26111900
+*27112100
+*31162000
+*40171700
+*41112100
+*41116100
+*43221700","*Clutches
+*Holding and clamping tools
+*Nails
+*Pipe adapters
+*Transducers
+*Manual test kits and quality controls and calibrators and standards
+*Fixed network equipment and components","*Embrayages
+*Outils de retenue et de serrage
+*Clous
+*Adaptateurs pour tuyaux
+*Transducteurs
+*Kits de test, contrôles qualité, calibreurs et standards manuels
+*Composants et équipement de réseau fixe",*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,,,"*Canada-Panama Free Trade Agreement
+*Canada-Chile Free Trade Agreement (CCFTA)
+*Canada-UK Trade Continuity Agreement (Canada-UK TCA)
+*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canada-Colombia Free Trade Agreement
+*Canada-Korea Free Trade Agreement (CKFTA)
+*Canada-Europe…","*Accord de libre-échange Canada-Panama
+*Accord de libre-échange Canada-Chili (ALECC)
+*Accord de continuité commerciale Canada–Royaume-Uni (ACC Canada-Royaume-Uni)
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de libre-échange Canada-Colombie
+*Accord de libr…",*World,*Monde,"*Montréal
+*Alberta
+*Quebec (except NCR)
+*Edmonton
+*Canada","*Montréal
+*Alberta
+*Québec (sauf RCN)
+*Edmonton
+*Canada",Department of National Defence (DND),101 Colonel By Drive ,Ottawa ,Ontario,K1A 0K2 ,Canada,Ministère de la Défense nationale (MDN),101 Colonel By Drive ,Ottawa ,Ontario,Canada,,,,,Placeholder Contact 36,contact36@example.invalid,555-0100,N/A,101 Colonel By Drive ,Ottawa ,Ontario,K1A 0K2 ,Canada,101 Colonel By Drive ,Ottawa ,Ontario,Canada,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/95938/nsn---nno-6130-01-653-7766---battery-charger-mi-116261716.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/95938/d-lm-008-036-sf-000---eng.pdf,https://canadabuys.canada.ca/sites/default/files/webfo…","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/95938/w8486-260751---rfp---ddp---amd-003.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/95938/d-02-002-001-sg-001---eng---fr.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/9…",The Department of National Defence DND has a requirement to procure sub-assemblies and piece parts that are used in the support and repair of Artillery related Electro-Optical equipment.,Le ministère de la Défense nationale (MDN) a un besoin visant l’acquisition de sous-ensembles et de pièces détachées utilisés pour le soutien et la réparation d’équipements électro-optiques liés à l’artillerie.
+EP168-270160 - Solicitation of Offers (RFP) - Alexandra Bridge - Comprehensive Detailed Inspection and Underwater Inspection,EP168-270160 - Demande d'offres (DDO) - Pont Alexandra  – Inspection complète et détaillée et inspection sous-marine,WS5801057266-Doc5802914568,002,WS5801057266,2026-07-22,2026-09-01T14:00:00,2026-08-07,,,Open,Ouvert,,,,*81100000,*Professional engineering services,*Services d'ingénierie professionnelle,*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Highest Combined Rating of Technical Merit and Price,Cote combinée la plus élevée pour le mérite technique et le prix,None,,"*Canada-UK Trade Continuity Agreement (Canada-UK TCA)
+*Canadian Free Trade Agreement (CFTA)
+*Canada-Peru Free Trade Agreement (CPFTA)
+*Canada-Honduras Free Trade Agreement
+*Canada-Panama Free Trade Agreement
+*Canada-Colombia Free Trade Agreement
+*Canada-Korea Free Trade Agreement (CKFTA)
+*World Trad…","*Accord de continuité commerciale Canada–Royaume-Uni (ACC Canada-Royaume-Uni)
+*Accord de libre-échange canadien (ALEC)
+*Accord de libre-échange Canada-Pérou (ALECP)
+*Accord de libre-échange Canada-Honduras
+*Accord de libre-échange Canada-Panama
+*Accord de libre-échange Canada-Colombie
+*Accord de lib…",,,*National Capital Region (NCR),*Région de la capitale nationale (RCN),Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage,Gatineau,Quebec,K1A 0S5,Canada", Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage,Gatineau,Québec,K1A 0S5,Canada",Placeholder Contact 37,contact37@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110019557?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110019557?anId=ANONYMOUS,,,Public Works and Government Services Canada (PWGSC) invites structural engineering firms with demonstrated expertise and experience in bridge engineering services to submit an offer. This procurement will follow a one-phase submission process.The selected consultant will provide the services identif…,Travaux publics et Services gouvernementaux Canada (TPSGC) invite les firmes de génie structural possédant une expertise et une expérience démontrées en services d’ingénierie des ponts à soumettre une offre. Le présent processus d’approvisionnement se déroulera en une seule phase de soumission.Le co…
+Workspaces - Office Furniture,Espaces de travail - Mobiler de Bureau,cb-721-61052225,006,J095124A,2026-07-13,2026-08-28T14:00:00,2026-08-10,2026-10-01,2026-11-30,Open,Ouvert,,,,*56101700,*Office furniture,*Mobilier de bureau,*GD,RFP against Supply Arrangement,Demande de proposition découlant d’un arrangement en matière d’approvisionnement,Competitive - Selective tendering,Concurrentielle - Appel d'offres sélectif,Lowest Price,Prix le plus bas,,,"*Canadian Free Trade Agreement (CFTA)
+*Canada-Korea Free Trade Agreement (CKFTA)
+*Canada-UK Trade Continuity Agreement (Canada-UK TCA)
+*Canada-Honduras Free Trade Agreement
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-Colombia Free Trade Agreement
+*Canada-Chile Free Trade Agreement (CCFTA)
+*…","*Accord de libre-échange canadien (ALEC)
+*Accord de libre-échange Canada-Corée
+*Accord de continuité commerciale Canada–Royaume-Uni (ACC Canada-Royaume-Uni)
+*Accord de libre-échange Canada-Honduras
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord de libre-échange Canada-Colombie
+*Accord de li…",*Canada,*Canada,*Canada,*Canada,Statistics Canada (StatCan),150 Tunney's Pasture Dr,Ottawa,ontario,K1A 0T6,Canada,Statistique Canada (StatCan),150 Tunney's Pasture Dr,Ottawa,Ontario,Canada,,,,,Placeholder Contact 38,contact38@example.invalid,555-0100,,150 Tunney's Pasture Dr,Ottawa,Ontario,K1A 0T6,Canada,"150, promenade Tunney's Pasture",Ottawa,Ontario,Canada,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/100358/more-questions-and-answers-in-en-and-fr.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/100358/rfp-j095124.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/100358/sc-312…","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/100358/ddp-j095124a.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/100358/sc-3120---builder.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/100358/questions-en-fr---j095124.p…","1. This NPP is issued pursuant to PWGSC Supply Arrangement (SA) # E60PQ-140003/D and covers a requirement from the following Product Categories of the SA: 
+Product Category 1 - Workstation Systems; 
+Product Category 2 - Work Surface Products;
+Product Category 3 - Filing and Storage Products. 
+
+2. So…","1. Le présent APM est émis conformément à l’arrangement en matière d’approvisionnement (AMA) no E60PQ-140003/D de TPSGC, et il concerne un besoin des catégories suivantes définies dans l’AMA :
+ Catégorie 1 : Système de poste de travail; 
+Catégorie 2 : Produits pour les surfaces de travail; 
+Catégori…"
+5P114-260034 - Highway Road Salt - Rocky Harbour NL,5P114-260034 - Sel de voirie de voirie - Rocky Harbour (Terre-Neuve-et-Labrador),WS5821094365-Doc5826661650,000,WS5821094365,2026-08-10,2026-08-25T14:00:00,2026-08-10,,,Open,Ouvert,,,,"*11101700
+*47131823","*Minerals
+*Deicers or defrosters","*Métaux communs
+*Dégivreurs",*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,None,,"*Canada-UK Trade Continuity Agreement (Canada-UK TCA)
+*Canadian Free Trade Agreement (CFTA)
+*Canada-Honduras Free Trade Agreement
+*Canada-Peru Free Trade Agreement (CPFTA)
+*North American Free Trade Agreement (NAFTA)
+*Canada-Korea Free Trade Agreement (CKFTA)
+*Comprehensive and Progressive Agreement…","*Accord de continuité commerciale Canada–Royaume-Uni (ACC Canada-Royaume-Uni)
+*Accord de libre-échange canadien (ALEC)
+*Accord de libre-échange Canada-Honduras
+*Accord de libre-échange Canada-Pérou (ALECP)
+*Accord de libre-échange nord-américain (ALENA)
+*Accord de libre-échange Canada-Corée
+*Accord …",,,*Newfoundland and Labrador,*Terre-Neuve-et-Labrador,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Parks Canada Agency (PC),"30 Victoria Street,Gatineau,Quebec,J8X 0B3,Canada", Agence Parcs Canada (PC),"30, rue Victoria,Gatineau,Quebec,J8X 0B3,Canada",Placeholder Contact 39,contact39@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110021239?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110021239?anId=ANONYMOUS,,,,
+Evaporative Cooler requirement ,Exigences relatives aux refroidisseurs par évaporation,cb-750-76442503,002,W3915-27-0012,2026-07-29,2026-08-24T14:00:00,2026-08-11,2026-07-29,,Open,Ouvert,,,,*40101700,*Cooling equipment and parts and accessories,*Refroidissement,*GD,Request for Proposal,Demande de propositions,Competitive - Traditional,Concurrentielle - Traditionnelle,Lowest Price,Prix le plus bas,,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),,,"*New Brunswick
+*Nova Scotia","*Nouveau-Brunswick
+*Nouvelle-Écosse",Department of National Defence (DND),2 Atlantic Ave,Kingston,Ontario,K7K 7B4,Canada,Ministère de la Défense nationale (MDN),"2, avenue de l'Atlantique",Kingston,Ontario,Canada,,,,,Placeholder Contact 40,contact40@example.invalid,,,,,,,,,,,,,,,,"Notice of Proposed Procurement
+
+This solicitation has been amended due to supplier questions and to extend the solicitation closing date. If you would like a copy of the formal amendment with the questions and answers please email contact40@example.invalid
+
+The Department of National Defence has…","Avis de projet d'acquisition
+
+Le présent appel d'offres a été modifié à la suite de questions posées par les fournisseurs et afin de prolonger la date limite de soumission des offres. Si vous souhaitez obtenir une copie de l'avenant officiel contenant les questions et les réponses, veuillez envoyer …"
+"EA007-261787 - PFAS Water Treatment - Torbay, NL","Traitement de l’eau - Torbay, TN",WS5723492264-Doc5725052875,006,WS5723492264,2026-07-02,2026-08-18T14:00:00,2026-08-11,2025-09-15,,Open,Ouvert,,,,"*22000000
+*30000000
+*47100000
+*47101500
+*47101600
+*72101510
+*72110000
+*72151100
+*83101506","*Building and Construction Machinery and Accessories
+*Structures and Building and Construction and Manufacturing Components and Supplies
+*Water and wastewater treatment supply and disposal
+*Water treatment and supply equipment
+*Water treatment consumables
+*Plumbing system maintenance or repair
+*Resi…","*Engins et accessoires de chantier et de construction
+*Constituants et provisions de Structures et bâtiment et construction et fabrication
+*Traitement, fournitures et élimination de l'eau et de l'eau usée
+*Équipements de fourniture et de traitement d'eau
+*Consommables pour le traitement de l'eau
+*En…",*SRV,Request for Supply Arrangement,Demande pour un arrangement en matière d’approvisionnement,Competitive - Selective tendering,Concurrentielle - Appel d'offres sélectif,Lowest Price,Prix le plus bas,None,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),,,*Newfoundland and Labrador,*Terre-Neuve-et-Labrador,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Department of Transport (TC),"330 Sparks Street,Ottawa,Ontario,K1A0N8,Canada", Ministère des Transports (TC),"330, rue Sparks,Ottawa,Ontario,K1A0N8,Canada",Placeholder Contact 41,contact41@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110017519?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110017519?anId=ANONYMOUS,,,"This NPP is issued pursuant to PWGSC Supply Arrangement (SA) EB218-260220. 
+ Public Services and Procurement Canada (PSPC) has a requirement for the supply and install of residential water treatment systems, on an as and when required basis, in Torbay and surrounding areas, Newfoundland and Labrador…","Le présent APM est publié conformément à l’arrangement en matière d’approvisionnement (AMA) EB218-260220 de TPSGC.
+ 
+Services publics et Approvisionnement Canada (SPAC) souhaite établir un marché pour la fourniture et l’installation de systèmes résidentiels de traitement de l’eau, au fur et à mesure…"
+21510-260003 NICORETTE GUM,21510-260003 GOMME NICORETTE,WS5816506499-Doc5816561187,001,WS5816506499,2026-08-05,2026-09-03T14:00:00,2026-08-11,2026-09-01,,Open,Ouvert,,,,"*50000000
+*50210000
+*51000000","*Food Beverage and Tobacco Products
+*Tobacco and smoking products and substitutes
+*Drugs and Pharmaceutical Products","*Aliments, boissons et tabacs
+*Tabacs, produits pour fumeurs et succédanés de tabac
+*Médicaments et produits pharmaceutiques",*GD,Request for Standing Offer,Demande d’offre à commandes,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,,,"*Canadian Free Trade Agreement (CFTA)
+*Canada-Chile Free Trade Agreement (CCFTA)
+*Canada-UK Trade Continuity Agreement (Canada-UK TCA)
+*Canada-Honduras Free Trade Agreement
+*Canada-Peru Free Trade Agreement (CPFTA)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canada-Pana…","*Accord de libre-échange canadien (ALEC)
+*Accord de libre-échange Canada-Chili (ALECC)
+*Accord de continuité commerciale Canada–Royaume-Uni (ACC Canada-Royaume-Uni)
+*Accord de libre-échange Canada-Honduras
+*Accord de libre-échange Canada-Pérou (ALECP)
+*Accord économique et commercial global (AECG) e…",,,*Manitoba,*Manitoba,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Correctional Service of Canada (CSC),"340 Laurier Ave W,Ottawa,Ontario,K1P0P9,Canada", Service correctionnel du Canada (SCC),"340, avenue Laurier Ouest,Ottawa,Ontario,K1P0P9,Canada",Placeholder Contact 42,contact42@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110020846?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110020846?anId=ANONYMOUS,,,AMENDMENT TO CLOSING TIME: Please disregard the Ariba Discovery posting response deadline closing time and CanadaBuys posting closing time. All required supporting documentation and bid submission must be submitted by 2026-09-03 at 2:00 PM EDT. All bids submitted after 2:00 PM EDT will result in the…,MODIFICATION DE L'HEURE DE CLÔTURE: Veuillez ignorer l'heure de clôture de la date limite de réponse de la publication Ariba Discovery et l'heure de clôture de la publication AchatsCanada. Toutes les pièces justificatives requises et la soumission doivent être soumises au plus tard le 2026-09-03 ava…
+Data Management & Data Science Support for Digital Investment Projects.,Gestion des données et soutien en science des données pour les projets d’investissement numérique,cb-303-67468850,003,T8080-250568-1,2026-07-28,2026-08-21T14:00:00,2026-08-12,,,Open,Ouvert,,,,*81160000,*Information Technology Service Delivery,*Services de technologie informatique,*SRV,RFP against Supply Arrangement,Demande de proposition découlant d’un arrangement en matière d’approvisionnement,Competitive - Selective tendering,Concurrentielle - Appel d'offres sélectif,Highest Combined Rating of Technical Merit and Price,Cote combinée la plus élevée pour le mérite technique et le prix,,,"*Canada-Peru Free Trade Agreement (CPFTA)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Canada-Colombia Free Trade Agreement
+*Canada-Korea Free Trade Agreement (CKFTA)
+*Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)
+*Canada-UK Trade Continui…","*Accord de libre-échange Canada-Pérou (ALECP)
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de libre-échange Canada-Colombie
+*Accord de libre-échange Canada-Corée
+*Accord de Partenariat transpacifique global et progressiste (PTPGP)
+*Accord de conti…",*National Capital Region (NCR),*Région de la capitale nationale (RCN),*National Capital Region (NCR),*Région de la capitale nationale (RCN),Department of Transport (TC),330 Sparks Street,Ottawa,Ontario,K1A 0N5,Canada,Ministère des Transports (TC),330 Sparks Street,Ottawa,Ontario,Canada,,,,,Placeholder Contact 43,contact43@example.invalid,,,330 Sparks Street,Ottawa,Ontario,K1A 0N5,Canada,330 Sparks Street,Ottawa,Ontario,Canada,,,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101829/t8080-250568-1---npp-%28en.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/101829/t8080-250568-1---apm-%28fr.pdf,"This requirement is open only to those TBIPS Supply Arrangement Holders under EN578-170432 who qualified under Tier 2, under the National Capital Region, level of expertise and for the following category: 
+
+* Any questions or requests for clarification received in relation to this solicitation will …","Ce besoin est ouvert uniquement aux titulaires d'arrangements en matière d'approvisionnement pour les SPICT EN578-170432 qui se sont qualifiés sous Palier 2, sous la région de la capitale nationale, le niveau d'expertise et pour la catégorie suivante :
+
+* Toute question ou demande de clarification r…"
+PR23484 47064-271365 ITQ - CT Imaging Systems and Support - List of Qualified Respondents,PR23484 47064-271365 ISQ - Systèmes d’imagerie par tomodensitométrie et soutien - Liste de répondants qualifiés,WS5638067283-Doc5832666528,000,WS5638067283,2026-08-12,2027-07-16T14:00:00,2026-08-12,,2027-05-29,Open,Ouvert,,,,*41100000,*Laboratory and scientific equipment,*Équipements scientifiques et de laboratoire,*GD,Invitation to Qualify,Invitation à se qualifier,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Not applicable,Sans objet,,,*None,*Aucun,,,*Canada,*Canada,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Canada Border Services Agency (CBSA),"333 North River Road,Ottawa,Ontario,K1L 8B9,Canada", Agence des services frontaliers du Canada (ASFC),"333, chemin North River,Ottawa,Ontario,K1L 8B9,Canada",Placeholder Contact 44,contact44@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110021493?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110021493?anId=ANONYMOUS,,,"On April 9, 2026, Canada issued an Invitation to Qualify (ITQ) (Solicitation WS5638067283 / Client Ref No. 47064-271365) allowing for Interested Parties to pre-qualify for CT Imaging Systems and Support. The ITQ closed on May 1, 2026 at 1400hrs EDT. This notice serves to announce the Qualified Respo…","Le 9 avril 2026, le Canada a publié une invitation à se qualifier (ISQ) (sollicitation WS5638067283 / No de référence client 47064-271365) donnant aux parties intéressées la possibilité de se pré-qualifier pour le processus d’approvisionnement de les systèmes d'imagerie par tomodensitométrie et sout…"
+"Media Relations and Public Relations Services, Business Events","Services de relations publiques et de relations avec les médias, Événements d’affaires",cb-12-78921757,002,DC-2026-AK-03,2026-08-05,2026-09-08T13:00:00,2026-08-13,2027-01-31,2035-01-30,Open,Ouvert,,,,"*80170000
+*80171503
+*80171800
+*80171802","*Public relations and professional communications services
+*Public relations situation and issues and risk analysis
+*Media relations services
+*Media relations and advisory service","*Services de relations publiques et de communication professionnelle
+*Situations et problèmes liés aux relations publiques et analyse des risques
+*Services de relations avec les médias
+*Service de relations avec les médias et services de consultation",*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Highest Combined Rating of Technical Merit and Price,Cote combinée la plus élevée pour le mérite technique et le prix,,,"*Canada-UK Trade Continuity Agreement (Canada-UK TCA)
+*North American Free Trade Agreement (NAFTA)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)
+*Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)
+*World Trade Organization Agreement on Government…","*Accord de continuité commerciale Canada–Royaume-Uni (ACC Canada-Royaume-Uni)
+*Accord de libre-échange nord-américain (ALENA)
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)
+*Accord de Partenariat transpacifique global et progressiste (PTPGP)
+*Accord sur les…",*World,*Monde,,,Destination Canada (DC),700-1045 Howe Street,Vancouver,BC,V6Z 2A9,Canada,Destination Canada (DC),"1045, rue Howe bureau 700",vancouver,Colombie-Britannique,Canada,,,,,Placeholder Contact 45,contact45@example.invalid,,,700-1045 Howe Street,Vancouver,BC,V6Z 2A9,Canada,"1045, rue Howe bureau 700",vancouver,Colombie-Britannique,Canada,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102659/nrfp-dc-2026-ak-03-media-relations-and-public-relations-services-for-business-events.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102659/nrfp-dc_2026_ak_03-addendum-1-en.pdf","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102659/ddpn-dc-2026-ak-03%2C-services-de-relations-publiques-et-de-relations-avec-les-medias%2C-evenements-daffaires.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102659/ddpn-dc_2026_ak_03-addenda1-fr…",The purpose of this Negotiated Request for Proposal (the “NRFP”) is to solicit proposals for global media relations (MR) and public relations (PR) services to support Destination Canada’s Business Events objectives.,La présente demande de propositions avec négociations (la « DDPN ») vise à solliciter des propositions de services de relations médias (RM) et de relations publiques (RP) à l’échelle internationale afin de soutenir les objectifs de Destination Canada en matière d’événements d’affaires.
+Digital Medical Imaging Systems,Systèmes d'imagerie médicale numérique,cb-561-1713658,002,EV9229,2026-07-31,2026-09-11T17:00:00,2026-08-13,2026-11-02,2029-03-30,Open,Ouvert,,,,"*42200000
+*42201500
+*42201800","*Medical diagnostic imaging and nuclear medicine products
+*Medical computed tomography CT or CAT systems and related products
+*Medical diagnostic x ray products","*Produits d'imagerie diagnostique médicale et de médecine nucléaire
+*Scanners ou tubes pour tomographie médicale par ordinateur et produits apparentés
+*Produits de diagnostic médical par rayons X",*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,,,,,*Please refer to Tender Description or Tender Documents,*Veuillez consulter la description ou les documents de l'appel d'offres,*Northwest Territories,*Territoires du Nord-Ouest,"*Fort Smith
+*YellowKnife
+*Hay River
+*Inuvik
+*Northwest Territories","*Fort Smith
+*YellowKnife
+*Hay River
+*Inuvik
+*Territoires du Nord-Ouest",Government of the Northwest Territories (GNWT),5009 49th Street,Yellowknife,NT,X1A2L9,Canada,Gouvernement des Territoires du Nord-Ouest (GTNO),"5009, 49e Rue",Yellowknife,NT,Canada,,,,,Placeholder Contact 46,contact46@example.invalid,555-0100,555-555-0100,5009 49th Street,Yellowknife,NT,X1A2L9,Canada,"5009, 49e Rue",Yellowknife,NT,Canada,,,,,"The Government of Northwest Territories (GNWT), Procurement Shared Services (PSS) on behalf of the Department of Health and Social Services (HSS) is requesting proposals from qualified proponents for the provision of Supply and Installation of Digital Medical Imaging Systems.
+
+View documents, includ…","Au nom du ministère de la Santé et des Services sociaux, les Services partagés de l'approvisionnement du gouvernement des Territoires du Nord-Ouest sollicitent des soumissions auprès de fournisseurs qualifiés pour la fourniture et l'installation de systèmes d'imagerie médicale numérique.
+
+Consulter …"
+F1818-266000 - Industrial Borescope System,F1818-266000 - Système d’endoscope industriel,WS5749980661-Doc5767588021,000,WS5749980661,2026-08-13,2026-09-10T14:00:00,2026-08-13,2026-09-25,,Open,Ouvert,,,,*41112800,*Transportation related equipment and instruments,*Équipements et instruments relatifs au transport,*GD,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Cost-per-Point,Coût par point le plus bas,None,,"*Canada-Korea Free Trade Agreement (CKFTA)
+*World Trade Organization Agreement on Government Procurement (WTO GPA)
+*Canada-Chile Free Trade Agreement (CCFTA)
+*Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)
+*Canada-Ukraine Free Trade Agreement (CUFTA)
+*Canada-European U…","*Accord de libre-échange Canada-Corée
+*Accord sur les marchés publics de l'Organisation mondiale du commerce (AMP-OMC)
+*Accord de libre-échange Canada-Chili (ALECC)
+*Accord de Partenariat transpacifique global et progressiste (PTPGP)
+*Accord de libre-échange Canada-Ukraine (ALECU)
+*Accord économique…",,,*Sidney,*Sidney,Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Canadian Coast Guard (CCG),"200 Kent St. Station 13E228,Ottawa,Ontario,K1A0E6,Canada", Garde côtière canadienne (GCC),"200, rue Kent, Station 13E228,Ottawa,Ontario,K1A0E6,Canada",Placeholder Contact 47,contact47@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110021603?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110021603?anId=ANONYMOUS,,,CCG has a requirement for the supply and delivery of one(1) Industrial Video Borescope System with the option to purchase up to 3 additional units.,INSERT FRENCH
+RISO Chafing Socks,Manchons de protection contre le frottement OCIR,WS5828026060-Doc5834788684,000,WS5828026060,2026-08-13,2026-09-11T14:00:00,2026-08-13,,,Open,Ouvert,,,,*31162800,*Miscellaneous hardware,*Matériel divers,*GD,Request for Standing Offer,Demande d’offre à commandes,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Lowest Price,Prix le plus bas,None,,*Canadian Free Trade Agreement (CFTA),*Accord de libre-échange canadien (ALEC),,,"*Québec
+*Sorel-Tracy
+*Prescott","*Québec
+*Sorel-Tracy
+*Prescott",Department of Public Works and Government Services (PSPC),"11 Laurier St, Phase III, Place du Portage",Gatineau,Quebec,K1A 0S5,Canada, Ministère des Travaux publics et des Services gouvernementaux (SPAC),"11, rue Laurier, Phase III, Place du Portage",Gatineau,Québec,Canada,Canadian Coast Guard (CCG),"200 Kent St. Station 13E228,Ottawa,Ontario,K1A0E6,Canada", Garde côtière canadienne (GCC),"200, rue Kent, Station 13E228,Ottawa,Ontario,K1A0E6,Canada",Placeholder Contact 48,contact48@example.invalid,,,,,,,,,,,,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110021621?anId=ANONYMOUS,https://portal.us.bn.cloud.ariba.com/dashboard/public/appext/comsapsbncdiscoveryui#/RfxEvent/preview/1110021621?anId=ANONYMOUS,,,"Please note that late submissions will not be considered or accepted. 
+
+In accordance with the Canadian Coast Guard (CCG) mandate set out in the Canada Shipping Act, 2001, the CCG requires Chafing Socks to support its Aids to Navigation (AToN) Program and to provide safety in marine transportation a…","Veuillez noter que les soumissions en retard ne seront ni prises en compte ni acceptées. 
+
+
+Conformément au mandat de la Garde côtière canadienne (GCC) établi dans la Loi de 2001 sur la marine marchande du Canada, la GCC a besoin de gaines de protection (« Chafing Socks ») pour appuyer son Programme…"
+RFP004269 Property and Tenant Management Quebec,"DDP004269, Gestion des propriétés et des locataires Quebec",cb-446-48983985,003,RFP004269,2026-07-30,2026-09-08T11:00:00,2026-08-14,,,Open,Ouvert,,,,*80161601,*Property management services,*Services de gestion des biens,*SRV,Request for Proposal,Demande de propositions,Competitive - Open bidding,Concurrentielle - Invitation ouverte à soumissionner,Highest Combined Rating of Technical Merit and Price,Cote combinée la plus élevée pour le mérite technique et le prix,,,"*Canadian Free Trade Agreement (CFTA)
+*Canada-European Union Comprehensive Economic and Trade Agreement (CETA)","*Accord de libre-échange canadien (ALEC)
+*Accord économique et commercial global (AECG) entre le Canada et l’Union européenne (UE)",*Canada,*Canada,*Canada,*Canada,Canada Mortgage and Housing Corporation (CNHC),700 Montreal Road,Ottawa,Ontario,K1A 0P7,Canada,Société canadienne d’hypothèques et de logement (SCHL),700 Montreal Road,Ottawa,Ontario,Canada,,,,,Placeholder Contact 49,contact49@example.invalid,,,700 Montreal Road,Ottawa,Ontario,K1A 0P7,Canada,700 Montreal Road,Ottawa,Ontario,Canada,,,"https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102197/privacy-dd-questionniare.xlsx,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102197/addendum-no.-1---qa-eng.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102197/tech-inf…","https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102197/addendum-no.-1---qa-fr.pdf,https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/102197/exhibit-1-to-appendix-b-pricing-table-en_fr.xlsx,https://canadabuys.canada.ca/sites/default/files/webform/tender_noti…","With this RFP CMHC is seeking prospective proponents to submit proposals for RFP-004269 Property and Tenant Management Services for Selected Default Co-operative Housing Properties in the province of Quebec.
+It is CMHC’s intention to enter into an Agreement on a non-exclusive basis with the successf…","Dans le cadre de la présente DDP, la SCHL est à la recherche de proposants potentiels pour la DDP-004269, Services de gestion immobilière et de gestion des locataires pour des coopératives d’habitation en situation de défaut au Québec.
+La SCHL a l’intention de conclure une entente non exclusive avec…"
