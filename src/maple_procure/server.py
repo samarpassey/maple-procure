@@ -24,6 +24,10 @@ from .db import DEFAULT_DB, open_db
 
 SERVER_NAME = "maple-procure"
 
+#: The spec revision this server is written against. Asserted in the scaffold tests, reported
+#: by the host's `/version`, and the thing to re-verify `docs/SPEC-NOTES.md` against if it moves.
+MCP_SPEC_REVISION = "2026-07-28"
+
 INSTRUCTIONS = """\
 MapleProcure answers questions about Canadian federal procurement from official CanadaBuys
 records: open tender notices (what is out for bid) and award notices (what has been won).

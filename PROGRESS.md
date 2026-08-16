@@ -9,28 +9,29 @@ Full scope for each is in `PLAN.md`.
 | 1 | Ingest → SQLite, schema-drift guard, PII split, provenance | ✅ done | 936 tenders + 2,751 awards load in ~6s; 39 tests |
 | 2 | Query layer over SQLite | ✅ done | `db.py` + `tenders.py` + `awards.py`; read-only conn; 100 tests |
 | 3 | MCP server over stdio, 5 tools | ✅ done | 4 read tools; `export_report` is component 6. 155 tests |
-| 4 | FastAPI host + streamable HTTP + scoped bearer auth | ⬜ next | |
-| 5 | Observability — JSON tool-call logs + OTel spans | ⬜ | SDK ships `OpenTelemetryMiddleware`; cheaper than planned |
+| 4 | FastAPI host + streamable HTTP + scoped bearer auth | ✅ done | 401/403 split; stateless HTTP; 204 tests |
+| 5 | Observability — JSON tool-call logs + OTel spans | ⬜ next | SDK ships `OpenTelemetryMiddleware`; cheaper than planned |
 | 6 | `export_report` — confirm-handle, then MRTR | ⬜ | SDK ships encrypted `request_state`; use it |
 | 7 | Tests — drift, auth, schema snapshot, reconciliation, replay | ⬜ | |
 | 8 | README + 60–90s demo recording | ⬜ | |
-| — | Deploy (Render or Fly) | ⬜ | after 4 |
+| — | Deploy to Render, ingest at boot | ⬜ | after 4. See `docs/DECISIONS.md` |
 
 ## Next step
 
-Component 4, the FastAPI host with streamable HTTP and scoped bearer auth. Read
-`docs/SPEC-NOTES.md` (transport and auth position) before starting.
+Component 5, observability. MCP logging is deprecated; the migration is stderr + OpenTelemetry
+(`docs/SPEC-NOTES.md` §4). The SDK ships `OpenTelemetryMiddleware` and `extract_trace_context`,
+so this is smaller than the 1.5h budget.
 
-The seam is already there: `server.build_server(db_path)` returns a configured `MCPServer`, and
-`.streamable_http_app()` mounts it. What component 4 adds:
+- **One JSON line per tool call** to stderr: request id, tool, argument *shape* with values
+  redacted, duration, rows returned, outcome, and the token subject. `auth.Token.subject` exists
+  for exactly this and is not a credential. Nothing that logs an argument *value* — free-text
+  descriptions carry inline emails (`KNOWN_LIMITATIONS.md`), so values are how PII reaches logs.
+- **An OTel span per tool call**, reading `traceparent` from `_meta`.
+- Pass middleware via `MCPServer(middleware=...)`; `build_server` is where it goes, so stdio and
+  HTTP both get it.
 
-- **Token → scopes.** Wrap each request in `scopes.granted(...)` with the scopes the bearer
-  token carries. Handlers already call `scopes.require(...)` and do not care where the answer
-  comes from, so nothing in `tools/` should need to change — if it does, the abstraction leaked.
-  `MAPLE_PROCURE_SCOPES` stays as the stdio-only fallback.
-- **401 vs 403.** No token or a bad token is 401 at the transport. A valid token lacking a
-  scope is already `-32002` from `tools/errors.py`; keep the two distinguishable.
-- `/healthz` and `/version` as plain FastAPI routes, outside the MCP mount.
+Then component 6 (`export_report`), which is the only remaining tool and the only writer. The
+`export` scope is already parsed, carried on tokens and tested — it just gates nothing yet.
 
 Note for the demo: `ttlMs`/`cacheScope` are only visible on a `2026-07-28` connection. Today's
 Claude Desktop and Claude Code negotiate `2025-11-25` via the legacy `initialize`, where the SDK
@@ -47,9 +48,10 @@ tenders.get_tender(conn, reference_number, *, include_contact=False)
 awards.search_awards(conn, keywords=, supplier=, since=, until=, limit=)
 awards.summarize_spend(conn, group_by=, currency=, since=, until=, top_n=)
 
-with scopes.granted({"read", "pii"}):   # component 4 sets this per request
+with scopes.granted({"read", "pii"}):   # set per request by the HTTP layer
     ...                                 # scopes.require("pii") raises ScopeError
 mcp = server.build_server(db_path)      # tools registered in TOOL_ORDER
+app = app_module.create_app(db_path)    # FastAPI host; tokens from MAPLE_PROCURE_TOKENS
 ```
 
 Queries return a `db.Result`. The tool layer sends `.as_dict()` plus `notes`: `rows`,

@@ -14,9 +14,11 @@ import anyio
 import pytest
 from mcp.client.session import ClientSession
 from mcp.shared.memory import create_client_server_memory_streams
+from wire import http_client
 
+from maple_procure import auth, ingest, scopes, server
 from maple_procure import db as db_module
-from maple_procure import ingest, scopes, server
+from maple_procure.app import create_app
 from maple_procure.sources import AWARDS_CURRENT_FY, OPEN_TENDERS
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -80,6 +82,32 @@ async def _connected(mcp_server) -> AsyncIterator[ClientSession]:
                 await session.discover()
                 yield session
             task_group.cancel_scope.cancel()
+
+
+#: Tokens for the HTTP tests, one per interesting position on the boundary. The secrets are
+#: fake and the subjects say what each is for.
+HTTP_TOKENS = (
+    auth.Token("analyst", "sec-analyst", frozenset({scopes.READ, scopes.PII})),
+    auth.Token("basic", "sec-basic", frozenset({scopes.READ})),
+    auth.Token("writer", "sec-writer", frozenset({scopes.READ, scopes.EXPORT})),
+    auth.Token("scopeless", "sec-scopeless", frozenset({scopes.EXPORT})),
+)
+
+
+@pytest.fixture
+def http_app(fixture_db_path):
+    """The host app on the fixture database, with tokens injected rather than read from env."""
+    return create_app(fixture_db_path, tokens=HTTP_TOKENS, host="testserver")
+
+
+@pytest.fixture
+def http(http_app):
+    """Use as `async with http() as client:` — same task-group reason as `connected`."""
+
+    def factory():
+        return http_client(http_app)
+
+    return factory
 
 
 @pytest.fixture

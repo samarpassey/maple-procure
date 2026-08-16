@@ -6,8 +6,9 @@ Ask *"which IT tenders close in the next 30 days?"* or *"who has won snow-remova
 Ontario, and for how much?"* and get an answer built from official CanadaBuys records, with a link
 to the government notice behind every row.
 
-> **Status: under construction.** The four read tools work over stdio. There is no HTTP
-> transport and no token auth yet, so the server runs locally only.
+> **Status: under construction.** The four read tools work, over stdio and over streamable HTTP
+> behind a scoped bearer token. `export_report` and observability are not built, and nothing is
+> deployed yet.
 > This README will not describe a capability until it exists in the code. Current state is in
 > [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
 > [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
@@ -51,9 +52,55 @@ Buyer contact details are withheld unless the server is started with the `pii` s
 MAPLE_PROCURE_SCOPES=read,pii make serve-stdio
 ```
 
-An unknown scope name aborts at startup rather than failing later as a permission error. Once
-the HTTP transport lands, scopes come from the bearer token instead and this variable applies
-to stdio only.
+An unknown scope name aborts at startup rather than failing later as a permission error. This
+variable is the stdio fallback only — over HTTP, scopes come from the token.
+
+## Over HTTP
+
+```bash
+export MAPLE_PROCURE_TOKENS="analyst:$(openssl rand -hex 16):read,pii"
+make serve-http                    # HOST and PORT are overridable
+```
+
+`POST /mcp` is the MCP endpoint. `GET /healthz` and `GET /version` need no credential — a
+platform health check arrives without one, and a health endpoint that 401s marks a deploy
+unhealthy forever.
+
+Tokens are configured as space-separated `subject:secret:scopes` entries. The server refuses to
+start if none are set, rather than serving 401 to everyone including its owner. `subject` is a
+label for logs, not a credential.
+
+### The auth model, stated plainly
+
+**These are static bearer tokens, not OAuth.** The spec's authorization model is OAuth 2.1 with
+this server as a resource server; there is no authorization server here, no rotation and no
+per-user identity. What is real is the boundary — a token carries scopes and they are enforced.
+This is a stand-in and should not be described as OAuth-compliant.
+
+Refusals come at two layers, because they are different answers:
+
+| | Meaning | Response |
+|---|---|---|
+| No `Authorization` header | We do not know who you are | `401`, `error="invalid_request"` |
+| Unrecognised token | That credential is wrong | `401`, `error="invalid_token"` |
+| Token without `read` | Known, but not for this endpoint | `403`, `error="insufficient_scope"` |
+| Token without `pii` asking for contacts | Known, allowed here, not for *that* | `200` carrying JSON-RPC `-32002` |
+
+The last row is deliberate. Once a caller is authenticated, a per-tool refusal is returned
+inside the protocol so the model reads an error with a remedy and can explain it, rather than a
+transport failure it cannot interpret.
+
+### Deploying
+
+The target is Render (see [`docs/DECISIONS.md`](docs/DECISIONS.md)); nothing is deployed today.
+Its ephemeral disk means the database is rebuilt at boot, so a cold start serves *fresher* data
+than a persisted volume would:
+
+- Build: `make install`
+- Start: `make ingest && HOST=0.0.0.0 MAPLE_PROCURE_HOST=<app>.onrender.com make serve-http`
+
+`PORT` comes from the platform. `MAPLE_PROCURE_HOST` matters because the SDK enables
+DNS-rebinding protection when the host looks like localhost.
 
 ## Why the tool descriptions read the way they do
 
@@ -103,9 +150,9 @@ source with `make ingest`.
 - [`mcp`](https://pypi.org/project/mcp/) 2.0.0, targeting MCP spec revision
   [`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
 - SQLite with FTS5
-- FastAPI, for the streamable-HTTP transport and its auth boundary — not built yet
+- FastAPI, hosting the streamable-HTTP transport and its auth boundary
 
-Today the server speaks stdio only. Notes on what the `2026-07-28` revision changed, and how
+Both stdio and streamable HTTP work. Notes on what the `2026-07-28` revision changed, and how
 those changes shaped this design, are in [`docs/SPEC-NOTES.md`](docs/SPEC-NOTES.md).
 
 ## Data

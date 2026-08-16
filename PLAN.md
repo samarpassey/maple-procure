@@ -47,6 +47,9 @@ MIT LICENSE + OGL attribution in README. `.gitignore` the DB and raw CSVs.
 ### 3 — MCP server, stdio, 5 tools (3h)
 `server.py`. Deterministic `tools/list` order; `ttlMs` + `cacheScope` on list results.
 
+Shipped with **four** tools — `export_report` is built in §6 rather than twice. See
+`docs/DECISIONS.md`.
+
 | Tool | Args | Returns |
 |---|---|---|
 | `search_tenders` | keywords, category, region, closing_before, limit | ref, title, buyer, closing date, notice URL |
@@ -106,10 +109,16 @@ static tokens.
 **Never cut:** auth, provenance fields, the confirmation gate, the reconciliation test, the demo.
 
 ## Open decisions
-1. PII redacted by default behind a `pii` scope — recommended yes.
-2. Deploy publicly (Render/Fly) or local-only. Deploying makes auth demonstrable; it is **not**
-   AWS/Azure and must not be claimed as cloud experience.
-3. Data scope: open tenders + FY2026-27 awards (recommended) vs full 97 MB history.
+
+None. Everything is settled, with the reasoning in `docs/DECISIONS.md`, which owns that state —
+this section once listed three questions after two had been answered and implemented, because
+the answers were recorded in one file and the questions left standing in another. Add a question
+here only while it is genuinely open, and delete it when the entry lands in `DECISIONS.md`.
+
+- **PII behind a `pii` scope** — yes (2026-08-15). Contacts live in `tender_contacts`, gated in
+  the tool layer, off by default.
+- **Data scope** — open tenders + FY2026-27 awards, not the 97 MB full history (2026-08-15).
+- **Deployment** — Render, rebuilding the database at boot (2026-08-16).
 
 ## Standing rules for this repo
 - Never publish a capability that isn't in the code today.

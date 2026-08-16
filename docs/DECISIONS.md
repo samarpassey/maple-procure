@@ -195,3 +195,70 @@ Deliberately nothing else is mapped. An unexpected exception stays unmapped and 
 tool execution failure — dressing a bug up as a clean protocol error would hide it. For the
 same reason `sqlite3.OperationalError` is *not* mapped to "no data": it is as likely to be a
 malformed query as a missing table.
+
+### 2026-08-16 — Deploy to Render, and rebuild the database at boot
+
+The alternative to deploying is a demo nobody can touch: the auth boundary is the most
+interesting thing here, and "there is a 401 on the other side of this token" is worth more as a
+URL than as a passing test. Fly was the other candidate and lost on setup cost — a Dockerfile and
+volume configuration to solve a problem this project does not have.
+
+Render's disk is ephemeral and the free tier sleeps, so `data/maple.sqlite` does not survive a
+cold start. That is fine here and does not need a volume: ingest takes about six seconds on ~16 MB,
+so the start command runs it and the database is rebuilt from the publisher's current files. A
+cold start therefore yields *fresher* data than a persisted disk would, and `as_of` reports it
+either way. The cost is a slow first request after a sleep, and a hard dependency on CanadaBuys
+being reachable at boot.
+
+Consequences for component 4: bind the port from `$PORT` rather than hard-coding 8000, and keep
+`/healthz` cheap enough to answer before ingest finishes — a health check that opens the database
+would fail the deploy on every cold start.
+
+This is a container on a PaaS. It is **not** AWS or Azure and must never be described as cloud
+experience.
+
+### 2026-08-16 — The SDK's OAuth resource-server path is not used
+
+`MCPServer` will wire up `AuthenticationMiddleware` and `RequireAuthMiddleware` for a custom
+`TokenVerifier`, which was tempting — it is the SDK's own machinery and it produces
+standards-shaped 401s. But that path only activates with `AuthSettings`, which requires an
+`issuer_url` and mounts `/.well-known/oauth-protected-resource` advertising an authorization
+server. We do not run one. Publishing metadata pointing at a fiction is precisely the
+"never claim a capability that isn't in the code" rule, applied to a well-known URI.
+
+So `app.py` carries about thirty lines of ASGI middleware instead. It still emits RFC 6750
+`WWW-Authenticate` challenges — standards-shaped where that is honest, silent where it is not.
+
+### 2026-08-16 — Two layers of refusal: HTTP for the endpoint, JSON-RPC for the tool
+
+A single mechanism would have been simpler. It is the wrong shape, because the two refusals
+answer different questions.
+
+*May you talk to this server at all* is transport-level, and is answered before the MCP
+machinery runs: no header is `401 invalid_request`, an unrecognised token is `401
+invalid_token`, and a token lacking the baseline `read` scope is `403 insufficient_scope`. The
+401/403 split is the point — one says re-authenticate, the other says do not bother, and
+collapsing them sends a client into a retry loop that cannot succeed.
+
+*May you do this particular thing* is answered inside the protocol, as `-32002` in a `200`.
+`pii` and `export` are checked in the tool handlers, so the refusal reaches the model as a
+readable error carrying a remedy. A transport 403 mid-conversation is something a model can only
+report as a failure; a tool error is something it can explain to a user.
+
+`read` as the baseline is what makes both layers meaningful at once: a token can be turned off
+at the door without being deleted.
+
+### 2026-08-16 — Streamable HTTP is stateless, and the MCP app is mounted at the root
+
+`stateless_http=True` follows the spec — there are no protocol sessions and no `Mcp-Session-Id`
+— and it has an auth consequence worth naming: a token's scopes cannot outlive the request that
+presented them, because there is no session for them to attach to. Scopes are published in a
+`ContextVar` by the middleware and read by the tool handlers; verified that the value survives
+both the task the streamable-HTTP manager spawns per request and the worker thread the SDK runs
+sync handlers in.
+
+The MCP app owns the full `/mcp` path and is mounted at `/`, rather than owning `/` and being
+mounted at `/mcp`. The second reads better and was the first attempt; it makes Starlette answer
+`POST /mcp` with a 307 to `/mcp/`, and a redirected POST is exactly what an MCP client will not
+follow. Health routes are registered before the mount, so they match first and stay outside the
+token check.

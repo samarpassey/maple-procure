@@ -3,9 +3,9 @@
 Everything here is true of the code as it stands. Anything fixed moves out of this file in the
 same commit as the fix.
 
-**Status: components 0–3 of 8 complete.** Ingest, the query layer and four read tools over
-stdio work. There is no HTTP transport, no token auth and no `export_report` yet, so the server
-runs locally and cannot write anything.
+**Status: components 0–4 of 8 complete.** Ingest, the query layer, four read tools, both
+transports and scoped bearer auth work. There is no `export_report` and no observability yet,
+so the server cannot write anything, and nothing is deployed.
 
 ## Data coverage
 
@@ -40,15 +40,21 @@ runs locally and cannot write anything.
 
 ## Auth and deployment
 
-- **stdio only.** There is no HTTP transport yet, so the server runs as a local subprocess of
-  one client. `make serve-http` is not implemented.
-- **No tokens yet.** Over stdio, scopes come from `MAPLE_PROCURE_SCOPES` on the server process
-  and apply to everyone talking to it. The gate is real — `pii` is off by default and refused
-  with `-32002` — but it authorises the process, not a caller. Per-caller scopes arrive with
-  the bearer tokens in component 4.
-- **Static bearer tokens, not OAuth** — when they land. There will be no authorization server,
-  no token rotation, and no per-user identity.
-- **No rate limiting.**
+- **Static bearer tokens, not OAuth.** Scopes are real and enforced, but there is no
+  authorization server, no token rotation, no expiry and no per-user identity. Tokens are read
+  from an environment variable at startup, so revoking one is a restart. The SDK's OAuth
+  resource-server path is deliberately unused: it would advertise
+  `/.well-known/oauth-protected-resource` naming an authorization server that does not exist.
+- **Tokens are compared against a plaintext list.** They are not hashed at rest, so anyone who
+  can read the process environment holds every credential. Comparison is constant-time, so the
+  tokens themselves are not guessable by timing, but that is the only thing that protects them.
+- **Over stdio there are no tokens at all.** Scopes come from `MAPLE_PROCURE_SCOPES` on the
+  server process and apply to everyone talking to it — it authorises the process, not a caller.
+  There is no transport there that could carry a credential.
+- **Nothing is deployed.** The HTTP server has only ever run locally.
+- **No rate limiting**, and no request size limit beyond the SDK's default.
+- **DNS-rebinding protection is only automatic for localhost.** A deployed instance must set
+  `MAPLE_PROCURE_HOST` to its public hostname; unset, it accepts any `Host` header.
 - **Not threat-modelled against a hostile user.** No adversarial testing has been done.
 
 ## Human-in-the-loop
