@@ -68,6 +68,42 @@ Nothing is deployed, and there is no demo recording yet.
   handle path, a model that decides to pass the handle straight back has satisfied it. That is
   why the preview text tells the model to ask first, and why the elicitation path exists for
   clients that can show a real prompt.
+
+  **Confirmed in live testing, 2026-08-16** — first session against Claude Desktop over stdio.
+  Two export requests in one session produced two different behaviours:
+
+  - *Ambiguity present.* Asked for "the three tenders closing this week", the model got a
+    preview listing four, stopped, and asked which set was wanted before confirming. The
+    description's "first call never writes; ask the human" instruction did its job. 103 seconds
+    elapsed between preview and confirmation.
+  - *Instruction explicit.* Told "export it again", the model ran a fresh preview and passed the
+    new handle straight back to itself in the same turn, writing a second file without showing
+    anyone the new preview. 11 seconds between the two calls. Defensible given the instruction,
+    and an exact demonstration of the limitation: **on the handle path the checkpoint is a norm
+    the model observes under ambiguity, not a wall it cannot cross.** Human-in-the-loop is
+    enforced by description wording plus model judgement, not by mechanism.
+
+  The server log settles what the model actually did on that second turn: it went **straight to
+  a fresh preview**. It never re-sent the spent handle, so no `-32004` was ever raised — the
+  model had already stated the old handle was spent, and acted on that rather than testing it.
+
+  What held regardless, so the limitation is not overread:
+
+  - **Single use held.** The spent handle was never reused; a full fresh cycle was required and
+    run.
+  - **Content binding is visible in the output.** Both files are named
+    `maple-report-<timestamp>-94c76a42.md` and both hash to `94c76a42e82d…` — byte-identical
+    documents with identical digests across two independent approval cycles. The filename
+    suffix is the first eight hex of the content hash, so anyone can check this.
+  - **PII discipline held across tools.** Neither export contains an `@` at all, and earlier in
+    the same session `get_tender(include_contact=true)` was refused `-32002` twice before the
+    `pii` scope was granted.
+
+  **What would actually fix it:** the confirmation has to terminate at the human rather than at
+  the model — client-side elicitation (the MRTR path, already built and tested) or a client
+  whose UI surfaces the preview as a user-facing approval step. Until clients support that, the
+  handle path's guarantee is precisely *what gets written is exactly what was previewed*
+  (content-bound, single-use, tamper-evident) — **not** *a human read the preview*.
 - **Spent handles are remembered in memory, per process.** Single use holds within one running
   server. Two instances sharing `MAPLE_PROCURE_CONFIRM_KEYS` would each accept the same handle
   once, so a replay across instances could write twice. Sound for the single-instance deploy

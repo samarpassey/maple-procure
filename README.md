@@ -6,9 +6,9 @@ Ask *"which IT tenders close in the next 30 days?"* or *"who has won snow-remova
 Ontario, and for how much?"* and get an answer built from official CanadaBuys records, with a link
 to the government notice behind every row.
 
-> **Status: under construction.** All five tools work, over stdio and over streamable HTTP
-> behind a scoped bearer token, with a structured log line per call. Nothing is deployed yet
-> and there is no demo recording.
+> **Status: under construction.** All five tools work over stdio and over streamable HTTP,
+> behind a scoped bearer token, with a structured log line per call. Driven end to end from
+> Claude Desktop on 2026-08-16. Nothing is deployed yet and there is no demo recording.
 > This README will not describe a capability until it exists in the code. Current state is in
 > [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
 > [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
@@ -25,6 +25,45 @@ to the government notice behind every row.
 
 Every result carries the source file it came from and when that file was last ingested, so an
 answer can always be dated and traced back to the official notice.
+
+## Quick start
+
+```bash
+make install      # dependencies into .venv
+make ingest       # download CanadaBuys data, build data/maple.sqlite (~6s)
+make test
+make serve-stdio  # or: make serve-http
+```
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). No data is committed to this
+repository — a clean clone reproduces the database from the official source with `make ingest`.
+
+## Connect a client
+
+Point a client at the stdio server. For Claude Desktop or Claude Code:
+
+```json
+{
+  "mcpServers": {
+    "maple-procure": {
+      "command": "uv",
+      "args": ["run", "--directory", "/absolute/path/to/maple-procure",
+               "python", "-m", "maple_procure.server"]
+    }
+  }
+}
+```
+
+Over stdio there is no transport that could carry a credential, so scopes come from the
+environment and default to `read` alone. Buyer contact details and exports each need theirs
+turned on explicitly:
+
+```bash
+MAPLE_PROCURE_SCOPES=read,pii,export make serve-stdio
+```
+
+An unknown scope name aborts at startup rather than surfacing later as a permission error. This
+variable is the stdio fallback only — over HTTP, scopes come from the token.
 
 ## The write needs two calls
 
@@ -43,39 +82,15 @@ Clients that declare form elicitation get a real prompt instead (MRTR: the serve
 the optional one is not a weaker gate. Today's Claude Desktop and Claude Code negotiate
 `2025-11-25`, so in practice you will see the handle.
 
-What this does **not** prove is that a human read the preview — on the handle path a model that
-passes the handle straight back has satisfied the mechanism. That is why the preview text tells
-the model to ask first, and why it is listed in
-[`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
+What this does **not** prove is that a human read the preview. On the handle path, a model that
+passes the handle straight back has satisfied the mechanism — and in live testing one did
+exactly that when told to "export it again". So state the guarantee precisely:
 
-## Connect a client
+> What gets written is exactly what was previewed — content-bound, single-use, tamper-evident.
+> **Not**: a human read the preview.
 
-```bash
-make install && make ingest
-```
-
-Then point a client at the stdio server. For Claude Desktop or Claude Code:
-
-```json
-{
-  "mcpServers": {
-    "maple-procure": {
-      "command": "uv",
-      "args": ["run", "--directory", "/absolute/path/to/maple-procure",
-               "python", "-m", "maple_procure.server"]
-    }
-  }
-}
-```
-
-Buyer contact details are withheld unless the server is started with the `pii` scope:
-
-```bash
-MAPLE_PROCURE_SCOPES=read,pii make serve-stdio
-```
-
-An unknown scope name aborts at startup rather than failing later as a permission error. This
-variable is the stdio fallback only — over HTTP, scopes come from the token.
+Only the elicitation path can make the confirmation terminate at a person. The full live-session
+account is in [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
 
 ## Over HTTP
 
@@ -191,19 +206,26 @@ opens by saying the first call never writes *by design*, and both the descriptio
 preview's own `notes` say to ask the user before sending the handle back. The mechanism blocks
 a single-call write on its own; this wording is what stops the second call being automatic.
 
-## Quick start
+### What a live session actually showed
 
-```bash
-make install      # dependencies into .venv
-make ingest       # download CanadaBuys data, build data/maple.sqlite
-make test
-make serve-stdio  # or: make serve-http
-```
+First run against Claude Desktop, 2026-08-16. Two of the bets above were finally testable, and
+they did not both come out the same way.
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+**The `notes` bet held.** Unprompted and in its own prose, the model relayed that spend totals
+were a floor rather than a total, that keyword coverage was limited, that the data was a
+snapshot rather than a live feed, and that individual notices might be stale. Sentences in the
+payload get repeated where numbers in a field do not. The wording stands as written.
 
-No data is committed to this repository. A clean clone reproduces the database from the official
-source with `make ingest`.
+**The confirmation wording held only under ambiguity.** Asked for "the three tenders closing
+this week", the model got a preview listing four, stopped, and asked which set was wanted before
+confirming — the instruction working exactly as intended. Told "export it again", it ran a fresh
+preview and passed the new handle back to itself in the same turn, writing without showing
+anyone the new preview.
+
+That second behaviour is defensible given an explicit instruction, and it is the honest limit of
+this design: on the handle path the checkpoint is a norm the model observes, not a wall it
+cannot cross. Recorded rather than papered over in
+[`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md), with the log evidence.
 
 ## Built on
 

@@ -75,12 +75,19 @@ Error codes: `-32001` invalid argument, `-32002` forbidden, `-32003` data unavai
 ## Open threads
 
 - ~~Award coverage is 70.6%~~ — closed. Numbers in `coverage`, sentences in `notes`, and the
-  floor stated in the `summarize_spend` description itself. Whether a model actually repeats it
-  is a question for the component 8 demo, not something a test can settle.
+  floor stated in the `summarize_spend` description itself.
 - ~~Region filtering~~ — decided: the filter excludes blank-region tenders and reports
   `region_unspecified_excluded`. See `docs/DECISIONS.md`.
-- **The `notes` wording is untested against a real model.** It is written to be repeated, but
-  nothing yet proves a model repeats it. First honest signal is the demo recording.
+- ~~The `notes` wording is untested against a real model~~ — **tested and confirmed,
+  2026-08-16**, first live session against Claude Desktop over stdio. The model relayed, in its
+  own prose and unprompted, that spend totals were a floor rather than a total, that keyword
+  coverage was limited, that the data was a snapshot and not a live feed, and that individual
+  notices might be stale. This was the open bet of components 3 and 5 — sentences in the payload
+  get repeated where numbers in a field do not — and it held. The wording stands as written.
+- **The confirmation checkpoint did *not* hold unconditionally in the same session.** It held
+  under ambiguity and was bypassed under an explicit instruction. Full account in
+  `KNOWN_LIMITATIONS.md`; the short version is that the handle path enforces *what* is written,
+  and only the MRTR path can enforce *who* approved it.
 - Regenerating fixtures after a schema change is manual. Worth a `make fixtures` target if it
   happens twice.
 - The reconciliation figures in `tests/test_awards.py` are hard-coded from the fixture by hand.
