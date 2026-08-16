@@ -6,6 +6,9 @@ no dependency on anyone having run `make ingest`.
 
 from __future__ import annotations
 
+import io
+import json
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -16,7 +19,7 @@ from mcp.client.session import ClientSession
 from mcp.shared.memory import create_client_server_memory_streams
 from wire import http_client
 
-from maple_procure import auth, ingest, scopes, server
+from maple_procure import auth, ingest, observability, scopes, server
 from maple_procure import db as db_module
 from maple_procure.app import create_app
 from maple_procure.sources import AWARDS_CURRENT_FY, OPEN_TENDERS
@@ -43,6 +46,29 @@ def conn(fixture_db_path):
     connection = db_module.open_db(fixture_db_path)
     yield connection
     connection.close()
+
+
+@pytest.fixture
+def log_stream():
+    """Capture the telemetry logger's output, and put its handlers back afterwards.
+
+    The logger is module-level and `configure()` is idempotent per stream, so without the
+    save/restore a test's buffer would keep receiving lines from every later test.
+    """
+    logger = logging.getLogger(observability.LOGGER_NAME)
+    saved = logger.handlers[:]
+    logger.handlers.clear()
+    buffer = io.StringIO()
+    observability.configure(buffer)
+    yield buffer
+    logger.handlers.clear()
+    logger.handlers.extend(saved)
+
+
+def log_records(buffer, event: str | None = None) -> list[dict]:
+    """Parsed log lines, optionally filtered to one `event` kind."""
+    records = [json.loads(line) for line in buffer.getvalue().splitlines() if line.strip()]
+    return [r for r in records if event is None or r.get("event") == event]
 
 
 @pytest.fixture

@@ -10,28 +10,34 @@ Full scope for each is in `PLAN.md`.
 | 2 | Query layer over SQLite | ✅ done | `db.py` + `tenders.py` + `awards.py`; read-only conn; 100 tests |
 | 3 | MCP server over stdio, 5 tools | ✅ done | 4 read tools; `export_report` is component 6. 155 tests |
 | 4 | FastAPI host + streamable HTTP + scoped bearer auth | ✅ done | 401/403 split; stateless HTTP; 204 tests |
-| 5 | Observability — JSON tool-call logs + OTel spans | ⬜ next | SDK ships `OpenTelemetryMiddleware`; cheaper than planned |
-| 6 | `export_report` — confirm-handle, then MRTR | ⬜ | SDK ships encrypted `request_state`; use it |
+| 5 | Observability — JSON tool-call logs + OTel spans | ✅ done | Spans were free — the SDK installs them by default. 234 tests |
+| 6 | `export_report` — confirm-handle, then MRTR | ⬜ next | SDK ships encrypted `request_state`; use it |
 | 7 | Tests — drift, auth, schema snapshot, reconciliation, replay | ⬜ | |
 | 8 | README + 60–90s demo recording | ⬜ | |
 | — | Deploy to Render, ingest at boot | ⬜ | after 4. See `docs/DECISIONS.md` |
 
 ## Next step
 
-Component 5, observability. MCP logging is deprecated; the migration is stderr + OpenTelemetry
-(`docs/SPEC-NOTES.md` §4). The SDK ships `OpenTelemetryMiddleware` and `extract_trace_context`,
-so this is smaller than the 1.5h budget.
+Component 6, `export_report` — the last tool, and the only one that writes. Read `PLAN.md` §6
+and `docs/SPEC-NOTES.md` §2 first. Build the confirm-handle path **first and completely**: MRTR
+needs client support, and the human-in-the-loop refusal is the demo's whole point, so it cannot
+depend on the client.
 
-- **One JSON line per tool call** to stderr: request id, tool, argument *shape* with values
-  redacted, duration, rows returned, outcome, and the token subject. `auth.Token.subject` exists
-  for exactly this and is not a credential. Nothing that logs an argument *value* — free-text
-  descriptions carry inline emails (`KNOWN_LIMITATIONS.md`), so values are how PII reaches logs.
-- **An OTel span per tool call**, reading `traceparent` from `_meta`.
-- Pass middleware via `MCPServer(middleware=...)`; `build_server` is where it goes, so stdio and
-  HTTP both get it.
+What is already in place:
 
-Then component 6 (`export_report`), which is the only remaining tool and the only writer. The
-`export` scope is already parsed, carried on tokens and tested — it just gates nothing yet.
+- The `export` scope is parsed, carried on tokens, and tested — it just gates nothing yet. Add
+  `scopes.require(scopes.EXPORT)` in the handler, exactly as `get_tender` does for `pii`.
+- `tools/__init__.py:TOOL_ORDER` is where the fifth tool joins; the schema snapshot will show it.
+- The query layer is read-only by construction (`mode=ro`), so the writer needs its own
+  connection — see the component 2 entry in `docs/DECISIONS.md`.
+- Logging already covers it: the tool-call line records outcome and subject. Add `format` and
+  `confirm_handle` presence to `observability.LOGGABLE_ARGUMENTS` only after checking they carry
+  no free text; `tender_refs` must stay redacted.
+
+Non-negotiables from `.claude/rules/tools.md` and `tests.md` §5: it must be impossible to make
+it write on a single call, on any client, under any argument combination. Handles are
+single-use, expire in 5 minutes, and are bound to a payload hash. Assert on the filesystem, not
+just the return value. Use the SDK's `AESGCMRequestStateCodec` rather than a hand-rolled token.
 
 Note for the demo: `ttlMs`/`cacheScope` are only visible on a `2026-07-28` connection. Today's
 Claude Desktop and Claude Code negotiate `2025-11-25` via the legacy `initialize`, where the SDK
@@ -48,9 +54,9 @@ tenders.get_tender(conn, reference_number, *, include_contact=False)
 awards.search_awards(conn, keywords=, supplier=, since=, until=, limit=)
 awards.summarize_spend(conn, group_by=, currency=, since=, until=, top_n=)
 
-with scopes.granted({"read", "pii"}):   # set per request by the HTTP layer
+with scopes.granted({"read", "pii"}, subject="analyst"):   # set per request by the HTTP layer
     ...                                 # scopes.require("pii") raises ScopeError
-mcp = server.build_server(db_path)      # tools registered in TOOL_ORDER
+mcp = server.build_server(db_path)      # tools registered in TOOL_ORDER, log middleware attached
 app = app_module.create_app(db_path)    # FastAPI host; tokens from MAPLE_PROCURE_TOKENS
 ```
 

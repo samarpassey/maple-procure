@@ -19,7 +19,7 @@ import anyio
 from mcp.server.caching import CacheHint
 from mcp.server.mcpserver import MCPServer
 
-from . import scopes, tools
+from . import observability, scopes, tools
 from .db import DEFAULT_DB, open_db
 
 SERVER_NAME = "maple-procure"
@@ -70,6 +70,8 @@ def build_server(db_path: Path | str = DEFAULT_DB) -> MCPServer:
         instructions=INSTRUCTIONS,
         version=_package_version(),
         cache_hints=CACHE_HINTS,
+        # Registered here rather than per transport, so stdio and HTTP are observed alike.
+        middleware=observability.middleware(),
     )
     tools.register_all(server, open_connection)
     return server
@@ -93,11 +95,15 @@ def main() -> None:
     except ValueError as exc:
         sys.exit(f"{SERVER_NAME}: {exc}")
 
+    observability.configure()
     print(
         f"{SERVER_NAME} on stdio — scopes: {', '.join(sorted(granted))}; db: {DEFAULT_DB}",
         file=sys.stderr,
     )
-    anyio.run(build_server().run_stdio_async)
+    # Resolved once and held for the process, rather than re-read from the environment on every
+    # check: stdio has exactly one caller, and it gives the log lines a subject to attribute to.
+    with scopes.granted(granted, subject=scopes.STDIO_SUBJECT):
+        anyio.run(build_server().run_stdio_async)
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ credentials, and a health endpoint that 401s marks the deploy unhealthy forever.
 
 from __future__ import annotations
 
+import logging
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -23,7 +24,7 @@ from fastapi import FastAPI
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from . import auth, scopes
+from . import auth, observability, scopes
 from .auth import AuthError, Token, TokenConfigError
 from .db import DEFAULT_DB
 from .server import MCP_SPEC_REVISION, SERVER_NAME, build_server
@@ -47,9 +48,12 @@ class BearerAuth:
     reachable without a credential.
     """
 
-    def __init__(self, app: ASGIApp, tokens: tuple[Token, ...]) -> None:
+    def __init__(
+        self, app: ASGIApp, tokens: tuple[Token, ...], logger: logging.Logger | None = None
+    ) -> None:
         self.app = app
         self.tokens = tokens
+        self.logger = logger or logging.getLogger(observability.LOGGER_NAME)
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -62,6 +66,10 @@ class BearerAuth:
             token = auth.authenticate(self.tokens, header)
             auth.authorize(token, BASELINE_SCOPE)
         except AuthError as error:
+            # Refusals never reach the tool middleware, so they are logged here or nowhere.
+            observability.log_auth_event(
+                self.logger, outcome=f"refused_{error.status}", reason=error.code
+            )
             response = JSONResponse(
                 {"error": error.code, "error_description": error.description},
                 status_code=error.status,
@@ -72,7 +80,7 @@ class BearerAuth:
         # Scopes are published for the duration of the downstream call. Verified that this
         # reaches the tool handlers: the streamable-HTTP manager runs the request's work in a
         # task it spawns, and both that spawn and the SDK's sync-handler thread carry context.
-        with scopes.granted(token.scopes):
+        with scopes.granted(token.scopes, subject=token.subject):
             await self.app(scope, receive, send)
 
 
@@ -97,6 +105,7 @@ def create_app(
             f'{auth.TOKENS_ENV}="local:$(openssl rand -hex 16):read,pii"'
         )
 
+    observability.configure()
     mcp = build_server(db_path)
     # The MCP app owns the full `/mcp` path and is mounted at the root, rather than owning "/"
     # and being mounted at `/mcp`. The latter reads better but makes Starlette 307 a POST to

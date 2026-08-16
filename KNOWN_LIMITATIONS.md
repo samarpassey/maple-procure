@@ -3,9 +3,9 @@
 Everything here is true of the code as it stands. Anything fixed moves out of this file in the
 same commit as the fix.
 
-**Status: components 0–4 of 8 complete.** Ingest, the query layer, four read tools, both
-transports and scoped bearer auth work. There is no `export_report` and no observability yet,
-so the server cannot write anything, and nothing is deployed.
+**Status: components 0–5 of 8 complete.** Ingest, the query layer, four read tools, both
+transports, scoped bearer auth and structured logging work. There is no `export_report`, so the
+server cannot write anything, and nothing is deployed.
 
 ## Data coverage
 
@@ -64,6 +64,19 @@ so the server cannot write anything, and nothing is deployed.
 - **MRTR will require client support.** On clients that do not implement Multi Round-Trip
   Requests, `export_report` is to fall back to the two-call confirm-handle flow. The write is
   gated either way, but the in-client prompt only appears on clients that support it.
+
+## Observability
+
+- **Logs go to stderr and nowhere else.** There is no shipping, no rotation and no retention
+  policy; whatever runs the process owns the output.
+- **Traces need an exporter that is not configured here.** Spans are emitted by the SDK on every
+  message and are a no-op until an OpenTelemetry SDK and exporter are installed, so `trace_id`
+  is absent from log lines by default.
+- **Only tool calls are logged.** `tools/list`, discovery and pings leave no line, so the logs
+  are not a complete request record and cannot be used to measure total traffic.
+- **Argument values are redacted, which cuts both ways.** A search that returned nothing cannot
+  be reproduced from the logs — only its length is recorded. That is the intended trade.
+- **No metrics and no alerting.** Durations are in the log lines, but nothing aggregates them.
 
 ## Tool behaviour
 

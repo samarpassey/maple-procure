@@ -59,6 +59,23 @@ depends on `opentelemetry-api` and ships `OpenTelemetryMiddleware`.
 
 So observability here = structured JSON to stderr + OTel spans. Not MCP logging.
 
+**Verified 2026-08-16.** `OpenTelemetryMiddleware` is installed by **default** on every
+`MCPServer` — `Server.__init__` seeds `self.middleware` with one, ahead of anything passed to
+the constructor. Adding your own produces two nested SERVER spans per message. It already reads
+`traceparent` from `_meta` via `extract_trace_context` and is a no-op until an exporter is
+configured, so the correct move is to add nothing and register only your own middleware.
+
+Two more things about that middleware tier:
+
+- It runs in `ServerRunner._on_request`, so **`MCPServer.call_tool()` bypasses it entirely**.
+  Testing middleware means driving the real protocol, not the convenience API.
+- `ServerRequestContext` (what middleware receives) is not `Context`: it has no `.headers`. Use
+  `ctx.request`, which the transport sets to the HTTP request and leaves `None` on stdio.
+
+Expect **two** SERVER spans per `tools/call` on a tool with string parameters: the SDK's
+`_mcp_param_rejection` fetches the tool's input schema through an internal `tools/list` to apply
+its resource-security checks. That is SDK-internal, not a duplicate request on the wire.
+
 **5. List results are cacheable and ordered.** `tools/list`, `resources/list`, `prompts/list`
 now require `ttlMs` and `cacheScope` (`"public"` | `"private"`) on results, and servers *should*
 return tools in a **deterministic order** so clients can cache and so LLM prompt caches hit.

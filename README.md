@@ -7,8 +7,8 @@ Ontario, and for how much?"* and get an answer built from official CanadaBuys re
 to the government notice behind every row.
 
 > **Status: under construction.** The four read tools work, over stdio and over streamable HTTP
-> behind a scoped bearer token. `export_report` and observability are not built, and nothing is
-> deployed yet.
+> behind a scoped bearer token, with a structured log line per call. `export_report` is not
+> built, and nothing is deployed yet.
 > This README will not describe a capability until it exists in the code. Current state is in
 > [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
 > [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
@@ -89,6 +89,32 @@ Refusals come at two layers, because they are different answers:
 The last row is deliberate. Once a caller is authenticated, a per-tool refusal is returned
 inside the protocol so the model reads an error with a remedy and can explain it, rather than a
 transport failure it cannot interpret.
+
+### What gets logged
+
+One JSON line per tool call, on stderr — MCP's own Logging feature is deprecated as of
+`2026-07-28` and the named migration is stderr and OpenTelemetry.
+
+```json
+{"event": "tool_call", "tool": "get_tender", "subject": "analyst", "transport": "http",
+ "arguments": {"include_contact": true, "reference_number": "str(14)"},
+ "outcome": "ok", "rows": 1, "duration_ms": 0.41, "request_id": "3", "ts": "..."}
+```
+
+**Argument values are redacted by name, not by type.** `reference_number` becomes `str(14)`;
+only names on an allowlist of closed-domain arguments (`limit`, `group_by`, `currency`,
+`include_contact`, the dates) are recorded as themselves. The default is redaction, so a tool
+added later is safe before anyone thinks about it — and users type contact details into search
+boxes, because this dataset puts them in free-text descriptions.
+
+`include_contact` is logged deliberately: it is a bool, so it discloses nothing, and it is the
+one field a reviewer asking *who pulled contact details* needs. Rejected credentials are never
+logged — mistyping a hostname sends a valid token somewhere it shouldn't go, and that is exactly
+how logs come to hold secrets.
+
+Spans come free: the SDK installs `OpenTelemetryMiddleware` on every server and it already reads
+`traceparent` from `_meta`. It is inert until you configure an exporter, and once you do, each
+log line carries the `trace_id` that joins it to its span.
 
 ### Deploying
 

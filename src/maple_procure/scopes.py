@@ -1,12 +1,15 @@
-"""Which capabilities the current caller holds.
+"""Who the caller is, and what they are allowed to do.
 
 Tool handlers ask one question — "does this caller hold `pii`?" — and never care where the
-answer came from. That indirection is the whole point of this module: component 4 will resolve
-scopes from a bearer token, and nothing in the tool layer has to change when it does.
+answer came from. That indirection is the point: the HTTP layer resolves scopes from a bearer
+token and nothing in the tool layer changed when it started doing so.
 
 Over stdio there is no token and no transport to carry one, so scopes come from the
 environment and default to `read` alone. Personal data therefore stays off unless a human
 running the server has deliberately turned it on.
+
+Alongside the scopes, a caller carries a `subject` — a label for logs, never a credential. It
+lives here rather than in `auth.py` because stdio has a subject and no tokens at all.
 """
 
 from __future__ import annotations
@@ -30,9 +33,15 @@ class ScopeError(PermissionError):
     """The caller asked for something their scopes do not cover."""
 
 
+#: What a caller is called in logs when nobody has said. Not an identity claim.
+UNKNOWN_SUBJECT = "anonymous"
+#: The subject used for a stdio server, which has one caller and no credentials.
+STDIO_SUBJECT = "stdio"
+
 # Set per request by whatever layer knows the caller. `None` means "nobody said", which is
 # not the same as "no scopes" — see `current()`.
 _granted: ContextVar[frozenset[str] | None] = ContextVar("maple_procure_scopes", default=None)
+_subject: ContextVar[str | None] = ContextVar("maple_procure_subject", default=None)
 
 
 def parse(raw: str | None) -> frozenset[str]:
@@ -58,20 +67,31 @@ def from_environment(environ: dict[str, str] | None = None) -> frozenset[str]:
 
 
 @contextmanager
-def granted(scopes: Iterable[str]) -> Iterator[frozenset[str]]:
-    """Run a block with an explicit scope set. Component 4 wraps each request in this."""
+def granted(scopes: Iterable[str], *, subject: str | None = None) -> Iterator[frozenset[str]]:
+    """Run a block as a given caller. The HTTP layer wraps each request in this."""
     resolved = frozenset(scopes)
-    token = _granted.set(resolved)
+    scope_token = _granted.set(resolved)
+    subject_token = _subject.set(subject)
     try:
         yield resolved
     finally:
-        _granted.reset(token)
+        _granted.reset(scope_token)
+        _subject.reset(subject_token)
 
 
 def current() -> frozenset[str]:
     """The scopes in force right now, falling back to the environment."""
     granted_scopes = _granted.get()
     return from_environment() if granted_scopes is None else granted_scopes
+
+
+def subject() -> str:
+    """The current caller's label, for logs only.
+
+    Never a credential and never an authorisation input — nothing may branch on this. It exists
+    so a tool call in a log can be attributed to a token without the token appearing anywhere.
+    """
+    return _subject.get() or UNKNOWN_SUBJECT
 
 
 def require(scope: str) -> None:

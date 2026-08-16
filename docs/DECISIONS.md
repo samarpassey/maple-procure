@@ -262,3 +262,41 @@ mounted at `/mcp`. The second reads better and was the first attempt; it makes S
 `POST /mcp` with a 307 to `/mcp/`, and a redirected POST is exactly what an MCP client will not
 follow. Health routes are registered before the mount, so they match first and stay outside the
 token check.
+
+### 2026-08-16 — Argument values are redacted by default, by name not by type
+
+The log line records the *shape* of a tool call's arguments, not its values: `keywords` becomes
+`"str(36)"`, never the words. The obvious alternative — log strings but not other types — was
+rejected because it gets the default backwards.
+
+A log is the easiest place for personal data to accumulate unnoticed. It is written on every
+call, kept longer than anything else, and read by more people than the database. This dataset
+makes it worse: tender descriptions carry inline emails and phone numbers, so users type them
+into searches, and a search term is therefore PII-shaped input.
+
+So `LOGGABLE_ARGUMENTS` is an allowlist of names whose domain is closed — `limit`, `group_by`,
+`currency`, `include_contact`, the dates. Anything not on it is redacted, which means a tool
+added later is safe before anyone thinks about it. `tests/test_observability.py` asserts no
+free-text name is ever on the list, and that every argument of every tool is deliberately one or
+the other.
+
+`include_contact` is on the allowlist on purpose. It is a bool, so it discloses nothing, and it
+is the single field a reviewer asking "who pulled contact details" needs.
+
+Rejected credentials are never logged either. Someone mistyping a hostname sends a *valid* token
+to the wrong server, and logging what was presented is how a log becomes a place secrets end up.
+
+### 2026-08-16 — Only tool calls are logged, and the log line carries the trace id
+
+`tools/list` and `server/discover` are cacheable reference traffic; a line each would bury the
+one anyone is looking for. Tool calls get a line whatever the outcome, including refusals —
+the auth event you most want afterwards is the one that failed.
+
+Transport-level refusals never reach the tool middleware, since they are rejected before the MCP
+machinery runs, so `BearerAuth` logs those itself as `event: "auth"`. Without that, a 401 or 403
+would leave no trace at all.
+
+The line carries `trace_id` when an OpenTelemetry exporter is configured, which is what joins a
+log to its span. That works because the SDK's `OpenTelemetryMiddleware` is outermost by default,
+so its span is already current when the line is written — being the *inner* middleware is a
+feature here, not an accident of ordering.
