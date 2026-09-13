@@ -5,7 +5,7 @@ Plain functions over `sqlite3` — no ORM. Two rules hold everywhere in this mod
 
 1. **No caller value is ever interpolated into SQL.** Table, index and column names that vary
    come from module-level whitelists in this package; every caller-supplied value is bound as
-   a parameter.
+   a parameter. The functions that prepare those values live in `arguments.py`.
 2. **No result leaves without provenance.** `Result` cannot be built without a `Provenance`,
    and `provenance()` raises rather than inventing an empty `as_of`.
 
@@ -15,13 +15,12 @@ even if a bug tried to.
 
 from __future__ import annotations
 
-import re
 import sqlite3
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .sources import AWARDS_CURRENT_FY, CATEGORY_LABELS, OPEN_TENDERS
+from .sources import AWARDS_CURRENT_FY, OPEN_TENDERS
 
 DEFAULT_DB = Path("data/maple.sqlite")
 
@@ -32,12 +31,6 @@ MAX_LIMIT = 100
 
 # Which ingest run backs each table. This is what makes `as_of` per-source rather than global.
 SOURCE_NAMES = {"tenders": OPEN_TENDERS.name, "awards": AWARDS_CURRENT_FY.name}
-
-_LABEL_TO_CODE = {label.lower(): code for code, label in CATEGORY_LABELS.items()}
-
-# FTS5 has its own query syntax and parameter binding does NOT protect it: a bare `"` from a
-# user is a syntax error and a bare `NEAR` is an operator. Keep word characters only.
-_FTS_TOKEN = re.compile(r"[^\W_]+", re.UNICODE)
 
 
 class DatabaseMissingError(RuntimeError):
@@ -161,50 +154,6 @@ class Where:
 
     def sql(self) -> str:
         return " WHERE " + " AND ".join(self.clauses) if self.clauses else ""
-
-
-def fts_query(keywords: str) -> str:
-    """Turn free text into a safe FTS5 MATCH expression.
-
-    Words are extracted and quoted as FTS string literals, then ANDed — so operators and stray
-    quotes in the input are data, not syntax. Input with no word characters raises rather than
-    falling back to an unfiltered query, which would silently return everything.
-    """
-    tokens = _FTS_TOKEN.findall(keywords or "")
-    if not tokens:
-        raise ValueError(f"no searchable words in keywords {keywords!r}")
-    return " AND ".join(f'"{token}"' for token in tokens)
-
-
-def like_contains(value: str) -> str:
-    """A parameter for `LIKE ? ESCAPE '\\'` that matches `value` anywhere."""
-    return f"%{like_literal(value)}%"
-
-
-def like_literal(value: str) -> str:
-    """Escape LIKE wildcards so a user's `%` matches a literal percent sign."""
-    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-
-
-def category_code(value: str) -> str:
-    """Accept either a display label (`Services`) or a raw code (`SRV`, `*SRV`)."""
-    cleaned = value.strip()
-    return _LABEL_TO_CODE.get(cleaned.lower(), cleaned.lstrip("*").upper())
-
-
-def end_of_day(value: str) -> str:
-    """Widen a bare date so a `<=` bound includes everything on that day.
-
-    Closing dates are stored as `2029-03-31T13:00:00`, so `<= '2029-03-31'` would compare as
-    less than every timed value on the day and exclude the lot.
-    """
-    return f"{value}T23:59:59" if len(value) == 10 else value
-
-
-def clamp_limit(limit: int | None) -> int:
-    if limit is None:
-        return DEFAULT_LIMIT
-    return max(1, min(int(limit), MAX_LIMIT))
 
 
 def count(connection: sqlite3.Connection, from_clause: str, where: Where) -> int:

@@ -10,20 +10,15 @@ from __future__ import annotations
 import sqlite3
 from typing import Any
 
-from .db import (
-    DEFAULT_LIMIT,
-    Result,
-    Where,
+from .arguments import (
     category_code,
     clamp_limit,
-    count,
     end_of_day,
     fts_query,
     like_contains,
     like_literal,
-    paged,
-    provenance,
 )
+from .db import DEFAULT_LIMIT, Result, Where, count, paged, provenance
 from .mapping import TENDER_FIELDS, names
 
 # Enough to decide whether a notice is worth opening, and no more. `get_tender` returns the

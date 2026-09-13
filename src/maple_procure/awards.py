@@ -9,18 +9,8 @@ from __future__ import annotations
 
 import sqlite3
 
-from .db import (
-    DEFAULT_LIMIT,
-    Result,
-    Where,
-    clamp_limit,
-    count,
-    end_of_day,
-    fts_query,
-    like_contains,
-    paged,
-    provenance,
-)
+from .arguments import clamp_limit, end_of_day, fts_query, like_contains
+from .db import DEFAULT_LIMIT, Result, Where, count, paged, provenance
 
 SUMMARY_COLUMNS = (
     "reference_number",
