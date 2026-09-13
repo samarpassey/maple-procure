@@ -65,6 +65,13 @@ class TestSearchTenders:
         ).fetchone()[0]
         assert tenders.search_tenders(conn, closing_before=closing[:10]).total_matches >= 1
 
+    @pytest.mark.parametrize("given", ["banana", "2026-13-45", "2026-02-30"])
+    def test_an_unusable_closing_before_raises_rather_than_filtering_on_it(self, conn, given):
+        # `closing_date <= 'banana'` is true of every row and `2026-02-30` of some of them, so
+        # without this the caller gets a confident wrong answer instead of an error.
+        with pytest.raises(ValueError):
+            tenders.search_tenders(conn, closing_before=given)
+
     def test_filters_combine(self, conn):
         both = tenders.search_tenders(conn, category="Construction", region="Canada")
         assert both.total_matches <= CONSTRUCTION_TENDERS

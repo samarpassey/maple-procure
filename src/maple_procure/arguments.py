@@ -15,9 +15,18 @@ fix, not something to guess at.
 from __future__ import annotations
 
 import re
+from datetime import date as _date
 
 from .db import DEFAULT_LIMIT, MAX_LIMIT
 from .sources import CATEGORY_LABELS
+
+# Dates are stored and compared as text, so a value that is not a date still compares rather
+# than failing: `closing_date <= 'banana'` is true of every row, `award_date >= 'banana'` is
+# true of none, and `2026-02-30` lands somewhere plausible in between. Each returns a wrong
+# answer carrying full provenance, which is worse than an error. Anchored, because
+# `date.fromisoformat` also accepts `20260331` and week dates, and the tool descriptions
+# promise exactly one format.
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 
 _LABEL_TO_CODE = {label.lower(): code for code, label in CATEGORY_LABELS.items()}
 
@@ -53,6 +62,23 @@ def category_code(value: str) -> str:
     """Accept either a display label (`Services`) or a raw code (`SRV`, `*SRV`)."""
     cleaned = value.strip()
     return _LABEL_TO_CODE.get(cleaned.lower(), cleaned.lstrip("*").upper())
+
+
+def iso_date(value: str, argument: str) -> str:
+    """Check a caller's date is a real `YYYY-MM-DD`, or raise. Returns it unchanged.
+
+    `argument` names the parameter in the message, because the caller is usually a model
+    deciding what to tell a user and "closing_before" is actionable where "invalid date" is
+    not. The calendar check is the half that matters most: `2026-13-45` is obviously wrong to
+    a reader, but `2026-02-30` looks fine and silently filters on a day that never existed.
+    """
+    if not _ISO_DATE.match(value):
+        raise ValueError(f"{argument} must be a date as YYYY-MM-DD, not {value!r}")
+    try:
+        _date.fromisoformat(value)
+    except ValueError:
+        raise ValueError(f"{argument} is not a real calendar date: {value!r}") from None
+    return value
 
 
 def end_of_day(value: str) -> str:

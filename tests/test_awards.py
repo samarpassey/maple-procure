@@ -52,6 +52,25 @@ class TestSearchAwards:
         assert awards.search_awards(conn, keywords="services").total_matches >= 1
 
 
+class TestPeriodFilters:
+    """Both ends of the period are validated, and the failure modes differ by end.
+
+    An unusable `since` used to match nothing and an unusable `until` everything — so the same
+    typo produced "no awards in that period" on one argument and the whole file on the other.
+    """
+
+    @pytest.mark.parametrize("argument", ["since", "until"])
+    @pytest.mark.parametrize("given", ["banana", "2026-13-45", "2026-02-30"])
+    def test_an_unusable_bound_raises_rather_than_filtering_on_it(self, conn, argument, given):
+        with pytest.raises(ValueError):
+            awards.search_awards(conn, **{argument: given})
+
+    def test_summarize_spend_validates_its_period_too(self, conn):
+        # The worst case of the three: a $0 total that reads as "they spent nothing".
+        with pytest.raises(ValueError):
+            awards.summarize_spend(conn, since="banana")
+
+
 class TestSummarizeSpend:
     def test_totals_reconcile_with_the_hand_computed_fixture(self, conn):
         result = awards.summarize_spend(conn, group_by="buyer", top_n=CAD_BUYERS)

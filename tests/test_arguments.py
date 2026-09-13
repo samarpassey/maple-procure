@@ -65,3 +65,37 @@ class TestValueHelpers:
     )
     def test_limits_are_clamped(self, given, expected):
         assert arguments.clamp_limit(given) == expected
+
+
+class TestIsoDate:
+    """A date filter that cannot be honoured must raise, not quietly match the wrong rows.
+
+    Dates are compared as text, so an unvalidated value does not fail — it returns a wrong
+    answer with full provenance attached, which reads as authoritative. These are the three
+    shapes that used to get through.
+    """
+
+    @pytest.mark.parametrize("given", ["2026-09-01", "2026-01-31", "2024-02-29"])
+    def test_a_real_date_passes_through_unchanged(self, given):
+        assert arguments.iso_date(given, "closing_before") == given
+
+    @pytest.mark.parametrize("given", ["banana", "", "2026", "01-09-2026", "20260901"])
+    def test_text_that_is_not_a_date_raises(self, given):
+        with pytest.raises(ValueError, match="YYYY-MM-DD"):
+            arguments.iso_date(given, "closing_before")
+
+    @pytest.mark.parametrize("given", ["2026-13-45", "2026-02-30", "2026-00-10"])
+    def test_a_date_shaped_impossibility_raises(self, given):
+        # The half that matters: `2026-02-30` looks fine to a reader and never existed.
+        with pytest.raises(ValueError, match="not a real calendar date"):
+            arguments.iso_date(given, "closing_before")
+
+    def test_the_message_names_the_argument_that_was_wrong(self):
+        # The reader is usually a model deciding what to tell a user.
+        with pytest.raises(ValueError, match="since"):
+            arguments.iso_date("nope", "since")
+
+    def test_a_timestamp_is_not_accepted(self):
+        # Deliberate: every description promises YYYY-MM-DD, and one format is the contract.
+        with pytest.raises(ValueError, match="YYYY-MM-DD"):
+            arguments.iso_date("2026-09-01T13:00:00", "closing_before")

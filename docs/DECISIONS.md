@@ -370,3 +370,32 @@ Both are needed. Collapsing them either breaks the cold start, if the platform c
 database, or restores the blind spot, if monitoring only ever sees liveness.
 `test_healthz_and_readyz_disagree_when_the_data_is_missing` is that argument written as a test:
 if it ever passes with the two agreeing, one of them has stopped earning its place.
+
+### 2026-09-13 — Date arguments are validated, because an invalid one returned a wrong answer
+
+`closing_before`, `since` and `until` reached SQL unvalidated. Dates are stored and compared as
+text, so an unusable value did not fail — it filtered. `closing_date <= 'banana'` is true of
+every row, `award_date >= 'banana'` is true of none, and `2026-02-30` is a day that never
+existed but sorts perfectly well between its neighbours. Measured against the 50-row fixture:
+
+| argument | value | before | after |
+|---|---|---|---|
+| `closing_before` | `banana` | all 50 rows | `-32001` |
+| `closing_before` | `2026-13-45` | 36 rows | `-32001` |
+| `since` | `banana` | 0 rows | `-32001` |
+| `until` | `banana` | all 50 rows | `-32001` |
+
+The `since` case was the worst of them: `summarize_spend(since="banana")` returned a $0 total
+with `valued_rows: 0`, which reads as "this buyer spent nothing in that period". Every one of
+these answers carried full provenance and a `notes` list, so nothing in the payload contradicted
+it. The caveats this project puts on every result are about *coverage* — they cannot flag an
+answer that is simply wrong.
+
+`arguments.iso_date` now requires a real calendar `YYYY-MM-DD` and raises `ValueError`, which
+`errors.py` already maps to `-32001` with "adjust the arguments and call again". No tool
+description changed, because all three already promised `YYYY-MM-DD` — the code just did not
+hold anyone to it, so the tool snapshot is untouched.
+
+One deliberate narrowing: a full timestamp such as `2026-09-01T13:00:00` used to work on
+`closing_before` and is now rejected. It was never documented and one format is easier to state
+than two. `end_of_day` still widens a bare date to cover the whole day, unchanged.

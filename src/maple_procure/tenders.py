@@ -15,6 +15,7 @@ from .arguments import (
     clamp_limit,
     end_of_day,
     fts_query,
+    iso_date,
     like_contains,
     like_literal,
 )
@@ -68,7 +69,8 @@ def _filters(
     if region is not None:
         where.add("tenders.regions_of_delivery LIKE ? ESCAPE '\\'", like_contains(region))
     if closing_before is not None:
-        where.add("tenders.closing_date <= ?", end_of_day(closing_before))
+        bound = end_of_day(iso_date(closing_before, "closing_before"))
+        where.add("tenders.closing_date <= ?", bound)
     return where, fts, order
 
 

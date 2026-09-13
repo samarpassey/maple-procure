@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import sqlite3
 
-from .arguments import clamp_limit, end_of_day, fts_query, like_contains
+from .arguments import clamp_limit, end_of_day, fts_query, iso_date, like_contains
 from .db import DEFAULT_LIMIT, Result, Where, count, paged, provenance
 
 SUMMARY_COLUMNS = (
@@ -31,9 +31,9 @@ UNSPECIFIED = "unspecified"
 def _period(since: str | None, until: str | None) -> Where:
     where = Where()
     if since is not None:
-        where.add("awards.award_date >= ?", since)
+        where.add("awards.award_date >= ?", iso_date(since, "since"))
     if until is not None:
-        where.add("awards.award_date <= ?", end_of_day(until))
+        where.add("awards.award_date <= ?", end_of_day(iso_date(until, "until")))
     return where
 
 

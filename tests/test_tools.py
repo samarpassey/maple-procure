@@ -170,6 +170,21 @@ async def test_a_bad_group_by_maps_to_invalid_argument(mcp_server, read_only_sco
     assert "buyer" in raised.value.message, "the message should name the valid choices"
 
 
+async def test_a_malformed_date_maps_to_invalid_argument(mcp_server, read_only_scopes):
+    # Previously this returned a full result: dates compare as text, so `<= 'banana'` matched
+    # every row. A wrong answer carrying provenance is worse than an error the caller can fix.
+    with pytest.raises(MCPError) as raised:
+        await call(mcp_server, "search_tenders", closing_before="banana")
+    assert raised.value.code == errors.INVALID_ARGUMENT
+    assert "closing_before" in raised.value.message, "the message should name the argument"
+
+
+async def test_an_impossible_date_maps_to_invalid_argument(mcp_server, read_only_scopes):
+    with pytest.raises(MCPError) as raised:
+        await call(mcp_server, "search_awards", since="2026-02-30")
+    assert raised.value.code == errors.INVALID_ARGUMENT
+
+
 async def test_a_missing_database_maps_to_data_unavailable(tmp_path, read_only_scopes):
     server = build_server(tmp_path / "absent.sqlite")
     with pytest.raises(MCPError) as raised:
