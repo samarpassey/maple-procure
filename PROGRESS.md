@@ -14,11 +14,19 @@ Full scope for each is in `PLAN.md`.
 | 6 | `export_report` — confirm-handle, then MRTR | ✅ done | Both paths; 313 tests |
 | 7 | Tests — drift, auth, schema snapshot, reconciliation, replay | 🟡 mostly | All five classes exist; see below |
 | 8 | README + 60–90s demo recording | 🟡 mostly | README done, with a transcript verified against the deployed service. No recording yet |
+| 9 | REST routes for pipeline clients — `/v1/tenders/*` | ✅ done | Two GET routes beside `/mcp`, same query layer, failures as HTTP statuses. 373 tests |
 | — | Deploy to Render, ingest at boot | ✅ done | Live 2026-08-16. `MAPLE_PROCURE_CONFIRM_KEYS` deliberately unset — see `render.yaml` |
 
 ## Next step
 
-The demo recording — the last of component 8, and the only work outstanding in the repo. The
+Two things outstanding, in this order.
+
+**The REST routes are not deployed or curled yet.** They pass 26 tests in-process against the
+fixture database; nobody has hit them on the live instance. That is the next thing to do, and
+the README section describing them is deliberately unwritten until it has happened —
+invariant 5.
+
+**The demo recording** — the last of component 8. The
 README is written, and the session it quotes is real output from the deployed service, not an
 illustration. All five tools work over both transports; what is left is showing it.
 
@@ -59,6 +67,23 @@ store = confirm.ConfirmationStore()     # mint/redeem; single-use, 5 min, conten
 mcp = server.build_server(db_path, store=store, export_dir=Path("exports"))
 app = app_module.create_app(db_path)    # FastAPI host; tokens from MAPLE_PROCURE_TOKENS
 ```
+
+Argument coercion and validation live in `arguments.py`, split out of `db.py` at the file-size
+cap: `fts_query`, `like_contains`, `like_literal`, `category_code`, `end_of_day`, `clamp_limit`,
+`iso_date`.
+
+The REST surface is `rest.py`, registered by `create_app` before the MCP mount:
+
+```
+GET /v1/tenders/search       keywords, category, closing_before, limit
+GET /v1/tenders/{reference}  include_contact   (pii scope)
+```
+
+Same query layer as the tools, same envelope including `notes`. It differs from `/mcp` in two
+ways, both deliberate: failures are HTTP statuses rather than JSON-RPC codes (401 / 403 / 422 /
+503, split so that only the 503 is worth retrying), and `region` is refused with 422 rather than
+offered, because the filter silently drops notices that state no region and a pipeline has no
+reader to notice the gap.
 
 Queries return a `db.Result`. The tool layer sends `.as_dict()` plus `notes`: `rows`,
 `row_count`, `total_matches`, `withheld`, `truncated`, `as_of`, `source_file`,

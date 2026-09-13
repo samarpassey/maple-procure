@@ -1,4 +1,9 @@
-"""The FastAPI host: health, version, and the MCP endpoint behind a bearer token.
+"""The FastAPI host: health, version, the REST routes, and the MCP endpoint — all behind a
+bearer token except the health pair.
+
+Two surfaces share one database and one auth boundary. `/mcp` answers a model; `/v1/*` answers
+a pipeline that cannot read prose or ask a follow-up question, so its refusals are HTTP statuses
+rather than JSON-RPC codes. Both authenticate through `auth.resolve`. See `rest.py`.
 
 Two layers of refusal, and they answer different questions:
 
@@ -10,6 +15,8 @@ Two layers of refusal, and they answer different questions:
 
 `/healthz`, `/readyz` and `/version` sit outside the guarded mount: a platform health check
 arrives with no credentials, and a health endpoint that 401s marks the deploy unhealthy forever.
+The REST routes are registered before the mount for the same routing reason, but are not
+unauthenticated by it — each carries its own bearer dependency.
 
 `/healthz` and `/readyz` are split because they answer different questions and only one of them
 can be the platform's health check. See each one's docstring.
@@ -27,14 +34,15 @@ from fastapi import FastAPI
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from . import auth, db, observability, scopes, tools
+from . import auth, db, observability, rest, scopes, tools
 from .auth import AuthError, Token, TokenConfigError
 from .confirm import ConfirmationStore
 from .db import DEFAULT_DB
 from .server import MCP_SPEC_REVISION, SERVER_NAME, build_server
 
 #: Every caller needs this much to use the endpoint at all; `pii` and `export` are per-tool.
-BASELINE_SCOPE = scopes.READ
+#: Defined in `rest.py`, which cannot import this module without a cycle.
+BASELINE_SCOPE = rest.BASELINE_SCOPE
 
 MCP_PATH = "/mcp"
 
@@ -188,7 +196,12 @@ def create_app(
             "transport": "streamable-http",
         }
 
-    # Mounted last and at the root, so the health routes above match first and everything else
+    # Before the mount, so these match first — same reason the health routes are above. They
+    # are not left unauthenticated by that, though: each carries a bearer dependency of its
+    # own, going through the same `auth.resolve` the mount's middleware uses.
+    rest.install(app, lambda: db.open_db(db_path), resolved)
+
+    # Mounted last and at the root, so every route above matches first and everything else
     # — `/mcp` included — lands behind the token.
     app.mount("/", BearerAuth(mcp_app, resolved))
     return app

@@ -399,3 +399,46 @@ hold anyone to it, so the tool snapshot is untouched.
 One deliberate narrowing: a full timestamp such as `2026-09-01T13:00:00` used to work on
 `closing_before` and is now rejected. It was never documented and one format is easier to state
 than two. `end_of_day` still widens a bare date to cover the whole day, unchanged.
+
+### 2026-09-13 — A REST surface beside `/mcp`, because a pipeline cannot read a JSON-RPC error
+
+The first non-model client is a workflow engine that polls on a schedule and routes on what
+comes back. JSON-RPC does not serve it: a tool-level refusal is a `-32001` inside an HTTP `200`,
+which a deterministic pipeline reads as success. Wrapping `/mcp` in a translation layer was the
+alternative and is worse — it would put the vocabulary in two places and leave the translation
+untested against the thing it translates.
+
+`/v1/tenders/search` and `/v1/tenders/{reference_number}` call `tenders.py` directly, the same
+module the tools call, and return the same envelope with the same `notes`. A slimmer response
+was considered and rejected: the caveats matter *more* without a model reading them, because a
+triage decision made from this data has to be explainable from the payload alone months later.
+
+Statuses divide on the only question an automated caller asks — can retrying ever work?
+
+- `401` no credential or an unknown one, `403` known but insufficient scope. The same split
+  `/mcp` makes, through the same `auth.resolve`, so the two doors cannot drift.
+- `422` the arguments cannot be served. Both FastAPI's signature validation and the query
+  layer's own checks land here, rewritten into one body shape so reading the reason needs no
+  branch.
+- `503` the data is absent. The only retryable failure, and it is genuinely transient on this
+  deploy, which re-ingests at boot. `/readyz` already says the same thing the same way.
+
+Two deliberate differences from the tools:
+
+**`include_contact` is refused with 403, not `-32002`.** The gate is identical —
+`scopes.require(PII)`, the same call the tool makes — and only the shape of the refusal differs.
+A model can read a `-32002` remedy and explain it to a user; a pipeline can only branch on a
+status.
+
+**`region` is not offered, and is refused rather than ignored.** The filter excludes every
+notice stating no region — 126 of 936 live — and reports the count in `coverage` for a reader to
+notice. A pipeline has no reader, so the filter would be an invisible retrieval hole. Silently
+ignoring the parameter would be worse still: someone porting a call from the MCP surface would
+pass `region`, get unfiltered results, and have no way to tell the filter never ran. So it is
+accepted only to be rejected, with a message naming `regions_of_delivery` as the way to filter
+on the rows instead.
+
+The routes are registered before the root mount, for the same routing reason the health
+endpoints are. Unlike those they are not unauthenticated: each carries a bearer dependency
+calling `auth.resolve`, because `BearerAuth` is ASGI middleware wrapping only the MCP mount and
+never sees a request that a FastAPI route matches first.
