@@ -67,8 +67,7 @@ class BearerAuth:
             (value.decode() for key, value in scope["headers"] if key == b"authorization"), None
         )
         try:
-            token = auth.authenticate(self.tokens, header)
-            auth.authorize(token, BASELINE_SCOPE)
+            token = auth.resolve(self.tokens, header, BASELINE_SCOPE)
         except AuthError as error:
             # Refusals never reach the tool middleware, so they are logged here or nowhere.
             observability.log_auth_event(

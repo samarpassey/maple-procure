@@ -133,6 +133,20 @@ def authorize(token: Token, required: str) -> None:
         )
 
 
+def resolve(tokens: tuple[Token, ...], header: str | None, required: str) -> Token:
+    """Authenticate a header and check it reaches `required`, or raise `AuthError`.
+
+    The whole boundary in one call, so the two transports that enforce it cannot drift apart.
+    `BearerAuth` guards the MCP mount and a FastAPI dependency guards the REST routes; if they
+    each built the sequence themselves, a later change to one would silently leave the other
+    answering a different status for the same credential — and `.claude/rules/tests.md` §2
+    treats that boundary as the thing most worth protecting.
+    """
+    token = authenticate(tokens, header)
+    authorize(token, required)
+    return token
+
+
 def challenge(error: AuthError) -> str:
     """The `WWW-Authenticate` value for a rejection (RFC 6750 §3)."""
     parts = [f'error="{error.code}"', f'error_description="{error.description}"']

@@ -129,6 +129,36 @@ def test_a_token_short_of_the_scope_is_forbidden_not_unauthorized():
     assert raised.value.code == auth.INSUFFICIENT_SCOPE
 
 
+# --- resolve: the whole boundary in one call ---------------------------------------------
+
+
+def test_resolve_returns_the_token_when_it_reaches_the_scope():
+    assert auth.resolve(TOKENS, "Bearer sec-analyst", scopes.PII).subject == "analyst"
+
+
+def test_resolve_keeps_the_401_and_403_answers_apart():
+    # Both transports enforce the boundary through this one function, so the split has to
+    # survive here or it survives nowhere.
+    with pytest.raises(AuthError) as missing:
+        auth.resolve(TOKENS, None, scopes.READ)
+    with pytest.raises(AuthError) as unknown:
+        auth.resolve(TOKENS, "Bearer nope", scopes.READ)
+    with pytest.raises(AuthError) as short:
+        auth.resolve(TOKENS, "Bearer sec-basic", scopes.PII)
+    assert (missing.value.status, unknown.value.status, short.value.status) == (401, 401, 403)
+    assert missing.value.code == auth.INVALID_REQUEST
+    assert unknown.value.code == auth.INVALID_TOKEN
+    assert short.value.code == auth.INSUFFICIENT_SCOPE
+
+
+def test_resolve_checks_the_credential_before_the_scope():
+    # An unknown token that also lacks the scope is a 401, not a 403: answering 403 would
+    # confirm the token exists.
+    with pytest.raises(AuthError) as raised:
+        auth.resolve(TOKENS, "Bearer not-a-real-token", scopes.PII)
+    assert raised.value.status == 401
+
+
 # --- the challenge header ---------------------------------------------------------------
 
 
