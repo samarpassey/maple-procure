@@ -11,7 +11,8 @@ one.
 > behind a scoped bearer token, with a structured log line per call. Driven end to end from
 > Claude Desktop on 2026-08-16 and deployed the same day — the transcript under
 > [Try it live](#try-it-live) is real output from the running service, not an illustration.
-> There is no demo recording yet. This README will not describe a capability until it exists
+> A 62-second recording of the deployed service, driven by curl, is in
+> [`docs/demo.gif`](docs/demo.gif). This README will not describe a capability until it exists
 > in the code. Current state is in [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
 > [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
 
@@ -268,6 +269,99 @@ Refusals come at two layers, because they are different answers:
 The last row is deliberate. Once a caller is authenticated, a per-tool refusal is returned
 inside the protocol so the model reads an error with a remedy and can explain it, rather than a
 transport failure it cannot interpret.
+
+### REST routes for pipelines
+
+`/mcp` answers a model. `GET /v1/tenders/search` and `GET /v1/tenders/{reference_number}` answer a
+pipeline — something that polls on a schedule, branches on what comes back, and cannot ask a
+follow-up question.
+
+**They exist because JSON-RPC hides failure from an automation client.** Over `/mcp`, a tool-level
+error arrives inside an HTTP `200`. A workflow engine reads that `200` as success, and a `-32001` is
+something it can neither branch on nor retry correctly. These routes return every failure as a
+status, divided on the one question an automated caller asks — can retrying ever work?
+
+| Status | Meaning | Retry? |
+|---|---|---|
+| `401` | No credential, or one we do not know | No, fix the token |
+| `403` | Known credential, insufficient scope | No, never |
+| `422` | The arguments cannot be served as written | No, fix the request |
+| `503` | The server is fine, its data is not — a cold start re-ingesting | Yes |
+
+**Both transports share one query layer.** The routes call `tenders.py`, the module the MCP tools
+call. They take the same arguments under the same names and return the same envelope, provenance
+and `notes` included — without a model reading the prose, a triage decision has to be explainable
+from the payload alone. The bearer token is checked by the same `auth.resolve` on both surfaces, so
+they cannot answer differently for the same credential.
+
+**The token is scoped the same way.** `read` reaches both routes. `include_contact=true` also needs
+`pii`, and is refused with `403` rather than `-32002`: the gate is the same `scopes.require` the
+tool calls, and only the shape of the refusal differs, because a pipeline can branch on a status but
+cannot read a remedy.
+
+Two further differences are deliberate. `region` is refused with `422` rather than offered: the
+filter drops every notice that states no region, which a pipeline has no reader to notice, and
+ignoring the parameter silently would hide that the filter never ran. An unknown reference is
+`200` with empty `rows`, as the tool answers it, so the provenance still says which snapshot was
+searched. The reasoning is in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+**Verified in production.** Run against `https://maple-procure.onrender.com` on 2026-09-14 with the
+published read-only token. Commands and responses are copied verbatim; `...` stands for the host
+and the token after the first call. The `503` is not shown — a warm instance has its data.
+
+```console
+$ curl -s "https://maple-procure.onrender.com/v1/tenders/search?keywords=software&limit=2" \
+    -H "Authorization: Bearer 1e33c26cdaaecddb2fe6b4aa73d2a758bb2f6c56" | jq
+{
+  "rows": [
+    {
+      "reference_number": "WS3971158100-Doc3971158168",
+      "title": "Software Licensing Supply Arrangement (SLSA) RFSA",
+      "buyer_name": "Department of Public Works and Government Services (PSPC)",
+      "closing_date": "2028-09-29T10:00:00",
+      "category": "Goods",
+      "regions_of_delivery": "Canada",
+      "notice_url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/WS3971158100-Doc3971158168"
+    },
+    {
+      "reference_number": "cb-901-3543961",
+      "title": "Spectrum Auction Verification Services for the mmWave Auction",
+      "buyer_name": "Department of Industry (ISED)",
+      "closing_date": "2026-09-21T14:00:00",
+      "category": "Services",
+      "regions_of_delivery": "National Capital Region (NCR); Canada",
+      "notice_url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-901-3543961"
+    }
+  ],
+  "row_count": 2,
+  "total_matches": 47,
+  "withheld": 45,
+  "truncated": true,
+  "as_of": "2026-09-14T00:19:57+00:00",
+  "source_file": "https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv",
+  "source_last_modified": "Sun, 13 Sep 2026 10:20:16 GMT",
+  "source_row_count": 901,
+  "coverage": {},
+  "notes": [
+    "Data as of 2026-09-14T00:19:57+00:00, from the last ingest of https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv — a snapshot, not a live feed. Newer notices may exist.",
+    "Showing 2 of 47 matches; 45 withheld. Narrow the search or raise `limit` (max 100) — do not describe these rows as the complete set."
+  ]
+}
+
+$ curl -si ".../v1/tenders/search?keywords=software" | grep -i 'HTTP/\|www-authenticate'
+HTTP/2 401 
+www-authenticate: Bearer error="invalid_request", error_description="an Authorization header is required"
+
+$ curl -si ".../v1/tenders/WS3971158100-Doc3971158168?include_contact=true" -H "Authorization: Bearer ..." | grep -i 'HTTP/\|^{'
+HTTP/2 403 
+{"error":"insufficient_scope","error_description":"this request needs the 'pii' scope, which this caller does not hold. Held scopes: read."}
+
+$ curl -s -o /dev/null -w "%{http_code}\n" ".../v1/tenders/search?keywords=software&region=Ontario" -H "Authorization: Bearer ..."
+422
+
+$ curl -s ".../v1/tenders/cb-000-00000000" -H "Authorization: Bearer ..." | jq -c '{row_count, as_of, notes: .notes[1]}'
+{"row_count":0,"as_of":"2026-09-14T00:19:57+00:00","notes":"No such reference number in the open tender notices."}
+```
 
 ### What gets logged
 

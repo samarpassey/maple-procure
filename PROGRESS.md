@@ -13,29 +13,22 @@ Full scope for each is in `PLAN.md`.
 | 5 | Observability — JSON tool-call logs + OTel spans | ✅ done | Spans were free — the SDK installs them by default. 234 tests |
 | 6 | `export_report` — confirm-handle, then MRTR | ✅ done | Both paths; 313 tests |
 | 7 | Tests — drift, auth, schema snapshot, reconciliation, replay | 🟡 mostly | All five classes exist; see below |
-| 8 | README + 60–90s demo recording | 🟡 mostly | README done, with a transcript verified against the deployed service. No recording yet |
+| 8 | README + 60–90s demo recording | ✅ done | README with a transcript verified against the deployed service. 62 s recording in `docs/demo.gif` and `docs/demo.mp4`, from `demo/demo.tape` |
 | 9 | REST routes for pipeline clients — `/v1/tenders/*` | ✅ done | Two GET routes beside `/mcp`, same query layer, failures as HTTP statuses. 373 tests |
 | — | Deploy to Render, ingest at boot | ✅ done | Live 2026-08-16. `MAPLE_PROCURE_CONFIRM_KEYS` deliberately unset — see `render.yaml` |
 
 ## Next step
 
-Two things outstanding, in this order.
+The REST routes were curled on the live instance on 2026-09-14: `200` for search and lookup, `401`
+without a token, `403` for `include_contact` without `pii`, `422` for `region`, and `200` with empty
+`rows` for an unknown reference. The README section is written from that session.
 
-**The REST routes are not deployed or curled yet.** They pass 26 tests in-process against the
-fixture database; nobody has hit them on the live instance. That is the next thing to do, and
-the README section describing them is deliberately unwritten until it has happened —
-invariant 5.
-
-**The demo recording** — the last of component 8. The
-README is written, and the session it quotes is real output from the deployed service, not an
-illustration. All five tools work over both transports; what is left is showing it.
-
-The demo script, from `PLAN.md` §8 — the refusal is the money shot:
-
-1. Find open tenders (`search_tenders`), citing `notice_url`.
-2. Pull a supplier's award history (`search_awards` / `summarize_spend`) and watch the model
-   repeat the floor caveat from `notes`.
-3. Ask for an export and get a **preview instead of a file**, then approve it.
+**The demo recording exists.** `vhs demo/demo.tape` regenerates `docs/demo.gif` and
+`docs/demo.mp4`: 62 seconds of curl against the deployed service with the published read-only
+token — `/version`, the five tools, a search, its provenance, the spend-floor note, and
+`export_report` refused for want of the `export` scope. It is not the Claude-driven session
+`PLAN.md` §8 describes: no model is choosing tools on screen, and the export preview-then-approve
+flow is not shown.
 
 Both questions the recording was once meant to settle were answered by the live session of
 2026-08-16, so recording is now a matter of showing the behaviour rather than discovering it:
