@@ -11,8 +11,12 @@
 
 API=${API:-https://maple-procure.onrender.com}
 
-# The published read-only demo token. It holds `read` and nothing else.
-TOKEN=${TOKEN:-1e33c26cdaaecddb2fe6b4aa73d2a758bb2f6c56}
+# Supply a token in the environment: `TOKEN=... source demo/mcp.sh`. A read-only
+# demo token for the deployed service is available on request (samarpartapp@gmail.com),
+# or run your own instance and set MAPLE_PROCURE_TOKENS. See the README.
+if [ -z "${TOKEN:-}" ]; then
+  echo "demo/mcp.sh: set TOKEN before sourcing this file" >&2
+fi
 
 mcp() {
   local method=$1 body

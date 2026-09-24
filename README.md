@@ -55,16 +55,30 @@ The server is deployed at `https://maple-procure.onrender.com` (Render free tier
 first request after idle triggers a fresh ingest from CanadaBuys, so give a cold start up to a
 minute, measured at 41s from fully idle).
 
-A read-only demo token is published here on purpose. It can search tenders and awards;
-it cannot export reports or read buyer contact details.
+`/version` and `/readyz` need no credential:
 
 ```bash
-# no auth needed
 curl https://maple-procure.onrender.com/version
+```
 
-# list the tools (public read-only token)
+Everything else needs a bearer token, and there are two ways to get one.
+
+**A read-only demo token for the deployed service is available on request.** Email
+samarpartapp@gmail.com. It holds `read` and nothing else, so it can search tenders and awards but
+cannot export reports or read buyer contact details.
+
+**Or run your own and mint your own tokens.** One environment variable,
+`MAPLE_PROCURE_TOKENS`, holds them all, each entry `subject:secret:scope,scope`. The three scopes
+are `read`, `pii` and `export`, and an unknown scope name aborts at startup rather than surfacing
+later as a permission error. See [Over HTTP](#over-http) for the whole setup.
+
+Every command below reads the token from `$TOKEN`:
+
+```bash
+export TOKEN=...   # the demo token, or one of your own
+
 curl -X POST https://maple-procure.onrender.com/mcp \
-  -H "Authorization: Bearer 1e33c26cdaaecddb2fe6b4aa73d2a758bb2f6c56" \
+  -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
@@ -72,14 +86,14 @@ curl -X POST https://maple-procure.onrender.com/mcp \
 ### Verified in production
 
 The session below was run against `https://maple-procure.onrender.com` on 2026-08-16.
-Commands and responses are copied verbatim; the only edit is trimming `tools/list` to the
-tool names, which is what the `jq` filter does.
+Commands and responses are copied verbatim, with two edits: `tools/list` is trimmed to the tool
+names, which is what the `jq` filter does, and the bearer token is shown as `$TOKEN`.
 
 **The five tools are live.** Responses come back as SSE, so `data:` is stripped before `jq`:
 
 ```console
 $ curl -s -X POST https://maple-procure.onrender.com/mcp \
-    -H "Authorization: Bearer 1e33c26cdaaecddb2fe6b4aa73d2a758bb2f6c56" \
+    -H "Authorization: Bearer $TOKEN" \
     -H "Content-Type: application/json" \
     -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
   | sed -n 's/^data: //p' | jq -r '.result.tools[].name'
@@ -103,7 +117,7 @@ HTTP/2 401
 www-authenticate: Bearer error="invalid_token", error_description="the bearer token is not recognised"
 ```
 
-**The published token really is read-only.** It holds `read` and nothing else, so the two
+**The demo token really is read-only.** It holds `read` and nothing else, so the two
 tools that reach past reading are refused at the scope check. The export never previews, and
 the contact fields are never assembled:
 
@@ -325,13 +339,14 @@ ignoring the parameter silently would hide that the filter never ran. An unknown
 `200` with empty `rows`, as the tool answers it, so the provenance still says which snapshot was
 searched. The reasoning is in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
-**Verified in production.** Run against `https://maple-procure.onrender.com` on 2026-09-14 with the
-published read-only token. Commands and responses are copied verbatim; `...` stands for the host
-and the token after the first call. The `503` is not shown: a warm instance has its data.
+**Verified in production.** Run against `https://maple-procure.onrender.com` on 2026-09-14 with a
+read-only token. Commands and responses are copied verbatim; the token is shown as `$TOKEN`, and
+`...` stands for the host and the token after the first call. The `503` is not shown: a warm
+instance has its data.
 
 ```console
 $ curl -s "https://maple-procure.onrender.com/v1/tenders/search?keywords=software&limit=2" \
-    -H "Authorization: Bearer 1e33c26cdaaecddb2fe6b4aa73d2a758bb2f6c56" | jq
+    -H "Authorization: Bearer $TOKEN" | jq
 {
   "rows": [
     {
