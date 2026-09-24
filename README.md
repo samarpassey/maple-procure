@@ -1,26 +1,59 @@
 # MapleProcure
 
-An MCP server that gives Claude access to Canada's public procurement data.
+This lets an AI assistant answer questions about Canadian government contracts: what is open for
+bid right now, who won past work, and for how much. Every answer is built from the official
+CanadaBuys records and carries the date and the source file it came from.
 
 Ask *"which IT tenders close in the next 30 days?"* or *"who has won snow-removal contracts in
-Ontario, and for how much?"* and get an answer built from official CanadaBuys records, dated and
-traceable to the source file, and linked to the government notice wherever the source publishes
-one.
+Ontario, and for how much?"* and get an answer traceable to the government notice wherever the
+source publishes one.
 
-> **Status: deployed and serving.** All five tools work over stdio and over streamable HTTP,
-> behind a scoped bearer token, with a structured log line per call. Driven end to end from
-> Claude Desktop on 2026-08-16 and deployed the same day — the transcript under
-> [Try it live](#try-it-live) is real output from the running service, not an illustration.
-> A 62-second recording of the deployed service, driven by curl, is in
-> [`docs/demo.gif`](docs/demo.gif). This README will not describe a capability until it exists
-> in the code. Current state is in [`PROGRESS.md`](PROGRESS.md); accepted limitations are in
-> [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
+## How it works
+
+- **An MCP server in Python, so any MCP client can call it.** Five tools over stdio and over
+  streamable HTTP. FastAPI hosts the HTTP transport, SQLite holds the data, and `make ingest`
+  rebuilds that database from the CanadaBuys open-data CSVs at runtime. No data is committed here.
+- **Every caller has scopes, and the boundary is enforced.** A bearer token carries scopes, and
+  reading a tender, reading a buyer's contact details and writing an export are three different
+  permissions. A missing credential and a wrong one return different errors, per RFC 6750.
+- **The only tool that writes takes two calls.** `export_report` renders a preview and writes
+  nothing. Writing needs a second call carrying a sealed handle bound to a hash of the rendered
+  document, so what a person approved was the document, not an argument list.
+
+**Status: deployed and serving.** Driven end to end from Claude Desktop on 2026-08-16 and
+deployed the same day. Live at [maple-procure.onrender.com](https://maple-procure.onrender.com/version)
+(the root path answers `401` by design; `/version` and `/readyz` are public). The transcript under
+[Try it live](#try-it-live) is real output from the running service, and a 62-second recording of
+it driven by curl is in [`docs/demo.gif`](docs/demo.gif). This README does not describe a
+capability until it exists in the code. Current state is in [`PROGRESS.md`](PROGRESS.md); accepted
+limitations are in [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
+
+<!-- TODO: screenshot here - Claude Desktop answering a tender question, tool call expanded. -->
+
+## Run it
+
+Requires Python 3.12 or newer and [uv](https://docs.astral.sh/uv/). From a clean clone:
+
+```bash
+make install      # dependencies into .venv
+make test         # 373 tests
+make ingest       # download the CanadaBuys CSVs (about 17 MB) and build data/maple.sqlite
+make serve-stdio  # or: make serve-http
+```
+
+`make test` needs no network and no database: the suite runs against the fixtures in
+`tests/fixtures/`. `make ingest` is the step that reaches the network, and how long it takes is
+download time, not processing. `make lint` runs ruff.
+
+A clean clone reproduces the database from the official source, so nothing here has to be trusted
+as a snapshot. Row counts move as CanadaBuys publishes; the counts quoted in
+[`docs/DATA.md`](docs/DATA.md) are what a full load showed on 2026-08-16.
 
 ## Try it live
 
-The server is deployed at `https://maple-procure.onrender.com` (Render free tier — the
+The server is deployed at `https://maple-procure.onrender.com` (Render free tier: the
 first request after idle triggers a fresh ingest from CanadaBuys, so give a cold start up to a
-minute — measured at 41s from fully idle).
+minute, measured at 41s from fully idle).
 
 A read-only demo token is published here on purpose. It can search tenders and awards;
 it cannot export reports or read buyer contact details.
@@ -58,7 +91,7 @@ export_report
 ```
 
 **The auth boundary is real, not decorative.** Both failures are RFC 6750 challenges, and
-they are distinguishable — a missing credential is not the same error as a bad one:
+they are distinguishable. A missing credential is not the same error as a bad one:
 
 ```console
 $ curl -si -X POST .../mcp -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -i 'HTTP/\|www-authenticate'
@@ -71,7 +104,7 @@ www-authenticate: Bearer error="invalid_token", error_description="the bearer to
 ```
 
 **The published token really is read-only.** It holds `read` and nothing else, so the two
-tools that reach past reading are refused at the scope check — the export never previews, and
+tools that reach past reading are refused at the scope check. The export never previews, and
 the contact fields are never assembled:
 
 ```console
@@ -87,7 +120,7 @@ $ ... -d '{... "name":"get_tender","arguments":{"reference_number":"...","includ
 ```
 
 **Every result is dated and traceable.** A live `search_tenders` for `software`, limited to
-two rows — note that the provenance block and `notes` are part of the payload, not added here:
+two rows. Note that the provenance block and `notes` are part of the payload, not added here:
 
 ```console
 $ ... -d '{... "name":"search_tenders","arguments":{"keywords":"software","limit":2}}}'
@@ -131,7 +164,7 @@ $ ... -d '{... "name":"search_tenders","arguments":{"keywords":"software","limit
 
 The first row is the honest case for the caveat above: `notice_url` is null because its
 legacy `SSC-` reference does not resolve on the modern CanadaBuys site, so the row carries no
-URL rather than a broken one. That is 5% of open tenders — and 64% of awards, which is why
+URL rather than a broken one. That is 5% of open tenders, and 64% of awards, which is why
 neither tool promises a link on every row. See
 [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md#correctness).
 
@@ -143,23 +176,10 @@ neither tool promises a link on every row. See
 | `get_tender` | Everything on one notice. | ✅ |
 | `search_awards` | Who won what, when, and for how much? | ✅ |
 | `summarize_spend` | Totals by buyer, supplier, category or period. | ✅ |
-| `export_report` | Write a brief — **only after a human confirms**. | ✅ |
+| `export_report` | Write a brief. **Only after a human confirms.** | ✅ |
 
 Every result carries the source file it came from and when that file was last ingested, so an
 answer can always be dated and traced back to the official notice.
-
-## Quick start
-
-```bash
-make install      # dependencies into .venv
-make ingest       # download CanadaBuys data, build data/maple.sqlite (~6s)
-make test
-make serve-stdio  # or: make serve-http
-```
-
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). No data is committed to this
-repository — a clean clone reproduces the database from the official source with `make ingest`.
-
 ## Connect a client
 
 Point a client at the stdio server. For Claude Desktop or Claude Code:
@@ -185,18 +205,18 @@ MAPLE_PROCURE_SCOPES=read,pii,export make serve-stdio
 ```
 
 An unknown scope name aborts at startup rather than surfacing later as a permission error. This
-variable is the stdio fallback only — over HTTP, scopes come from the token.
+variable is the stdio fallback only. Over HTTP, scopes come from the token.
 
 ## The write needs two calls
 
-`export_report` is the only tool that writes, and it cannot be made to write on a single call —
+`export_report` is the only tool that writes, and it cannot be made to write on a single call,
 on any client, under any argument combination. The first call renders the exact document,
 returns it as a preview, and writes nothing. Writing needs a second call carrying the
 `confirm_handle` the preview minted.
 
 A handle is sealed with the SDK's AES-256-GCM `request_state` codec, so a client cannot read or
 forge one. It expires in five minutes, works exactly once, and is bound to a hash of the
-rendered content — change the notices or the format and the old handle stops matching, because
+rendered content. Change the notices or the format and the old handle stops matching, because
 what a human approved was a document, not an argument list.
 
 Clients that declare form elicitation get a real prompt instead (MRTR: the server returns
@@ -205,10 +225,10 @@ the optional one is not a weaker gate. Today's Claude Desktop and Claude Code ne
 `2025-11-25`, so in practice you will see the handle.
 
 What this does **not** prove is that a human read the preview. On the handle path, a model that
-passes the handle straight back has satisfied the mechanism — and in live testing one did
+passes the handle straight back has satisfied the mechanism, and in live testing one did
 exactly that when told to "export it again". So state the guarantee precisely:
 
-> What gets written is exactly what was previewed — content-bound, single-use, tamper-evident.
+> What gets written is exactly what was previewed: content-bound, single-use, tamper-evident.
 > **Not**: a human read the preview.
 
 Only the elicitation path can make the confirmation terminate at a person. The full live-session
@@ -222,14 +242,14 @@ make serve-http                    # HOST and PORT are overridable
 ```
 
 `POST /mcp` is the MCP endpoint. `GET /healthz`, `GET /readyz` and `GET /version` need no
-credential — a platform health check arrives without one, and a health endpoint that 401s marks
+credential. A platform health check arrives without one, and a health endpoint that 401s marks
 a deploy unhealthy forever.
 
 **`/healthz` and `/readyz` answer different questions, and the difference matters here.**
 `/healthz` is liveness and never opens the database, because this deploy rebuilds it at boot and
 a check that failed during the rebuild would keep the service from ever coming up. The cost of
 that is a blind spot: it still returns `ok` when an ingest has failed and every tool call is
-about to return `-32003`. `/readyz` closes it — it reads each source's ingest provenance and
+about to return `-32003`. `/readyz` closes it: it reads each source's ingest provenance and
 returns `503` with a reason when a source is missing or loaded no rows:
 
 ```console
@@ -246,7 +266,7 @@ label for logs, not a credential.
 `MAPLE_PROCURE_CONFIRM_KEYS` (space-separated, each ≥32 bytes) keeps export confirmations valid
 across restarts. Leaving it unset is the safer default and what the deploy below does: a key is
 then generated at startup, so a restart invalidates every outstanding handle. Persisting the key
-without also sharing the spent-handle set does the opposite — a restart clears that set in
+without also sharing the spent-handle set does the opposite. A restart clears that set in
 memory while already-issued handles stay cryptographically valid, opening a five-minute window
 for a replay. Set a key only when spent handles are shared too.
 
@@ -254,7 +274,7 @@ for a replay. Set a key only when spent handles are shared too.
 
 **These are static bearer tokens, not OAuth.** The spec's authorization model is OAuth 2.1 with
 this server as a resource server; there is no authorization server here, no rotation and no
-per-user identity. What is real is the boundary — a token carries scopes and they are enforced.
+per-user identity. What is real is the boundary: a token carries scopes and they are enforced.
 This is a stand-in and should not be described as OAuth-compliant.
 
 Refusals come at two layers, because they are different answers:
@@ -273,24 +293,24 @@ transport failure it cannot interpret.
 ### REST routes for pipelines
 
 `/mcp` answers a model. `GET /v1/tenders/search` and `GET /v1/tenders/{reference_number}` answer a
-pipeline — something that polls on a schedule, branches on what comes back, and cannot ask a
+pipeline: something that polls on a schedule, branches on what comes back, and cannot ask a
 follow-up question.
 
 **They exist because JSON-RPC hides failure from an automation client.** Over `/mcp`, a tool-level
 error arrives inside an HTTP `200`. A workflow engine reads that `200` as success, and a `-32001` is
 something it can neither branch on nor retry correctly. These routes return every failure as a
-status, divided on the one question an automated caller asks — can retrying ever work?
+status, divided on the one question an automated caller asks: can retrying ever work?
 
 | Status | Meaning | Retry? |
 |---|---|---|
 | `401` | No credential, or one we do not know | No, fix the token |
 | `403` | Known credential, insufficient scope | No, never |
 | `422` | The arguments cannot be served as written | No, fix the request |
-| `503` | The server is fine, its data is not — a cold start re-ingesting | Yes |
+| `503` | The server is fine, its data is not. A cold start re-ingesting | Yes |
 
 **Both transports share one query layer.** The routes call `tenders.py`, the module the MCP tools
 call. They take the same arguments under the same names and return the same envelope, provenance
-and `notes` included — without a model reading the prose, a triage decision has to be explainable
+and `notes` included. Without a model reading the prose, a triage decision has to be explainable
 from the payload alone. The bearer token is checked by the same `auth.resolve` on both surfaces, so
 they cannot answer differently for the same credential.
 
@@ -307,7 +327,7 @@ searched. The reasoning is in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 **Verified in production.** Run against `https://maple-procure.onrender.com` on 2026-09-14 with the
 published read-only token. Commands and responses are copied verbatim; `...` stands for the host
-and the token after the first call. The `503` is not shown — a warm instance has its data.
+and the token after the first call. The `503` is not shown: a warm instance has its data.
 
 ```console
 $ curl -s "https://maple-procure.onrender.com/v1/tenders/search?keywords=software&limit=2" \
@@ -365,7 +385,7 @@ $ curl -s ".../v1/tenders/cb-000-00000000" -H "Authorization: Bearer ..." | jq -
 
 ### What gets logged
 
-One JSON line per tool call, on stderr — MCP's own Logging feature is deprecated as of
+One JSON line per tool call, on stderr. MCP's own Logging feature is deprecated as of
 `2026-07-28` and the named migration is stderr and OpenTelemetry.
 
 ```json
@@ -377,12 +397,12 @@ One JSON line per tool call, on stderr — MCP's own Logging feature is deprecat
 **Argument values are redacted by name, not by type.** `reference_number` becomes `str(14)`;
 only names on an allowlist of closed-domain arguments (`limit`, `group_by`, `currency`,
 `include_contact`, the dates) are recorded as themselves. The default is redaction, so a tool
-added later is safe before anyone thinks about it — and users type contact details into search
+added later is safe before anyone thinks about it, and users type contact details into search
 boxes, because this dataset puts them in free-text descriptions.
 
 `include_contact` is logged deliberately: it is a bool, so it discloses nothing, and it is the
 one field a reviewer asking *who pulled contact details* needs. Rejected credentials are never
-logged — mistyping a hostname sends a valid token somewhere it shouldn't go, and that is exactly
+logged. Mistyping a hostname sends a valid token somewhere it shouldn't go, and that is exactly
 how logs come to hold secrets.
 
 Spans come free: the SDK installs `OpenTelemetryMiddleware` on every server and it already reads
@@ -400,7 +420,7 @@ Two properties of the deploy are deliberate, and both are argued in the blueprin
 - **The database is rebuilt at boot**, because Render's disk is ephemeral. A cold start
   downloads ~16 MB from CanadaBuys and loads it in about six seconds, which serves *fresher*
   data than a persisted volume would. The costs are a slow first request after a spin-down and a
-  dependency on CanadaBuys being up at boot — its WAF returns transient 403s to repeated bulk
+  dependency on CanadaBuys being up at boot. Its WAF returns transient 403s to repeated bulk
   downloads, so a service that cold-starts constantly may occasionally fail to start.
 - **No confirmation key is configured**, so a restart invalidates outstanding export handles
   rather than leaving replayable ones behind. See the note above.
@@ -413,7 +433,7 @@ only auto-enables DNS-rebinding protection for localhost.
 
 A tool description is the only thing a model sees when it decides which tool to call, so in
 this repo they are treated as code and snapshot-tested
-([`tests/snapshots/tools.json`](tests/snapshots/tools.json)) — an accidental edit is a
+([`tests/snapshots/tools.json`](tests/snapshots/tools.json)). An accidental edit is a
 reviewable diff, not a silent behaviour change.
 
 Three problems shaped the current wording, and each is a limit of the data rather than of the
@@ -421,7 +441,7 @@ code:
 
 **A model will summarise the rows in front of it and never mention the ones that are missing.**
 About 30% of award notices publish no dollar figure, so a "total spend" from this data is
-always a floor. Reporting `unvalued_rows: 810` next to the rows was not enough — a number in a
+always a floor. Reporting `unvalued_rows: 810` next to the rows was not enough. A number in a
 payload gets used for arithmetic, not repeated in prose. So every result also carries a `notes`
 list of plain sentences ("These totals are a floor, not a complete figure… Say this when
 reporting a total"), and both the tool description and the server instructions tell the model
@@ -429,8 +449,8 @@ to pass them on. Sentences get repeated; fields do not.
 
 **Two tools a human can't tell apart, a model can't either.** `search_tenders` and
 `search_awards` both take keywords and both return procurement notices. Each description
-therefore names the other and says what it is *not* for — open bids versus completed
-contracts — and `summarize_spend` and `search_awards` point at each other across the same
+therefore names the other and says what it is *not* for: open bids versus completed
+contracts, and `summarize_spend` and `search_awards` point at each other across the same
 line, totals versus individual contracts.
 
 **The search is dumber than it looks.** It is SQLite FTS5: all words must match, and there are
@@ -456,7 +476,7 @@ payload get repeated where numbers in a field do not. The wording stands as writ
 
 **The confirmation wording held only under ambiguity.** Asked for "the three tenders closing
 this week", the model got a preview listing four, stopped, and asked which set was wanted before
-confirming — the instruction working exactly as intended. Told "export it again", it ran a fresh
+confirming, the instruction working exactly as intended. Told "export it again", it ran a fresh
 preview and passed the new handle back to itself in the same turn, writing without showing
 anyone the new preview.
 
@@ -488,5 +508,5 @@ refresh cadence and the column map are documented in [`docs/DATA.md`](docs/DATA.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). The licence covers this software, not the government data it
+MIT. See [LICENSE](LICENSE). The licence covers this software, not the government data it
 indexes; the terms for that data are in [NOTICE](NOTICE).

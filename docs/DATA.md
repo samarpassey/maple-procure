@@ -17,8 +17,10 @@ We do not redistribute the data — it is downloaded at runtime.
 
 Base: `https://canadabuys.canada.ca/opendata/pub`
 
-The row counts are small — the file size is mostly long description text. A full ingest takes
-about six seconds.
+The row counts are small; the file size is mostly long description text. Ingest is dominated by
+download time, not by processing. The row counts above are what a full load showed on the date at
+the top of this file, and they move as CanadaBuys publishes: a load on 2026-09-23 read 916 tenders
+and 4,049 awards.
 
 ## Endpoints deliberately not used
 
